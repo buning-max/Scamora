@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scamora</title>
-<meta name="claude:search" content="Scamora is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, flowing arcs and a ranked city list.">
+<meta name="claude:search" content="Scamora is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on a radial petal chart and an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, petal chart, flowing arcs and a ranked city list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -70,6 +70,8 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 @media(max-width:900px){.live{grid-template-columns:minmax(0,1fr)}}
 .compass{padding:14px 14px 10px}
 .compass svg{width:100%;height:auto;display:block}
+.compass .petal{cursor:pointer;transition:opacity .25s}
+.compass .petal:hover{filter:brightness(1.08)}
 .compass .mv{cursor:pointer}
 .compass .flow{animation:flow 1.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-31}}
@@ -95,16 +97,18 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 </style>
   <section class="live" aria-label="Scenario outlook">
     <div class="card compass">
-      <svg id="compass" viewBox="0 0 800 720" role="img" aria-label="Movement map of where scam networks are heading"></svg>
-      <div class="off" id="offroute"></div>
+      <div class="pills" id="viewTabs" role="group" aria-label="Chart view" style="margin:0 0 8px"><button class="pill on" data-view="petal">Petals</button><button class="pill" data-view="flow">Movement map</button></div>
+      <svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario outlook chart"></svg>
+      <div class="off" id="offroute" hidden></div>
       <div class="ctrl">
         <button class="btn pri" id="play">Play</button>
         <button class="btn" id="fromJul">From Jul 2026</button>
         <input type="range" id="scrub" min="0" max="6" value="6" aria-label="Timeline">
         <span class="small mute" id="scrubLab">Now</span>
       </div>
-      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span>Arc width = likelihood</span></div>
-      <p class="small mute" style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
+      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Dashed rings: 50%, 65%, 80%</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
+      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future by 31 Mar 2027. Its length is how likely we judge it. Tap a petal for the reasoning and sources. Switch to Movement map to see where each network is heading. Months before Dec 2026 are reconstructed from dated reports.</p>
+      <p class="small mute" id="capFlow" hidden style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
     </div>
     <div class="side">
       <div class="small mute" id="moveRange">Last 30 days</div>
@@ -306,7 +310,7 @@ const fmt=s=>toDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',y
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mLab=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+' '+y};
 
-const st={scen:[],sig:[],places:[],meta:null,geo:null,region:'All',frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
+const st={view:'petal',scen:[],sig:[],places:[],meta:null,geo:null,region:'All',frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
 let db=null,sample=null,disp={},anim=null;
 
 function notice(t){$('#noticeText').textContent=t;$('#notice').style.display=t?'block':'none'}
@@ -360,14 +364,63 @@ function renderPills(){
 }
 $('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;st.region=b.dataset.r;renderPills();renderCompass(true);renderMoves();renderFeed()});
 
+/* ---------- Compass ---------- */
+const C=300,R0=50,RM=212;
+const rOf=p=>R0+(RM-R0)*p/100;
+function layout(){
+  const order=REG.map(r=>r[0]);
+  const sc=[...st.scen].sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||(a.order??0)-(b.order??0));
+  const groups=order.filter(r=>sc.some(s=>s.region===r));
+  const gap=.7,slots=sc.length+groups.length*gap,step=2*Math.PI/slots;
+  let a=-Math.PI/2+step*gap/2,prev=null;const pos=[],regs=[];
+  for(const s of sc){if(prev!==null&&prev!==s.region)a+=step*gap;if(prev!==s.region)regs.push({r:s.region,a0:a});prev=s.region;pos.push({s,a:a+step/2,w:step});regs[regs.length-1].a1=a+step;a+=step}
+  return {pos,regs};
+}
+function petalPath(a,w,r){
+  const P=(rr,aa)=>[C+rr*Math.cos(aa),C+rr*Math.sin(aa)];
+  const hw=w*.46,mid=R0+(r-R0)*.52;
+  const p0=P(R0,a-hw*.25),c1=P(mid,a-hw*1.05),t=P(r,a),c2=P(mid,a+hw*1.05),p1=P(R0,a+hw*.25);
+  const f=n=>n.toFixed(1);
+  return `M${f(p0[0])},${f(p0[1])}Q${f(c1[0])},${f(c1[1])} ${f(t[0])},${f(t[1])}Q${f(c2[0])},${f(c2[1])} ${f(p1[0])},${f(p1[1])}Z`;
+}
+function renderPetal(soft){
+  const svg=$('#compass');svg.setAttribute('viewBox','0 0 600 600');if(!st.scen.length){svg.innerHTML='';return}
+  const {pos,regs}=layout();const rc=regionCodes(st.region);
+  const target={};pos.forEach(({s})=>target[s.code]=pAt(s));
+  const draw=vals=>{
+    let h='';
+    for(const q of [50,65,80])h+=`<circle cx="${C}" cy="${C}" r="${rOf(q)}" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-rOf(q)-3}" font-size="11" fill="var(--mute)">${q}%</text>`;
+    for(const g of regs){const am=(g.a0+g.a1)/2,x=C+272*Math.cos(am),y=C+272*Math.sin(am);const on=!rc||st.region===g.r;
+      h+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--mute)" opacity="${on?1:.35}">${esc((REG.find(r=>r[0]===g.r)||[g.r,g.r])[0])}</text>`}
+    for(const {s,a,w} of pos){const p=vals[s.code]??0,r=rOf(p),L=lvl(p),on=!rc||rc.has(s.code);
+      h+=`<path class="petal" data-c="${esc(s.code)}" d="${petalPath(a,w,r)}" fill="${L.c}" fill-opacity="${on?.88:.12}" stroke="var(--card)" stroke-width="1.5"><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'%')}</title></path>`;
+      const lx=C+(r+16)*Math.cos(a),ly=C+(r+16)*Math.sin(a),anc=Math.cos(a)>.25?'start':Math.cos(a)<-.25?'end':'middle';
+      if(on)h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="var(--ink)" pointer-events="none">${esc(s.code)} ${Math.round(p)}%</text>`}
+    const lab=st.region==='All'?'All regions':(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
+    h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${esc(st.frame?mLab(st.frame):'Now')}</text>`;
+    svg.innerHTML=h;
+  };
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!soft||reduce||!Object.keys(disp).length){disp={...target};draw(disp);return}
+  const from={...disp},t0=performance.now();cancelAnimationFrame(anim);
+  const step=t=>{const k=Math.min(1,(t-t0)/550),e=1-(1-k)**3;for(const c in target)disp[c]=(from[c]??0)+(target[c]-(from[c]??0))*e;draw(disp);if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+
+function renderCompass(soft){
+  const f=st.view==='flow';$('#offroute').hidden=!f;$('#capPetal').hidden=f;$('#capFlow').hidden=!f;$('#legPetal').hidden=f;$('#legFlow').hidden=!f;
+  document.querySelectorAll('#viewTabs [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===st.view));
+  return f?renderFlow(soft):renderPetal(soft);
+}
+$('#viewTabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;disp={};cancelAnimationFrame(anim);renderCompass(false)});
 /* ---------- Movement map ---------- */
 const PTS={kkpark:['KK Park',16.76,98.50],shwekokko:['Shwe Kokko',16.86,98.55],hpaan:['Hpa-An',16.89,97.63],yangon:['Yangon',16.84,96.17],mandalay:['Mandalay',21.97,96.08],shan:['Shan State',21.62,97.52],sihanouk:['Sihanoukville',10.63,103.52],pp:['Phnom Penh',11.56,104.92],bavet:['Bavet',11.07,106.13],gt:['Golden Triangle',20.35,100.10],thakhek:['Thakhek',17.41,104.83],vientiane:['Vientiane',17.97,102.60],bkk:['Bangkok',13.70,100.60],hcmc:['Ho Chi Minh City',10.78,106.70],kl:['Kuala Lumpur',3.14,101.69],manila:['Manila',14.60,120.98],dili:['Dili',-8.56,125.57],africa:['Africa',-18.88,47.51],png:['Pacific',-9.44,147.18],dubai:['Gulf',25.20,55.27],srilanka:['Sri Lanka',6.93,79.86]};
 const ROUTES={'MM-A':{from:'kkpark',to:['hpaan','yangon','mandalay']},'MM-B':{at:'shwekokko'},'MM-C':{from:'kkpark',to:['shan']},'KH-A':{from:'sihanouk',to:['pp','bavet']},'KH-B':{at:'sihanouk'},'LA-A':{from:'gt',to:['vientiane','thakhek']},'TH-A':{from:'sihanouk',to:['bkk']},'VN-A':{from:'bavet',to:['hcmc']},'MY-A':{at:'kl'},'PH-A':{at:'manila'},'TL-A':{from:'sihanouk',to:['dili']},'GL-A':{from:'sihanouk',to:['africa','png']},'GL-B':{from:'kkpark',to:['dubai']},'GL-C':{from:'sihanouk',to:['srilanka']}};
 const pt=x=>typeof x==='string'?PTS[x]:(x&&typeof x.lat==='number'?[String(x.name||''),x.lat,x.lon]:null);
 function routeOf(s){const r=s.route||ROUTES[s.code];if(!r)return null;if(r.at)return pt(r.at)?{at:pt(r.at)}:null;const f=pt(r.from),t=(r.to||[]).map(pt).filter(Boolean);return f&&t.length?{from:f,to:t}:null}
 let baseMap='';
-function renderCompass(soft){
-  const svg=$('#compass');if(!st.scen.length||!st.geo){return}
+function renderFlow(soft){
+  const svg=$('#compass');if(!st.scen.length||!st.geo){return}svg.setAttribute('viewBox','0 0 800 720');
   const g=st.geo,W=g.W,H=g.H,M=16,rc=regionCodes(st.region);
   if(!baseMap){baseMap=`<rect width="${W}" height="${H}" fill="var(--sea)"/>`+g.c.map(c=>`<path d="${c.d}" fill="var(--land)" stroke="var(--line)" stroke-width="1"/>`).join('')}
   const target={};st.scen.forEach(s=>target[s.code]=pAt(s));
