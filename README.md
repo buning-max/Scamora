@@ -2,6 +2,8 @@
 
 Early warning on how scam networks relocate after crackdowns, mainly across Southeast Asia.
 
+Live site: https://buning-max.github.io/scamora
+
 - `index.html` – the website (no build step).
 - `data/*.json` – scenarios, reports, places, outcomes and status, refreshed every morning (Bangkok time).
 - `geo.json` – map outlines (Natural Earth via world-atlas).
