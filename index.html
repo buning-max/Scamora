@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftWatch</title>
+<meta name="claude:search" content="ShiftWatch is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on a radial petal chart, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, petal chart and ranked city list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f6,#0b1413);--card:light-dark(#ffffff,#122019);--card2:light-dark(#eef4f2,#16271f);--ink:light-dark(#12201e,#e4eeeb);--mute:light-dark(#5a6b68,#93a6a2);--line:light-dark(#dbe4e1,#243a35);--band:light-dark(#0d4a46,#0a2f2c);--teal:#1A9988;--acc:#EB5600;--l0:light-dark(#b9c4c1,#4a5c58);--l1:#E2A52B;--l2:#EB5600;--l3:#C42F3A;--land:light-dark(#e3ebe8,#1b2e29);--land2:light-dark(#d2ddd9,#22382f);--sea:light-dark(#f4f7f6,#0b1413)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff;white-space:nowrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn:focus-visible,.pill:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;padding:34px 0 26px}
+.hero .lab{font-size:14px;opacity:.85;margin-bottom:10px}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:15ch;font-weight:700}
+.hero p{max-width:62ch;margin:14px 0 18px;opacity:.92}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14.5px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a.on,.tabs a:hover{background:#fff;color:var(--band)}
+.notice{background:light-dark(#fff4ec,#2a1a10);border-bottom:1px solid var(--line);font-size:14px;padding:10px 0;display:none}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="lab">ShiftWatch · early warning for scam network movement</div>
+    <h1>Where scam networks are moving next</h1>
+    <p>When a compound is raided, the network behind it moves. ShiftWatch reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#live" class="on">Live</a><a href="#cities">City risk</a><a href="#record">Track record</a><a href="#how">How it works</a><a href="#tip">Send a tip</a>
+    </nav>
+  </div>
+</header>
+<div class="notice" id="notice"><div class="wrap" id="noticeText"></div></div>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.kpis div{padding:14px 16px;border-inline-start:1px solid var(--line)}.kpis div:first-child{border:0}
+.kpis b{display:block;font-family:Outfit,Inter,sans-serif;font-size:30px;line-height:1.1;color:var(--teal)}
+.kpis span{font-size:13.5px;color:var(--mute)}
+@media(max-width:860px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div{border-inline-start:0;border-top:1px solid var(--line)}.kpis div:first-child{grid-column:1/-1}}
+.pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font-weight:600;font-size:14.5px}
+.pill.on{background:var(--teal);border-color:var(--teal);color:#fff}
+</style>
+<main id="live" class="wrap">
+  <div class="kpis" id="kpis">
+    <div><b>…</b><span>loading live data</span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div>
+  </div>
+  <div class="pills" id="pills" role="group" aria-label="Region"></div>
+
+<style>
+.live{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.live{grid-template-columns:minmax(0,1fr)}}
+.compass{padding:14px 14px 10px}
+.compass svg{width:100%;height:auto;display:block}
+.compass .petal{cursor:pointer;transition:opacity .25s}
+.compass .petal:hover{filter:brightness(1.08)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.ctrl input[type=range]{flex:1 1 180px;accent-color:var(--teal);min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.side{padding:18px 18px 8px;background:var(--card2);border:1px solid var(--line);border-radius:16px}
+.side h2{font-size:22px;margin:2px 0 10px}
+.move{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;align-items:start}
+.move:first-of-type{border-top:0}
+.move .cd{font-weight:700;font-family:Outfit,Inter,sans-serif}
+.move .pc{font-family:Outfit,Inter,sans-serif;font-size:20px;font-weight:700;text-align:end;line-height:1}
+.move .dl{font-size:12.5px;color:var(--mute);text-align:end}
+.feed{margin-top:16px}
+.sig{padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.sig p{margin:4px 0}
+.sig .meta{font-size:12.5px;color:var(--mute)}
+.up{color:var(--l3);font-weight:700}.down{color:var(--teal);font-weight:700}
+</style>
+  <section class="live" aria-label="Scenario outlook">
+    <div class="card compass">
+      <svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario petal chart"></svg>
+      <div class="ctrl">
+        <button class="btn pri" id="play">Play</button>
+        <button class="btn" id="fromJul">From Jul 2026</button>
+        <input type="range" id="scrub" min="0" max="6" value="6" aria-label="Timeline">
+        <span class="small mute" id="scrubLab">Now</span>
+      </div>
+      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span>Dashed rings: 50%, 65%, 80%</span></div>
+      <p class="small mute" style="margin:8px 4px 2px">Each petal is one possible future by 31 Mar 2027. Its length is how likely we judge it. Tap a petal for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
+    </div>
+    <div class="side">
+      <div class="small mute" id="moveRange">Last 30 days</div>
+      <h2>Biggest moves</h2>
+      <div id="moves"></div>
+      <div class="feed">
+        <h2>Reports behind them</h2>
+        <div id="feed"></div>
+        <button class="btn" id="moreFeed" style="margin:10px 0">Show all reports</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<style>
+.cities{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+@media(max-width:900px){.cities{grid-template-columns:minmax(0,1fr)}}
+.sec{padding-top:40px}
+.sec>h2{font-size:clamp(26px,3.4vw,36px)}
+.sec>p{max-width:70ch}
+.map{padding:10px}
+.map svg{width:100%;height:auto;display:block}
+.map .pt{cursor:pointer}
+.off{display:flex;flex-wrap:wrap;gap:8px;margin:8px 4px}
+.rank{padding:6px 18px 12px}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row .n{font-family:Outfit,Inter,sans-serif;font-weight:700;color:var(--mute)}
+.row .pc{font-family:Outfit,Inter,sans-serif;font-size:20px;font-weight:700;text-align:end}
+.row .chips{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 3px}
+.band{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;display:inline-block}
+</style>
+<section id="cities" class="wrap sec">
+  <h2>City risk, next 30 days</h2>
+  <p class="mute">Each place's score is built from the reports that mention it, weighted by strength and fading as they age. A high score means more recent, stronger signs of scam operations setting up, moving in or coming back. It is a forecast aid, not proof.</p>
+  <div class="cities">
+    <div class="card map">
+      <svg id="map" viewBox="0 0 800 720" role="img" aria-label="Map of Southeast Asia with risk markers"></svg>
+      <div class="legend" style="padding:0 6px"><span><i style="background:var(--l3)"></i>Very high 50%+</span><span><i style="background:var(--l2)"></i>High 20–50%</span><span><i style="background:var(--l1)"></i>Elevated 5–20%</span><span><i style="background:var(--l0)"></i>Low</span><span>▲ known hub (filled: confirmed)</span></div>
+      <div class="small mute" style="margin:10px 6px 0">Outside this map</div>
+      <div class="off" id="offmap"></div>
+    </div>
+    <div class="card rank">
+      <h3 style="font-size:20px;margin:12px 0 4px">Highest risk now</h3>
+      <div id="rank"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rec-top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:14px 0}
+.rec-top label{font-size:14px}
+.rk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-bottom:18px}
+.rk div{padding:14px 16px;border-inline-start:1px solid var(--line)}.rk div:first-child{border:0}
+.rk b{display:block;font-family:Outfit,Inter,sans-serif;font-size:28px;line-height:1.1;color:var(--teal)}
+.rk span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.rk{grid-template-columns:repeat(2,minmax(0,1fr))}.rk div{border-inline-start:0;border-top:1px solid var(--line)}.rk div:first-child{grid-column:1/-1}}
+.rec2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+@media(max-width:860px){.rec2{grid-template-columns:minmax(0,1fr)}}
+.rec2 .card,.rtab{padding:18px}
+.rec2 h3,.rtab h3{font-size:19px;margin-bottom:8px}
+.cal{display:grid;grid-template-columns:90px minmax(0,1fr) 54px;gap:6px 10px;align-items:center;font-size:13.5px}
+.cal .tr{height:12px;border-radius:6px;background:var(--line);position:relative}
+.cal .tr i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+table.res{width:100%;border-collapse:collapse;font-size:14px}
+table.res th{text-align:start;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+table.res td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ok1{color:var(--teal);font-weight:700}.no1{color:var(--l3);font-weight:700}
+.bt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:360px;margin:10px 0}
+.bt div{border-radius:10px;padding:10px;background:var(--card2);font-size:13px}.bt b{display:block;font-size:22px;font-family:Outfit,Inter,sans-serif}
+.dates{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.dates label{font-size:13.5px}
+</style>
+<section id="record" class="wrap sec">
+  <h2>Track record</h2>
+  <p class="mute">Every scenario has a written test for what counts as "it happened". At the end of each forecast period we check what actually happened, then score the forecast made at the start. Until then, outcomes show as pending.</p>
+  <div class="rec-top">
+    <label>Forecast period<br><select id="recPeriod"></select></label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><label>Score the forecast made<br><select id="recBasis"><option value="locked">at the start of the period</option><option value="final">at the end of the period</option></select></label>
+    <button class="btn" id="copyRec" style="align-self:end">Copy report</button></div>
+  </div>
+  <div class="rk" id="recK"></div>
+  <div class="rec2">
+    <div class="card"><h3>Calibration</h3><p class="small mute" style="margin:0 0 10px">When we said a band of likelihood, how often did it happen? Good calibration means the bars match.</p><div class="cal" id="recCal"></div></div>
+    <div class="card"><h3>By region</h3><div id="recReg"></div></div>
+  </div>
+  <div class="card rtab"><h3>Forecast vs outcome</h3><div class="scroll"><table class="res stack" id="recTab"></table></div>
+    <p class="small mute">Correct means: we gave 50% or more and it happened, or under 50% and it did not. "Partly" counts as half in the Brier score and is left out of the accuracy rate. "Unclear" is left out of both. Brier score: 0 is perfect, 0.25 is what always saying 50% would score.</p></div>
+
+  <div class="card rtab" style="margin-top:18px">
+    <h3>City risk check (available now)</h3>
+    <p class="small mute" style="margin-top:0">Each week in the period we rebuild every city's score from the reports known up to that day, call it a warning if the score is High (20%+), then check whether scam activity was reported there in the next 30 days.</p>
+    <div class="dates"><label>From<br><input type="date" id="btFrom"></label><label>To<br><input type="date" id="btTo"></label><button class="btn" id="bt90">Last 90 days</button><button class="btn" id="btAll">All data</button></div>
+    <div id="btOut"></div>
+  </div>
+  <div id="copied" class="small mute" aria-live="polite"></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
+.steps b{display:block;font-family:Outfit,Inter,sans-serif;font-size:18px;color:var(--teal)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.how2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.how2{grid-template-columns:minmax(0,1fr)}}
+.how2 .card{padding:18px}
+.how2 h3{font-size:19px;margin-bottom:6px}
+.how2 ul{padding-inline-start:18px;margin:6px 0}
+</style>
+<section id="how" class="wrap sec">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><b>1 · Collect</b><span class="small">Every morning Claude scans regional and international news. Partners send tips.</span></div>
+    <div><b>2 · Tag</b><span class="small">Each report gets a category, places, and the futures it makes more or less likely.</span></div>
+    <div><b>3 · Score</b><span class="small">City scores add up recent reports; older ones fade (half weight after 60 days).</span></div>
+    <div><b>4 · Judge</b><span class="small">Scenario percentages are updated by judgement, with reasons and sources shown.</span></div>
+    <div><b>5 · Warn</b><span class="small">Big moves rise to the top. Tips are checked before they count.</span></div>
+  </div>
+  <div class="how2">
+    <div class="card"><h3>Report categories</h3><div id="catLegend" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <p class="small mute">Report strength: weak counts 0.15, moderate 0.3, strong 0.5. A city's score is 1 − e<sup>−total</sup>.</p></div>
+    <div class="card"><h3>Rules we keep</h3><ul class="small">
+      <li>Risk comes from behaviour (long-stay group bookings, rented villas, job ads, raids), never from anyone's nationality or ethnicity.</li>
+      <li>Places are shown at city or district level. No private person is named.</li>
+      <li>Tips stay private to the team and count only once checked against another source.</li>
+      <li>Forecasts are judgements to guide attention, not predictions of specific events.</li></ul></div>
+  </div>
+</section>
+
+<style>
+.tipw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:14px}
+@media(max-width:860px){.tipw{grid-template-columns:minmax(0,1fr)}}
+form.card{padding:20px;display:grid;gap:12px}
+label{font-weight:600;font-size:14.5px;display:grid;gap:5px}
+input,select,textarea{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:16px;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.check input{min-height:auto;margin-top:5px}
+.ok{background:light-dark(#e6f5f2,#0f2a25);border-radius:10px;padding:10px 12px;font-size:14.5px}
+</style>
+<section id="tip" class="wrap sec">
+  <h2>Send a local tip</h2>
+  <div class="tipw">
+    <div>
+      <p>Seen something that could be a scam operation setting up? For example a group renting a whole hotel floor for months, a villa with blacked-out windows and many phones, or job ads for "customer service" in a new town.</p>
+      <p class="small mute">Tips are read only by the ShiftWatch team and are checked against other sources before they affect any forecast. Don't take risks to collect information, and don't photograph people. In an emergency, contact local emergency services first.</p>
+    </div>
+    <div class="card" style="padding:20px">
+      <h3 style="font-size:20px;margin-bottom:8px">How to send a tip</h3>
+      <p class="small">Describe the behaviour you saw: where, when, how many people, how long they stay, equipment, vehicles or job ads. Do not include names of private people.</p>
+      <p id="tipLinkWrap"><a class="btn pri" id="tipLink" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open the tip form</a></p>
+      <p class="small mute" id="tipSoon">The secure tip form is being set up.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tipc{padding:16px;margin-bottom:12px}
+.tipc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tri{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;white-space:pre-wrap}
+footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+</style>
+<footer><div class="wrap">ShiftWatch · data refreshed daily from public reporting and checked tips. Sources are linked on every report. <span id="lastRef"></span></div></footer>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(5,15,14,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(520px,100%);background:var(--card);border-inline-start:1px solid var(--line);z-index:21;transform:translateX(102%);transition:transform .25s;overflow-y:auto;padding:22px 22px 40px}
+.drawer.on{transform:none}
+.drawer h2{font-size:26px;margin:6px 0 8px}
+.drawer h3{font-size:17px;margin:20px 0 6px}
+.drawer table{width:100%;border-collapse:collapse;font-size:14.5px}
+.drawer td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}.drawer td:first-child{color:var(--mute);width:45%}
+.x{float:right}
+.stage{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}
+.stage div{height:8px;border-radius:4px;background:var(--line)}.stage div.on{background:var(--acc)}
+.stagel{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11.5px;color:var(--mute)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Details" tabindex="-1"></aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
+const CATS={Relocation:'#1A9988',Enforcement:'#45627d',Protection:'#7a5a96',Recruitment:'#c4710a',Infrastructure:'#5c7d27',Money:'#a5741a','Human impact':'#b3404b'};
+const REG=[['Myanmar','Myanmar'],['Cambodia','Cambodia'],['Mekong','Laos, Thailand, Vietnam'],['Maritime','Malaysia, Philippines, Timor-Leste'],['Beyond Asia','Beyond Asia'],['Money','Money flows']];
+const W={weak:.15,moderate:.3,strong:.5};
+const lvl=p=>p>=75?{k:'Severe',c:'var(--l3)'}:p>=60?{k:'Warning',c:'var(--l2)'}:p>=40?{k:'Watch',c:'var(--l1)'}:{k:'No outlook',c:'var(--l0)'};
+const band=p=>p>=50?{k:'Very high',c:'var(--l3)'}:p>=20?{k:'High',c:'var(--l2)'}:p>=5?{k:'Elevated',c:'var(--l1)'}:{k:'Low',c:'var(--l0)'};
+const toDate=s=>{const [y,m,d]=String(s).slice(0,10).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const today=new Date();today.setHours(0,0,0,0);
+const ago=s=>Math.max(0,Math.round((today-toDate(s))/864e5));
+const fmt=s=>toDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mLab=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+' '+y};
+
+const st={scen:[],sig:[],places:[],meta:null,geo:null,region:'All',frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
+let db=null,sample=null,disp={},anim=null;
+
+function notice(t){$('#noticeText').textContent=t;$('#notice').style.display=t?'block':'none'}
+
+/* ---------- derived ---------- */
+function regionCodes(r){return r==='All'?null:new Set(st.scen.filter(s=>s.region===r).map(s=>s.code))}
+function placeScores(){
+  const out=st.places.map(p=>{
+    const sigs=st.sig.filter(s=>(s.places||[]).includes(p.id));
+    let tot=0;const cats={};
+    for(const s of sigs){
+      const ups=(s.links||[]).filter(l=>l.eff!=='down');
+      const strg=Math.max(0,...(s.links||[]).map(l=>W[l.str]||.15));
+      const dec=Math.pow(.5,ago(s.date)/60)*(s.status==='unconfirmed'?.5:1);
+      tot+=(ups.length?1:-.5)*strg*dec;
+      cats[s.cat]=(cats[s.cat]||0)+1;
+    }
+    const pc=Math.round(Math.min(.97,Math.max(0,1-Math.exp(-tot)))*100);
+    return {...p,pc,sigs:sigs.sort((a,b)=>b.date.localeCompare(a.date)),cats};
+  });
+  out.sort((a,b)=>b.pc-a.pc);
+  out.forEach((p,i)=>p.rank=i+1);
+  return out;
+}
+function hav(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(h)))}
+function nearestHub(p){
+  const hubs=(st.meta&&st.meta.hubs)||[];let best=null;
+  for(const h of hubs){const k=hav(p.lat,p.lon,h.lat,h.lon);if(k<8)continue;if(!best||k<best.k)best={...h,k}}
+  return best;
+}
+function frames(){const ms=new Set();st.scen.forEach(s=>(s.history||[]).forEach(h=>ms.add(h.m)));return [...ms].sort()}
+function pAt(s){if(st.frame==null)return s.p;const h=(s.history||[]).find(x=>x.m===st.frame);return h?h.p:s.p}
+
+/* ---------- KPIs ---------- */
+function renderKPI(){
+  const ps=placeScores();const n=st.scen.length;const w=st.scen.filter(s=>s.p>=40).length;
+  const top=[...st.scen].sort((a,b)=>b.p-a.p)[0];const tp=ps[0];
+  const lr=st.meta&&st.meta.lastRefresh?new Date(st.meta.lastRefresh):null;
+  const items=[
+    [`${w} of ${n}`,'scenarios at Watch or higher'],
+    [top?top.p+'%':'–',top?`highest: ${top.code}, ${top.title.length>48?top.title.slice(0,46)+'…':top.title}`:''],
+    [st.sig.length,'reports in the pool'],
+    [lr?lr.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'–',lr?'last refresh, '+lr.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':''],
+    [tp?tp.pc+'%':'–',tp?'highest city risk, next 30 days: '+tp.name:'']];
+  $('#kpis').innerHTML=items.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#lastRef').textContent=lr?'Last refresh '+lr.toLocaleString('en-GB',{timeZone:'Asia/Bangkok'})+' (Bangkok).':'';
+}
+function renderPills(){
+  const regs=[['All','All']].concat(REG.filter(([k])=>st.scen.some(s=>s.region===k)));
+  $('#pills').innerHTML='<span class="small mute" style="margin-inline-end:4px">Region</span>'+regs.map(([k,l])=>`<button class="pill${st.region===k?' on':''}" data-r="${esc(k)}">${esc(l)}</button>`).join('');
+}
+$('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;st.region=b.dataset.r;renderPills();renderCompass(true);renderMoves();renderFeed()});
+
+/* ---------- Compass ---------- */
+const C=300,R0=50,RM=212;
+const rOf=p=>R0+(RM-R0)*p/100;
+function layout(){
+  const order=REG.map(r=>r[0]);
+  const sc=[...st.scen].sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||(a.order??0)-(b.order??0));
+  const groups=order.filter(r=>sc.some(s=>s.region===r));
+  const gap=.7,slots=sc.length+groups.length*gap,step=2*Math.PI/slots;
+  let a=-Math.PI/2+step*gap/2,prev=null;const pos=[],regs=[];
+  for(const s of sc){if(prev!==null&&prev!==s.region)a+=step*gap;if(prev!==s.region)regs.push({r:s.region,a0:a});prev=s.region;pos.push({s,a:a+step/2,w:step});regs[regs.length-1].a1=a+step;a+=step}
+  return {pos,regs};
+}
+function petalPath(a,w,r){
+  const P=(rr,aa)=>[C+rr*Math.cos(aa),C+rr*Math.sin(aa)];
+  const hw=w*.46,mid=R0+(r-R0)*.52;
+  const p0=P(R0,a-hw*.25),c1=P(mid,a-hw*1.05),t=P(r,a),c2=P(mid,a+hw*1.05),p1=P(R0,a+hw*.25);
+  const f=n=>n.toFixed(1);
+  return `M${f(p0[0])},${f(p0[1])}Q${f(c1[0])},${f(c1[1])} ${f(t[0])},${f(t[1])}Q${f(c2[0])},${f(c2[1])} ${f(p1[0])},${f(p1[1])}Z`;
+}
+function renderCompass(soft){
+  const svg=$('#compass');if(!st.scen.length){svg.innerHTML='';return}
+  const {pos,regs}=layout();const rc=regionCodes(st.region);
+  const target={};pos.forEach(({s})=>target[s.code]=pAt(s));
+  const draw=vals=>{
+    let h='';
+    for(const q of [50,65,80])h+=`<circle cx="${C}" cy="${C}" r="${rOf(q)}" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-rOf(q)-3}" font-size="11" fill="var(--mute)">${q}%</text>`;
+    for(const g of regs){const am=(g.a0+g.a1)/2,x=C+272*Math.cos(am),y=C+272*Math.sin(am);const on=!rc||st.region===g.r;
+      h+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--mute)" opacity="${on?1:.35}">${esc((REG.find(r=>r[0]===g.r)||[g.r,g.r])[0])}</text>`}
+    for(const {s,a,w} of pos){const p=vals[s.code]??0,r=rOf(p),L=lvl(p),on=!rc||rc.has(s.code);
+      h+=`<path class="petal" data-c="${esc(s.code)}" d="${petalPath(a,w,r)}" fill="${L.c}" fill-opacity="${on?.88:.12}" stroke="var(--card)" stroke-width="1.5"><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'%')}</title></path>`;
+      const lx=C+(r+16)*Math.cos(a),ly=C+(r+16)*Math.sin(a),anc=Math.cos(a)>.25?'start':Math.cos(a)<-.25?'end':'middle';
+      if(on)h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="var(--ink)" pointer-events="none">${esc(s.code)} ${Math.round(p)}%</text>`}
+    const lab=st.region==='All'?'All regions':(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
+    h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${esc(st.frame?mLab(st.frame):'Now')}</text>`;
+    svg.innerHTML=h;
+  };
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!soft||reduce||!Object.keys(disp).length){disp={...target};draw(disp);return}
+  const from={...disp},t0=performance.now();cancelAnimationFrame(anim);
+  const step=t=>{const k=Math.min(1,(t-t0)/550),e=1-(1-k)**3;for(const c in target)disp[c]=(from[c]??0)+(target[c]-(from[c]??0))*e;draw(disp);if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step);
+}
+$('#compass').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)openScen(p.dataset.c)});
+
+/* timeline */
+let playT=null;
+function setFrame(i){const fr=frames();const n=fr.length;$('#scrub').max=n;$('#scrub').value=i;st.frame=i>=n?null:fr[i];$('#scrubLab').textContent=st.frame?mLab(st.frame):'Now';renderCompass(true)}
+function stop(){clearInterval(playT);playT=null;$('#play').textContent='Play'}
+$('#play').addEventListener('click',()=>{if(playT){stop();return}const n=frames().length;let i=+$('#scrub').value;if(i>=n)i=0;setFrame(i);$('#play').textContent='Pause';playT=setInterval(()=>{i++;if(i>n){stop();return}setFrame(i)},1000)});
+$('#fromJul').addEventListener('click',()=>{stop();setFrame(0);$('#play').click()});
+$('#scrub').addEventListener('input',e=>{stop();setFrame(+e.target.value)});
+
+/* ---------- moves + feed ---------- */
+function renderMoves(){
+  const rc=regionCodes(st.region);
+  const list=st.scen.filter(s=>!rc||rc.has(s.code)).sort((a,b)=>Math.abs(b.p-(b.p30??b.p))-Math.abs(a.p-(a.p30??a.p))||b.p-a.p).slice(0,4);
+  $('#moves').innerHTML=list.map(s=>{const d=s.p-(s.p30??s.p),L=lvl(s.p);
+    return `<div class="move" data-c="${esc(s.code)}" tabindex="0"><div class="cd" style="color:${L.c}">${esc(s.code)}</div><div>${esc(s.title)}</div><div><div class="pc">${s.p}%</div><div class="dl">${d>0?'+':''}${d} pts · ${esc(L.k.toLowerCase())}</div></div></div>`}).join('')||'<p class="mute small">No scenarios in this region yet.</p>';
+}
+$('#moves').addEventListener('click',e=>{const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)});
+$('#moves').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)}});
+function sigHTML(s){
+  const col=CATS[s.cat]||'#566';const url=safeUrl(s.url);
+  const links=(s.links||[]).map(l=>`${esc(l.code)} <span class="${l.eff==='down'?'down':'up'}">${l.eff==='down'?'▼':'▲'}</span> ${esc(l.str)}`).join(' · ');
+  const pl=(s.places||[]).map(id=>(st.places.find(p=>p.id===id)||{name:id}).name).join(', ');
+  return `<div class="sig"><span class="chip" style="background:${col}">${esc(s.cat)}</span>${s.status==='unconfirmed'?' <span class="chip" style="background:var(--l0);color:var(--ink)">unconfirmed tip</span>':''}<p>${esc(s.summary)}</p><div class="meta">${esc(fmt(s.date))}${pl?' · '+esc(pl):''} · ${links}${url?` · <a href="${esc(url)}" target="_blank" rel="noopener">${esc(s.source)}</a>`:' · '+esc(s.source||'')}</div></div>`;
+}
+function renderFeed(){
+  const rc=regionCodes(st.region);
+  const list=st.sig.filter(s=>!rc||(s.links||[]).some(l=>rc.has(l.code))).sort((a,b)=>b.date.localeCompare(a.date));
+  const show=st.feedAll?list:list.slice(0,6);
+  $('#feed').innerHTML=show.map(sigHTML).join('')||'<p class="mute small">No reports yet.</p>';
+  $('#moreFeed').hidden=list.length<=6;$('#moreFeed').textContent=st.feedAll?'Show fewer':`Show all ${list.length} reports`;
+}
+$('#moreFeed').addEventListener('click',()=>{st.feedAll=!st.feedAll;renderFeed()});
+
+/* ---------- map ---------- */
+function proj(lat,lon){const g=st.geo;const x=g.tx+g.s*lon*Math.PI/180;const y=g.ty-g.s*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));return [x,y]}
+function renderMap(){
+  if(!st.geo)return;const g=st.geo,ps=placeScores();
+  let h=`<rect width="${g.W}" height="${g.H}" fill="var(--sea)"/>`;
+  const focus=new Set(['Myanmar','Thailand','Laos','Cambodia','Vietnam','Malaysia','Philippines','Timor-Leste','Singapore','Brunei','Indonesia']);
+  for(const c of g.c)h+=`<path d="${c.d}" fill="${focus.has(c.n)?'var(--land)':'var(--land2)'}" stroke="var(--line)" stroke-width="1"><title>${esc(c.n)}</title></path>`;
+  for(const hb of (st.meta&&st.meta.hubs)||[]){const [x,y]=proj(hb.lat,hb.lon);h+=`<path d="M${x},${y-8}L${x+7},${y+5}L${x-7},${y+5}Z" fill="${hb.confirmed?'var(--ink)':'none'}" stroke="var(--ink)" stroke-width="1.6" opacity=".8"><title>${esc(hb.name+' · '+hb.status)}</title></path>`}
+  const on=ps.filter(p=>!p.offmap);
+  for(const p of [...on].reverse()){const [x,y]=proj(p.lat,p.lon),b=band(p.pc),r=6+p.pc/7;
+    h+=`<g class="pt" data-p="${esc(p.id)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${b.c}" fill-opacity=".85" stroke="var(--card)" stroke-width="2"/><title>${esc(p.name+' · '+p.pc+'%')}</title></g>`}
+  const placed=[];
+  for(const p of on.filter(p=>p.pc>=12)){const [x,y]=proj(p.lat,p.lon),r=6+p.pc/7;const left=x>620;
+    const tw=(p.name.length+5)*7.4,bx=left?x-r-5-tw:x+r+5;
+    if(placed.some(q=>Math.abs(q.y-y)<17&&bx<q.x+q.w&&bx+tw>q.x))continue;placed.push({x:bx,y,w:tw});
+    h+=`<text x="${(left?x-r-5:x+r+5).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${left?'end':'start'}" font-size="13" font-weight="600" fill="var(--ink)" stroke="var(--sea)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(p.name)} ${p.pc}%</text>`}
+  $('#map').innerHTML=h;
+  $('#offmap').innerHTML=ps.filter(p=>p.offmap).map(p=>{const b=band(p.pc);return `<button class="pill" data-p="${esc(p.id)}"><span class="band" style="background:${b.c}">${p.pc}%</span> ${esc(p.name)}</button>`}).join('');
+  $('#rank').innerHTML=ps.slice(0,10).map(p=>{const b=band(p.pc),hb=nearestHub(p);
+    const chips=Object.entries(p.cats).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,n])=>`<span class="chip" style="background:${CATS[c]||'#566'}">${esc(c)}${n>1?' ×'+n:''}</span>`).join('');
+    return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div class="n">${p.rank}</div><div><b>${esc(p.name)}</b> <span class="mute small">${esc(p.country)}</span><div class="chips">${chips}</div>${hb?`<div class="small mute">Nearest known hub: ${esc(hb.name)} · ${hb.k.toLocaleString()} km</div>`:''}</div><div><span class="band" style="background:${b.c}">${esc(b.k)}</span><div class="pc">${p.pc}%</div></div></div>`}).join('');
+}
+for(const id of ['#map','#rank','#offmap']){$(id).addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)});$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)}})}
+
+/* ---------- drawer ---------- */
+let lastFocus=null;
+function openDrawer(html){lastFocus=document.activeElement;$('#drawer').innerHTML='<button class="btn x" id="dx">Close</button>'+html;$('#drawer').classList.add('on');$('#scrim').classList.add('on');$('#drawer').focus();$('#dx').onclick=closeDrawer}
+function closeDrawer(){$('#drawer').classList.remove('on');$('#scrim').classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('#scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+function spark(hist,p){
+  const pts=(hist||[]).map(h=>h.p);if(!pts.length)return '';const w=440,h=70,n=pts.length;
+  const xy=pts.map((v,i)=>[(i/(n-1||1))*(w-20)+10,h-8-(v/100)*(h-16)]);
+  return `<svg viewBox="0 0 ${w} ${h}" width="100%" aria-label="Trend"><polyline points="${xy.map(a=>a.join(',')).join(' ')}" fill="none" stroke="var(--teal)" stroke-width="2.5"/>${xy.map((a,i)=>`<circle cx="${a[0]}" cy="${a[1]}" r="3.5" fill="var(--teal)"/><text x="${a[0]}" y="${h-1}" font-size="10" text-anchor="middle" fill="var(--mute)">${esc(mLab(hist[i].m).slice(0,3))}</text>`).join('')}</svg>`;
+}
+function openScen(code){
+  const s=st.scen.find(x=>x.code===code);if(!s)return;const L=lvl(s.p),d=s.p-(s.p30??s.p);
+  const sigs=st.sig.filter(x=>(x.links||[]).some(l=>l.code===code)).sort((a,b)=>b.date.localeCompare(a.date));
+  openDrawer(`<div class="small mute">${esc(s.code)} · ${esc((REG.find(r=>r[0]===s.region)||[0,s.region])[1])}</div><h2>${esc(s.title)}</h2>
+  <span class="chip" style="background:${L.c}">${esc(L.k)}</span> <b>${s.p}%</b> likely by ${esc(fmt(s.horizon||'2027-03-31'))} <span class="mute small">(${d>0?'+':''}${d} pts in 30 days)</span>
+  ${spark(s.history,s.p)}
+  <h3>What might be happening</h3><p id="dNow">${esc(s.now)}</p><h3>What could happen next</h3><p id="dNext">${esc(s.next)}</p><h3>What to watch for</h3><p id="dWatch">${esc(s.watch)}</p>
+  <h3>Reports behind it (${sigs.length})</h3>${sigs.map(sigHTML).join('')||'<p class="mute small">None yet.</p>'}
+  ${st.res[code]?`<h3>How we will judge it</h3><p class="small">${esc(st.res[code].criteria||'')}</p><p class="small mute">Scored forecast: ${st.res[code].locked?st.res[code].locked.p+'% on '+esc(fmt(st.res[code].locked.date)):'–'} · period ${st.res[code].window?esc(fmt(st.res[code].window.from))+' – '+esc(fmt(st.res[code].window.to)):'–'} · outcome: <b>${esc(st.res[code].outcome||'pending')}</b>${st.res[code].evidence?' · '+esc(st.res[code].evidence):''}</p>`:''}
+  <div id="reass" style="margin-top:16px"></div>`);
+  if(st.admin)$('#drawer').appendChild(outcomeForm(code));
+  if(sample){const box=$('#reass');box.innerHTML='<button class="btn" id="rBtn">Ask Claude to re-assess</button><div id="rOut"></div>';$('#rBtn').onclick=()=>reassess(s,sigs)}
+}
+async function reassess(s,sigs){
+  const out=$('#rOut');out.className='tri';out.textContent='Thinking…';
+  const prompt=`You are an analyst for an early warning system on scam network relocation. Re-assess one scenario using ONLY the reports given. Today is ${today.toDateString()}.
+Scenario ${s.code}: ${s.title}. Current likelihood by ${s.horizon}: ${s.p}%.
+Reports (JSON): ${JSON.stringify(sigs.map(x=>({date:x.date,cat:x.cat,summary:x.summary,source:x.source,links:x.links,status:x.status})))}
+Rules: judge behaviour, never nationality or ethnicity; name no private individuals; plain short sentences.
+Return JSON: {"p": integer 0-100, "now": "2 sentences", "next": "1-2 sentences", "watch": "comma-separated indicators", "why": "1-2 sentences on why p changed or not"}`;
+  try{const r=await sample.json(prompt,{modelTier:'default'});
+    out.textContent=`Suggested: ${r.p}%\n\nNow: ${r.now}\n\nNext: ${r.next}\n\nWatch: ${r.watch}\n\nWhy: ${r.why}`;
+    if(st.admin){const b=document.createElement('button');b.className='btn pri';b.style.marginTop='10px';b.textContent='Save this assessment';b.onclick=async()=>{b.disabled=true;try{const hist=[...(s.history||[])];const m=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');const i=hist.findIndex(h=>h.m===m);const p=Math.max(0,Math.min(100,Math.round(+r.p)));if(i>=0)hist[i]={m,p};else hist.push({m,p});
+      await db.doc('scenarios/'+s.code).update({p,now:String(r.now),next:String(r.next),watch:String(r.watch),history:hist,updated:today.toISOString().slice(0,10)});b.textContent='Saved'}catch(e){b.textContent='Could not save';b.disabled=false}};out.after(b)}
+  }catch(e){out.textContent=e&&e.code==='rate_limited'?'Claude is busy, try again in a minute.':'Could not get an assessment right now.'}
+}
+function openPlace(id){
+  const p=placeScores().find(x=>x.id===id);if(!p)return;const b=band(p.pc),hb=nearestHub(p);
+  const first=p.sigs.length?p.sigs[p.sigs.length-1].date:null,last=p.sigs.length?p.sigs[0].date:null;
+  const stages=['Scouting','Setting up','Operating','Re-emerging'],si=stages.indexOf(p.stage);
+  openDrawer(`<div class="small mute">Next 30 days from ${esc(fmt(today.toISOString().slice(0,10)))}</div><h2>${esc(p.name)}, ${esc(p.country)}</h2>
+  <span class="band" style="background:${b.c}">${esc(b.k)}</span> <b>${p.pc}%</b> risk score · rank ${p.rank} of ${st.places.length}
+  <h3>What drives it</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${Object.entries(p.cats).map(([c,n])=>`<span class="chip" style="background:${CATS[c]||'#566'}">${esc(c)} ×${n}</span>`).join('')||'<span class="mute small">No reports yet</span>'}</div>
+  <h3>Setup clock</h3><table>
+   <tr><td>First report</td><td>${first?esc(fmt(first))+' · '+ago(first)+' days ago':'–'}</td></tr>
+   <tr><td>Latest report</td><td>${last?esc(fmt(last))+' · '+ago(last)+' days ago':'–'}</td></tr>
+   <tr><td>Nearest known hub</td><td>${hb?esc(hb.name)+' ('+esc(hb.status.toLowerCase())+') · '+hb.k.toLocaleString()+' km':'–'}</td></tr>
+   <tr><td>Stage (analyst view)</td><td>${esc(p.stage||'–')}<div class="stage">${stages.map((s,i)=>`<div class="${i<=si?'on':''}"></div>`).join('')}</div><div class="stagel">${stages.map(s=>`<span>${s}</span>`).join('')}</div></td></tr></table>
+  <h3>Reports here (${p.sigs.length})</h3>${p.sigs.map(sigHTML).join('')||'<p class="mute small">None yet.</p>'}
+  <p style="margin-top:16px"><a class="btn pri" href="#tip" id="repHere" style="text-decoration:none;display:inline-flex;align-items:center">Report something here</a></p>`);
+  $('#repHere').onclick=()=>closeDrawer();
+}
+
+$('#catLegend').innerHTML=Object.entries(CATS).map(([c,v])=>`<span class="chip" style="background:${v}">${c}</span>`).join('');
+/* ---------- track record ---------- */
+const OUT={'happened':1,'not happened':0,'partly':.5};
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pct=x=>x==null?'–':Math.round(x*100)+'%';
+function finalP(s,to){const d=(s.daily||[]).filter(x=>x.d<=to).sort((a,b)=>a.d.localeCompare(b.d));if(d.length)return d[d.length-1].p;const h=(s.history||[]).find(x=>x.m===to.slice(0,7));return h?h.p:s.p}
+function periods(){const m=new Map();Object.values(st.res).forEach(r=>{if(r.window)m.set(r.window.from+'|'+r.window.to,r.window)});return [...m.entries()].sort((a,b)=>b[1].to.localeCompare(a[1].to))}
+function recRows(){
+  const per=$('#recPeriod').value,basis=$('#recBasis').value;
+  return Object.values(st.res).filter(r=>r.window&&r.window.from+'|'+r.window.to===per).map(r=>{
+    const s=st.scen.find(x=>x.code===r.code)||{code:r.code,title:r.title||r.code,region:''};
+    const p=basis==='final'?finalP(s,r.window.to):(r.locked?r.locked.p:s.p);
+    const o=r.outcome||'pending',ov=o in OUT?OUT[o]:null;
+    const correct=(o==='happened'||o==='not happened')?((p>=50)===(o==='happened')):null;
+    return {r,s,p,o,ov,correct}}).sort((a,b)=>(a.s.order??99)-(b.s.order??99));
+}
+function stats(rows){
+  const sc=rows.filter(x=>x.ov!=null),bin=rows.filter(x=>x.correct!=null),c=bin.filter(x=>x.correct).length;
+  const brier=sc.length?sc.reduce((a,x)=>a+(x.p/100-x.ov)**2,0)/sc.length:null;
+  return {n:rows.length,resolved:rows.filter(x=>x.o!=='pending').length,scored:sc.length,bin:bin.length,correct:c,acc:bin.length?c/bin.length:null,brier,
+    skill:brier==null?null:1-brier/.25,happened:bin.filter(x=>x.o==='happened').length,caught:bin.filter(x=>x.o==='happened'&&x.p>=50).length,
+    warned:bin.filter(x=>x.p>=50).length,falseAl:bin.filter(x=>x.o==='not happened'&&x.p>=50).length};
+}
+const ocol={happened:'var(--l3)','not happened':'var(--teal)',partly:'var(--l1)',unclear:'var(--l0)',pending:'var(--l0)'};
+function renderRecord(){
+  const ps=periods(),sel=$('#recPeriod'),cur=sel.value;
+  sel.innerHTML=ps.length?ps.map(([k,w])=>`<option value="${esc(k)}">${esc(fmt(w.from))} – ${esc(fmt(w.to))}</option>`).join(''):'<option value="">No forecast periods yet</option>';
+  if(ps.some(([k])=>k===cur))sel.value=cur;
+  const rows=recRows(),S=stats(rows),w=ps.length?(ps.find(([k])=>k===sel.value)||ps[0])[1]:null;
+  const pend=w&&S.resolved<S.n?`pending until ${fmt(w.to)}`:'';
+  const K=[[`${S.resolved} of ${S.n}`,'scenarios resolved'+(pend?', rest '+pend:'')],[S.bin?`${S.correct} of ${S.bin}`:'–','correct calls'],[pct(S.acc),'accuracy rate'],
+    [S.brier==null?'–':S.brier.toFixed(3),S.skill==null?'Brier score (lower is better)':`Brier score · ${S.skill>=0?'+':''}${Math.round(S.skill*100)}% vs always saying 50%`],
+    [S.bin?`${S.caught} of ${S.happened}`:'–',S.bin?`events that happened were flagged at 50%+ · ${S.falseAl} false alarm${S.falseAl===1?'':'s'}`:'events caught and false alarms']];
+  $('#recK').innerHTML=K.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const bins=[[0,40,'Under 40%'],[40,60,'40–59%'],[60,75,'60–74%'],[75,101,'75%+']];
+  $('#recCal').innerHTML=bins.map(([a,b,l])=>{const xs=rows.filter(x=>x.ov!=null&&x.p>=a&&x.p<b);const f=xs.length?xs.reduce((s,x)=>s+x.p,0)/xs.length:null,o=xs.length?xs.reduce((s,x)=>s+x.ov,0)/xs.length*100:null;
+    return `<span>${l}<br><span class="mute">${xs.length} scored</span></span><div><div class="tr" title="Average forecast"><i style="width:${f??0}%;background:var(--teal)"></i></div><div class="tr" style="margin-top:4px" title="Share that happened"><i style="width:${o??0}%;background:var(--acc)"></i></div></div><span>${f==null?'–':Math.round(f)+'%'}<br>${o==null?'–':Math.round(o)+'%'}</span>`}).join('')+
+    `<span></span><span class="small mute"><span style="color:var(--teal)">■</span> forecast &nbsp; <span style="color:var(--acc)">■</span> happened</span><span></span>`;
+  const regs=[...new Set(rows.map(x=>x.s.region))];
+  $('#recReg').innerHTML=`<table class="res"><tr><th>Region</th><th>Scenarios</th><th>Correct</th><th>Brier</th></tr>${regs.map(g=>{const t=stats(rows.filter(x=>x.s.region===g));return `<tr><td>${esc((REG.find(r=>r[0]===g)||[0,g])[1])}</td><td>${t.n}</td><td>${t.bin?t.correct+' of '+t.bin:'pending'}</td><td>${t.brier==null?'–':t.brier.toFixed(3)}</td></tr>`}).join('')}</table>`;
+  $('#recTab').innerHTML=`<thead><tr><th>Scenario</th><th>Forecast</th><th>Outcome</th><th>Correct</th><th>How we judge it / evidence</th></tr></thead><tbody>${rows.map(x=>{
+    const srcs=(x.r.sources||[]).map(s=>{const u=safeUrl(s.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.source||'source')}</a>`:esc(s.source||'')}).join(', ');
+    return `<tr data-c="${esc(x.s.code)}"><td><b>${esc(x.s.code)}</b> ${esc(x.s.title)}</td><td><b>${x.p}%</b><div class="small mute">start ${x.r.locked?x.r.locked.p+'%':'–'} · now ${x.s.p??'–'}%</div></td><td><span class="chip" style="background:${ocol[x.o]||'var(--l0)'}${x.o==='pending'||x.o==='unclear'?';color:var(--ink)':''}">${esc(x.o)}</span></td><td>${x.correct==null?'<span class="mute">–</span>':x.correct?'<span class="ok1">✓ yes</span>':'<span class="no1">✗ no</span>'}</td><td class="small">${x.r.evidence?esc(x.r.evidence)+(srcs?' · '+srcs:''):'<span class="mute">Test: '+esc(x.r.criteria||'')+'</span>'}</td></tr>`}).join('')}</tbody>`;
+}
+$('#recPeriod').addEventListener('change',renderRecord);$('#recBasis').addEventListener('change',renderRecord);
+$('#recTab').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-c]');if(r)openScen(r.dataset.c)});
+$('#copyRec').addEventListener('click',async()=>{
+  const rows=recRows(),S=stats(rows),opt=$('#recPeriod').selectedOptions[0];
+  const t=[`ShiftWatch track record, ${opt?opt.textContent:''}`,`Scored: forecast made ${$('#recBasis').selectedOptions[0].textContent}`,
+    `Resolved: ${S.resolved} of ${S.n} · Correct: ${S.bin?S.correct+' of '+S.bin:'pending'} · Accuracy: ${pct(S.acc)} · Brier: ${S.brier==null?'–':S.brier.toFixed(3)}${S.skill==null?'':' ('+(S.skill>=0?'+':'')+Math.round(S.skill*100)+'% vs always 50%)'}`,
+    `Events that happened flagged at 50%+: ${S.caught} of ${S.happened} · False alarms: ${S.falseAl}`,'',
+    ...rows.map(x=>`${x.s.code} ${x.s.title}: ${x.p}% → ${x.o}${x.correct==null?'':x.correct?' (correct)':' (wrong)'}${x.r.evidence?' · '+x.r.evidence:''}`)];
+  const bt=$('#btOut').dataset.txt;if(bt)t.push('',bt);
+  try{await navigator.clipboard.writeText(t.join('\n'));$('#copied').textContent='Report copied.'}catch(e){$('#copied').textContent='Copy was blocked by the browser.'}
+});
+
+/* city backtest */
+function scoreAt(pid,ref){
+  const R=toDate(ref);let tot=0;
+  for(const s of st.sig){if(!(s.places||[]).includes(pid)||s.date>ref)continue;
+    const ups=(s.links||[]).filter(l=>l.eff!=='down'),strg=Math.max(0,...(s.links||[]).map(l=>W[l.str]||.15));
+    const age=Math.max(0,(R-toDate(s.date))/864e5);tot+=(ups.length?1:-.5)*strg*Math.pow(.5,age/60)*(s.status==='unconfirmed'?.5:1)}
+  return Math.min(.97,Math.max(0,1-Math.exp(-tot)));
+}
+function renderBacktest(){
+  const from=$('#btFrom').value,to=$('#btTo').value,out=$('#btOut');
+  if(!from||!to||!st.sig.length){out.innerHTML='';return}
+  let tp=0,fp=0,fn=0,tn=0,br=0,n=0;const miss={},hit={};
+  const last=new Date(today);last.setDate(last.getDate()-30);
+  for(let t=toDate(from);t<=toDate(to)&&t<=last;t.setDate(t.getDate()+7)){
+    const ts=iso(t),e=new Date(t);e.setDate(e.getDate()+30);const es=iso(e);
+    for(const p of st.places){const sc=scoreAt(p.id,ts),warn=sc>=.2;
+      const act=st.sig.some(s=>(s.places||[]).includes(p.id)&&s.date>ts&&s.date<=es);
+      br+=(sc-(act?1:0))**2;n++;
+      if(warn&&act){tp++;hit[p.name]=(hit[p.name]||0)+1}else if(warn)fp++;else if(act){fn++;miss[p.name]=(miss[p.name]||0)+1}else tn++}}
+  if(!n){out.innerHTML='<p class="small mute">Pick a period that ends at least 30 days ago, so outcomes can be checked.</p>';delete out.dataset.txt;return}
+  const f=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>`${esc(k)} (${v})`).join(', ')||'none';
+  out.innerHTML=`<div class="rk" style="margin-top:14px"><div><b>${n}</b><span>city-week checks</span></div><div><b>${f(tp,tp+fp)}</b><span>warnings that came true (${tp} of ${tp+fp})</span></div><div><b>${f(tp,tp+fn)}</b><span>activity that had a warning first (${tp} of ${tp+fn})</span></div><div><b>${f(fp,fp+tn)}</b><span>false alarm rate</span></div><div><b>${(br/n).toFixed(3)}</b><span>Brier score · accuracy ${f(tp+tn,n)}</span></div></div>
+  <p class="small">Warned and it happened most: ${top(hit)}. Activity with no warning first: ${top(miss)}.</p>
+  <p class="small mute">Read with care: this uses the reports in the database today, dated by when events happened. Places with more news coverage look more active, and the database only starts in mid-2026, so early weeks have little history to warn from.</p>`;
+  out.dataset.txt=`City risk check ${fmt(from)} – ${fmt(to)}: ${n} city-week checks · warnings that came true ${f(tp,tp+fp)} · activity warned first ${f(tp,tp+fn)} · false alarm rate ${f(fp,fp+tn)} · accuracy ${f(tp+tn,n)} · Brier ${(br/n).toFixed(3)}`;
+}
+function btRange(all){const ds=st.sig.map(s=>s.date).sort();if(!ds.length)return;const from=all?ds[0]:iso(new Date(today.getTime()-120*864e5));$('#btFrom').value=from<ds[0]?ds[0]:from;$('#btTo').value=iso(today);renderBacktest()}
+$('#bt90').addEventListener('click',()=>btRange(false));$('#btAll').addEventListener('click',()=>btRange(true));
+$('#btFrom').addEventListener('change',renderBacktest);$('#btTo').addEventListener('change',renderBacktest);
+
+/* owner: record outcome */
+function outcomeForm(code){
+  const r=st.res[code]||{},box=document.createElement('div');
+  box.innerHTML=`<h3>Record the outcome</h3><div style="display:grid;gap:8px"><select id="oSel">${['pending','happened','not happened','partly','unclear'].map(o=>`<option${(r.outcome||'pending')===o?' selected':''}>${o}</option>`).join('')}</select><textarea id="oEv" placeholder="What happened, in one or two sentences">${esc(r.evidence||'')}</textarea><input id="oSrc" placeholder="Source name" value="${esc((r.sources&&r.sources[0]&&r.sources[0].source)||'')}"><input id="oUrl" placeholder="https://…" value="${esc((r.sources&&r.sources[0]&&r.sources[0].url)||'')}"><button class="btn pri" id="oSave">Save outcome</button><span id="oMsg" class="small mute"></span></div>`;
+  box.querySelector('#oSave').onclick=async()=>{const s=st.scen.find(x=>x.code===code);const u=box.querySelector('#oUrl').value.trim();
+    const doc={...r,code,criteria:r.criteria||'',window:r.window||{from:iso(today),to:(s&&s.horizon)||'2027-03-31'},locked:r.locked||{p:s?s.p:0,date:iso(today)},
+      outcome:box.querySelector('#oSel').value,evidence:box.querySelector('#oEv').value.trim(),sources:u||box.querySelector('#oSrc').value.trim()?[{source:box.querySelector('#oSrc').value.trim(),url:/^https:\/\//.test(u)?u:''}]:[],resolvedOn:iso(today),by:'owner'};
+    try{await db.doc('resolutions/'+code).set(doc);box.querySelector('#oMsg').textContent='Saved.'}catch(e){box.querySelector('#oMsg').textContent='Could not save.'}};
+  return box;
+}
+
+/* ---------- boot ---------- */
+function renderAll(){renderKPI();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
+fetch('geo.json').then(r=>r.json()).then(g=>{st.geo=g;renderMap()}).catch(()=>{});
+const tmo=setTimeout(()=>{if(!st.scen.length)notice('Live data is taking longer than usual to load. Please check your connection and refresh.')},10000);
+const TIP_URL='';
+if(TIP_URL){$('#tipLink').href=TIP_URL;$('#tipSoon').hidden=true}else{$('#tipLinkWrap').hidden=true}
+Promise.all(['scenarios','signals','places','meta','resolutions'].map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(([sc,sg,pl,me,rs])=>{
+  clearTimeout(tmo);
+  if(!sc){notice('Could not load the latest data. Please refresh in a minute.');return}
+  st.scen=sc||[];st.sig=sg||[];st.places=pl||[];st.meta=me;st.res={};(rs||[]).forEach(r=>{if(r&&r.code)st.res[r.code]=r});
+  notice('');renderAll();
+});
+/* tabs highlight */
+const secs=['live','cities','record','how','tip'];
+addEventListener('scroll',()=>{let cur='live';for(const id of secs){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<140)cur=id}document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+}
+</script>
+</body>
+</html>

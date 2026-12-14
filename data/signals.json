@@ -1,0 +1,725 @@
+[
+{
+"added": "2026-12-14",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-12",
+"id": "s33",
+"links": [
+{
+"code": "GL-C",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"colombo"
+],
+"source": "Daily News (Sri Lanka)",
+"status": "verified",
+"summary": "Sri Lanka police say 1,465 foreigners have been arrested for computer crimes so far in 2026, against 26 in 2025 and 573 in 2024, and that monitoring of foreign groups continues.",
+"url": "https://dailynews.lk/2026/12/12/lawnorder/1056614/police-have-arrested-1465-foreigners-for-computer-crimes-spokesperson/"
+},
+{
+"added": "2026-12-14",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-06",
+"id": "s31",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"pyinoolwin"
+],
+"source": "The Star / Eleven Media (ANN)",
+"status": "verified",
+"summary": "Two raids on houses in a village in Pyin Oo Lwin Township, Mandalay Region, detained 36 people running online scam and gambling operations, with hundreds of phones and computers seized. Shows small residential cells spreading into the Mandalay area.",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/six-arrested-in-myanmar-crackdown-on-online-scams-and-illegal-gambling"
+},
+{
+"added": "2026-12-14",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-04",
+"id": "s32",
+"links": [
+{
+"code": "GL-C",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"colombo"
+],
+"source": "AFP via The Star",
+"status": "verified",
+"summary": "Police raided a suspected scam centre in Colombo on a tip from Chinese authorities and arrested 120 foreigners. Reporting links Sri Lanka's growing scam scene to groups pushed out of Southeast Asian compounds, drawn by easy tourist visas and fast internet.",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/06/sri-lanka-arrests-120-in-chinese-backed-scam-crackdown"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Recruitment",
+"date": "2026-12-04",
+"id": "s28",
+"links": [
+{
+"code": "GL-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [],
+"source": "The National",
+"status": "verified",
+"summary": "Trafficked scam workers now come from five times as many nationalities as in 2023, with 26 countries added since March.",
+"url": "https://thenationalnews.com/news/2026/12/04/how-scam-centres-snare-workers-from-around-world-to-target-victims-with-familiar-accent/"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-11-26",
+"id": "s29",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "TH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [],
+"source": "The Nation via ANN",
+"status": "verified",
+"summary": "Former prosecutor Erin West says syndicates are rebuilding deeper inside Myanmar and that Bangkok remains the main transit point for people lured to the compounds.",
+"url": "https://asianews.network/?p=317185"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-21",
+"id": "s01",
+"links": [
+{
+"code": "MM-C",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"mongkung"
+],
+"source": "The Star / Xinhua",
+"status": "verified",
+"summary": "Security forces arrested 25 people running an online financial scam site in Mong Kung, southern Shan. They had crossed from Yunnan via Panghsang in early November.",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/23/myanmar-arrests-25-chinese-nationals-in-southern-shan-state-over-online-scam-operation"
+},
+{
+"added": "2026-12-14",
+"by": "daily scan",
+"cat": "Protection",
+"date": "2026-11-19",
+"id": "s34",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"threepagodas"
+],
+"source": "US Treasury (OFAC)",
+"status": "verified",
+"summary": "US Treasury sanctioned two DKBA commanders for protecting scam compounds on the Thai-Myanmar border, including at Three Pagodas Pass, plus a Cambodia-based compound owner and two linked companies.",
+"url": "https://home.treasury.gov/news/press-releases/sb0695"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-16",
+"id": "s07",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"bavet"
+],
+"source": "Phnom Penh Post via ANN",
+"status": "verified",
+"summary": "Raids on rented villas in Bavet; villas in Koh Kong sealed after a journalist linked them to a deputy governor's wife accused of renting to scammers.",
+"url": "https://asianews.network/?p=316060"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-14",
+"id": "s22",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"ilocos"
+],
+"source": "Philippine Daily Inquirer via ANN",
+"status": "verified",
+"summary": "NBI raided a scam hub in Currimao, Ilocos Norte, dressed up as an FBI office; 11 Filipinos rescued.",
+"url": "https://asianews.network/?p=315744"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-14",
+"id": "s03",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"yangon"
+],
+"source": "The Star",
+"status": "verified",
+"summary": "106 people detained over online scams and illegal gambling in Thaketa Township, Yangon, including a person wanted in China.",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/14/myanmar-arrests-106-in-online-scam-and-gambling-crackdown-including-chinese-national-wanted-by-china"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Protection",
+"date": "2026-11-11",
+"id": "s02",
+"links": [
+{
+"code": "MM-C",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [],
+"source": "The Irrawaddy",
+"status": "verified",
+"summary": "Local accounts describe the scam industry expanding in Shan State under regime-aligned militias, with newcomers building compounds near Manpang village before starting operations.",
+"url": "https://www.irrawaddy.com/?p=156468"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-11-10",
+"id": "s30",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "GL-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [],
+"source": "Tech Policy Press",
+"status": "verified",
+"summary": "Bosses displaced from Cambodia moved into hotels, restaurants and apartments in Cambodia, Myanmar, Vietnam, Timor-Leste and as far as Croatia and Nigeria.",
+"url": "https://techpolicy.press/cambodias-scam-crackdown-has-failed-to-stop-the-industrys-global-spread"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-09",
+"id": "s18",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"melaka"
+],
+"source": "New Straits Times",
+"status": "verified",
+"summary": "Police raided a building in Taman Kota Shahbandar, Melaka, used as a call centre for an online scam syndicate; 11 foreigners arrested.",
+"url": "https://www.nst.com.my/amp/news/regional/2026/11/1575489/11-thai-nationals-arrested-melaka-over-suspected-online-scam"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-09",
+"id": "s12",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"pattaya"
+],
+"source": "Pattaya Mail",
+"status": "verified",
+"summary": "Immigration police dismantled a romance-investment scam base in a rented luxury house in Nongprue, Chonburi; 10 foreigners arrested, losses estimated above 300 million baht.",
+"url": "https://www.pattayamail.com/news/police-bust-love-investment-scam-base-in-pattaya-arrest-10-foreigners-571673"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-07",
+"id": "s08",
+"links": [
+{
+"code": "KH-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Bernama / Xinhua",
+"status": "verified",
+"summary": "Cambodia reports 972 scam operations hit and 23,760 foreigners repatriated between July 2025 and October 2026.",
+"url": "https://bernama.com/en/world/news.php?id=2631425"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-10-31",
+"id": "s25",
+"links": [
+{
+"code": "GL-A",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"antananarivo"
+],
+"source": "SBS / AFP",
+"status": "verified",
+"summary": "Madagascar raids exposed a group that moved its compounds from Cambodia to Antananarivo in May 2026, recruiting Africans through social media.",
+"url": "https://www.sbs.com.au/news/article/first-southeast-asia-now-madagascar-scam-centres-spread-globally/h2ycjff8y"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-10-22",
+"id": "s13",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "VN-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bangkok"
+],
+"source": "The Nation",
+"status": "verified",
+"summary": "11 arrested in raids on three properties in Bangkok's Sai Mai district; members had arrived from Ho Chi Minh City and rented a luxury house as a base since April 2026.",
+"url": "https://www.nationthailand.com/news/general/40072625"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-10-19",
+"id": "s04",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"hpaan",
+"yangon",
+"mandalay"
+],
+"source": "The Irrawaddy",
+"status": "verified",
+"summary": "Thousands linked to Myawaddy syndicates moved to Yangon and Mandalay with help from Karen armed groups, in groups of 2 to 10. Hpa-An hotels reported full; a bus operator was hired to ferry groups on to Mandalay.",
+"url": "https://www.irrawaddy.com/news/burma/junta-aligned-karen-militia-relocating-chinese-scam-workers-to-myanmar-cities.html"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Protection",
+"date": "2026-10-16",
+"id": "s23",
+"links": [
+{
+"code": "TL-A",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"dili"
+],
+"source": "OCCRP",
+"status": "verified",
+"summary": "Timor-Leste police have arrested 448 people since July and seized 62 Starlink terminals; some offenders went back to work after release as there is no cyberfraud law.",
+"url": "https://occrp.org/en/news/scammers-timor-leste-go-straight-back-to-work"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-10-12",
+"id": "s21",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"manila"
+],
+"source": "GMA News",
+"status": "verified",
+"summary": "76 foreigners arrested at an investment-scam operation in Cubao, Quezon City; immigration says operators have evolved beyond classic POGOs.",
+"url": "https://www.gmanetwork.com/news/topstories/metro/1005827/76-foreigners-nabbed-in-pogo-like-operation-in-cubao-quezon-city/story/"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-10-08",
+"id": "s24",
+"links": [
+{
+"code": "GL-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"portmoresby"
+],
+"source": "OCCRP",
+"status": "verified",
+"summary": "Police in Papua New Guinea believe a scam ring raided there had relocated from Cambodia to escape the crackdown.",
+"url": "https://occrp.org/en/news/police-say-scam-center-busted-in-png-had-moved-from-cambodia"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-10-07",
+"id": "s15",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bangkok"
+],
+"source": "The Nation",
+"status": "verified",
+"summary": "Cyber police raided a luxury home in Bangkok linked to a call-centre network that targeted students, seizing about 100 million baht in assets.",
+"url": "https://www.nationthailand.com/news/general/40071954"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-10-02",
+"id": "s20",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"zamboanga"
+],
+"source": "Al Jazeera",
+"status": "verified",
+"summary": "Largest POGO-style raid of 2026 in Zamboanga Sibugay: 244 foreigners arrested across sites.",
+"url": "https://www.aljazeera.com/news/2026/10/4/philippines-arrests-244-suspects-in-online-scam-crackdown"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-09-29",
+"id": "s19",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"kl"
+],
+"source": "The Star",
+"status": "verified",
+"summary": "74 foreigners arrested at eight Kuala Lumpur premises used as calling centres for gambling and scams, and as hostels for operators.",
+"url": "https://www.thestar.com.my/news/nation/2026/09/29/online-gambling-calling-centres-raided-in-kl-74-foreigners-nabbed"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Infrastructure",
+"date": "2026-09-24",
+"id": "s05",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "The Irrawaddy",
+"status": "verified",
+"summary": "Scam operations surging back in Shwe Kokko months after the claimed demolition. A worker said new sites have opened and job ads have increased.",
+"url": "https://www.irrawaddy.com/?p=155772"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-09-22",
+"id": "s09",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "AGBrief",
+"status": "verified",
+"summary": "Cambodian officials say large compounds are cleared but syndicates are moving to rented houses, apartments, condos, cafés and mobile sites.",
+"url": "https://agbrief.com/news/cambodia/22/09/2026/cambodia-says-major-scam-compounds-cleared-but-networks-move-to-smaller-sites/"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Money",
+"date": "2026-09-09",
+"id": "s26",
+"links": [
+{
+"code": "ML-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [],
+"source": "Elliptic",
+"status": "verified",
+"summary": "US sanctions on Xinbi Guarantee; US$52.8 million in linked crypto frozen and Telegram channels deleted.",
+"url": "https://www.elliptic.co/insights/elliptic-helps-us-secret-service-freeze-xinbi-scam-marketplace-assets/"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-09-08",
+"id": "s14",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"bangkok"
+],
+"source": "The Nation",
+"status": "verified",
+"summary": "A call-centre group that fled a neighbouring country rented a luxury house in Bang Phli, Samut Prakan, as an office impersonating prosecutors; the third such group raided in Thailand.",
+"url": "https://www.nationthailand.com/news/general/40070794"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-07-28",
+"id": "s06",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"hpaan",
+"yangon",
+"mandalay"
+],
+"source": "The Irrawaddy",
+"status": "verified",
+"summary": "Syndicates moving from the Thai border to Hpa-An, Mon State and regime-controlled cities including Mandalay and Yangon.",
+"url": "https://irrawaddy.com/news/myanmars-crisis-the-world/myanmar-border-scams-move-inland-as-regional-crackdown-intensifies.html"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-07-17",
+"id": "s10",
+"links": [
+{
+"code": "LA-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"thakhek"
+],
+"source": "Thairath",
+"status": "verified",
+"summary": "Thai investigation: a network linked to the Golden Triangle SEZ has split and set up a new base at the 'Port City' development in Khammouane, Laos.",
+"url": "https://en.thairath.co.th/news/local/2946003"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-07-09",
+"id": "s11",
+"links": [
+{
+"code": "LA-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"vientiane"
+],
+"source": "Thairath",
+"status": "verified",
+"summary": "Sources describe Vientiane as a new stronghold for scam gangs, with suspicious rentals traced by Nong Khai immigration officers.",
+"url": "https://en.thairath.co.th/scoop/theissue/2943882"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Money",
+"date": "2026-07-01",
+"id": "s17",
+"links": [
+{
+"code": "VN-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"hcmc"
+],
+"source": "VnEconomy",
+"status": "verified",
+"summary": "A laundering ring serving online gambling used 266 bank accounts and apartments in three Ho Chi Minh City complexes, moving over US$38 million in two months.",
+"url": "https://en.vneconomy.vn/transnational-money-laundering-ring-worth-over-38-mln-dismantled.htm"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-06-21",
+"id": "s16",
+"links": [
+{
+"code": "VN-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"hcmc"
+],
+"source": "VietNamNet",
+"status": "verified",
+"summary": "Ho Chi Minh City police disrupted groups that entered to survey sites, rent premises and install networks for scam centres; some leaders had run operations in Cambodia.",
+"url": "https://vietnamnet.vn/en/foreign-cyber-fraud-networks-disrupted-before-launch-in-hcmc-2528415.html"
+},
+{
+"added": "2026-12-13",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-04-29",
+"id": "s27",
+"links": [
+{
+"code": "GL-B",
+"eff": "down",
+"str": "moderate"
+}
+],
+"places": [
+"dubai"
+],
+"source": "US Department of Justice",
+"status": "verified",
+"summary": "Dubai Police, the FBI and China's Ministry of Public Security shut nine scam centres, with at least 276 arrests.",
+"url": "https://www.justice.gov/opa/pr/coordinated-takedown-scam-centers-leads-least-276-arrests-alleged-managers-and-recruiters"
+}
+]

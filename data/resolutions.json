@@ -1,0 +1,257 @@
+[
+{
+"by": "",
+"code": "GL-A",
+"criteria": "A credible report in the period of a scam compound newly found in Africa or the Pacific with links to Southeast Asian networks.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 66
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "GL-B",
+"criteria": "A credible report in the period of scam centres operating again in the UAE or another Gulf state, linked to Southeast Asian networks.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 35
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "GL-C",
+"criteria": "A credible report in the period of scam operations linked to Southeast Asian networks found or raided in Sri Lanka or another South Asian country.",
+"evidence": "",
+"locked": {
+"date": "2026-12-14",
+"p": 65
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "KH-A",
+"criteria": "At least two credible reports in the period of scam operations found in houses, villas, condos, shops or other small sites in Cambodia.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 84
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "KH-B",
+"criteria": "A credible report in the period of a large compound (hundreds of workers) operating again in Cambodia.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 22
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "LA-A",
+"criteria": "A credible report in the period of scam operations found, raided or newly set up in Lao Mekong towns outside the Golden Triangle SEZ (e.g. Thakhek, Vientiane, Savannakhet).",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 62
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "ML-A",
+"criteria": "A credible report in the period that scam-linked merchants moved to a new or relaunched Telegram or crypto guarantee marketplace.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 72
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "MM-A",
+"criteria": "At least two credible reports between 14 Dec 2026 and 31 Mar 2027 of scam operations found, raided or newly set up in Hpa-An/Kayin, Mon State, Yangon or Mandalay.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 82
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "MM-B",
+"criteria": "A credible report that scam operations are running in Shwe Kokko, KK Park or elsewhere in Myawaddy township at any point in the period.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 76
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "MM-C",
+"criteria": "A credible report of new or expanded scam compounds, or raids on operating scam sites, in Shan State during the period.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 70
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "MY-A",
+"criteria": "At least two raids in the period on scam call centres in Malaysian cities.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 50
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "PH-A",
+"criteria": "At least two raids in the period on scam hubs in the Philippines.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 58
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "TH-A",
+"criteria": "At least two raids in the period on scam call-centre cells in rented houses or condos in Bangkok or neighbouring provinces.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 74
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "TL-A",
+"criteria": "A credible report in the period of new scam operations, raids or arrests linked to scam centres in Timor-Leste.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 60
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"by": "",
+"code": "VN-A",
+"criteria": "A credible report in the period of a foreign-linked scam centre or group found or disrupted while operating or setting up in Vietnam.",
+"evidence": "",
+"locked": {
+"date": "2026-12-13",
+"p": 55
+},
+"outcome": "pending",
+"resolvedOn": "",
+"sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+}
+]

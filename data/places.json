@@ -1,0 +1,218 @@
+[
+{
+"country": "Madagascar",
+"id": "antananarivo",
+"lat": -18.88,
+"lon": 47.51,
+"name": "Antananarivo",
+"offmap": true,
+"stage": "Re-emerging"
+},
+{
+"country": "Thailand",
+"id": "bangkok",
+"lat": 13.7,
+"lon": 100.6,
+"name": "Bangkok area",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Cambodia",
+"id": "bavet",
+"lat": 11.07,
+"lon": 106.13,
+"name": "Bavet",
+"offmap": false,
+"stage": "Re-emerging"
+},
+{
+"country": "Sri Lanka",
+"id": "colombo",
+"lat": 6.93,
+"lon": 79.86,
+"name": "Colombo",
+"offmap": true,
+"stage": "Operating"
+},
+{
+"country": "Timor-Leste",
+"id": "dili",
+"lat": -8.56,
+"lon": 125.57,
+"name": "Dili",
+"offmap": false,
+"stage": "Re-emerging"
+},
+{
+"country": "UAE",
+"id": "dubai",
+"lat": 25.2,
+"lon": 55.27,
+"name": "Dubai",
+"offmap": true,
+"stage": "Operating"
+},
+{
+"country": "Vietnam",
+"id": "hcmc",
+"lat": 10.78,
+"lon": 106.7,
+"name": "Ho Chi Minh City",
+"offmap": false,
+"stage": "Setting up"
+},
+{
+"country": "Myanmar",
+"id": "hpaan",
+"lat": 16.89,
+"lon": 97.63,
+"name": "Hpa-An",
+"offmap": false,
+"stage": "Setting up"
+},
+{
+"country": "Philippines",
+"id": "ilocos",
+"lat": 17.99,
+"lon": 120.49,
+"name": "Ilocos Norte",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Malaysia",
+"id": "kl",
+"lat": 3.14,
+"lon": 101.69,
+"name": "Kuala Lumpur",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
+"id": "mandalay",
+"lat": 21.97,
+"lon": 96.08,
+"name": "Mandalay",
+"offmap": false,
+"stage": "Setting up"
+},
+{
+"country": "Philippines",
+"id": "manila",
+"lat": 14.6,
+"lon": 120.98,
+"name": "Metro Manila",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Malaysia",
+"id": "melaka",
+"lat": 2.19,
+"lon": 102.25,
+"name": "Melaka",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
+"id": "mongkung",
+"lat": 21.62,
+"lon": 97.52,
+"name": "Mong Kung, Shan",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
+"id": "myawaddy",
+"lat": 16.8,
+"lon": 98.52,
+"name": "Myawaddy / Shwe Kokko",
+"offmap": false,
+"stage": "Re-emerging"
+},
+{
+"country": "Thailand",
+"id": "pattaya",
+"lat": 12.93,
+"lon": 100.88,
+"name": "Pattaya / Chonburi",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Cambodia",
+"id": "phnompenh",
+"lat": 11.56,
+"lon": 104.92,
+"name": "Phnom Penh",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Papua New Guinea",
+"id": "portmoresby",
+"lat": -9.44,
+"lon": 147.18,
+"name": "Papua New Guinea",
+"offmap": true,
+"stage": "Re-emerging"
+},
+{
+"country": "Myanmar",
+"id": "pyinoolwin",
+"lat": 22.03,
+"lon": 96.46,
+"name": "Pyin Oo Lwin",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Laos",
+"id": "thakhek",
+"lat": 17.41,
+"lon": 104.83,
+"name": "Thakhek",
+"offmap": false,
+"stage": "Setting up"
+},
+{
+"country": "Myanmar",
+"id": "threepagodas",
+"lat": 15.3,
+"lon": 98.4,
+"name": "Three Pagodas Pass",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Laos",
+"id": "vientiane",
+"lat": 17.97,
+"lon": 102.6,
+"name": "Vientiane",
+"offmap": false,
+"stage": "Setting up"
+},
+{
+"country": "Myanmar",
+"id": "yangon",
+"lat": 16.84,
+"lon": 96.17,
+"name": "Yangon",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Philippines",
+"id": "zamboanga",
+"lat": 7.8,
+"lon": 122.6,
+"name": "Zamboanga Sibugay",
+"offmap": false,
+"stage": "Operating"
+}
+]
