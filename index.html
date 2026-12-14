@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShiftWatch</title>
-<meta name="claude:search" content="ShiftWatch is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, flowing arcs and a ranked city list.">
+<title>Scamora</title>
+<meta name="claude:search" content="Scamora is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, flowing arcs and a ranked city list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -39,9 +39,9 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="hero">
   <div class="wrap">
-    <div class="lab">ShiftWatch · early warning for scam network movement</div>
+    <div class="lab">Scamora · early warning for scam network movement</div>
     <h1>Where scam networks are moving next</h1>
-    <p>When a compound is raided, the network behind it moves. ShiftWatch reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
+    <p>When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
     <nav class="tabs" aria-label="Sections">
       <a href="#live" class="on">Live</a><a href="#cities">City risk</a><a href="#record">Track record</a><a href="#how">How it works</a><a href="#tip">Send a tip</a>
     </nav>
@@ -253,7 +253,7 @@ textarea{min-height:110px;resize:vertical}
   <div class="tipw">
     <div>
       <p>Seen something that could be a scam operation setting up? For example a group renting a whole hotel floor for months, a villa with blacked-out windows and many phones, or job ads for "customer service" in a new town.</p>
-      <p class="small mute">Tips are read only by the ShiftWatch team and are checked against other sources before they affect any forecast. Don't take risks to collect information, and don't photograph people. In an emergency, contact local emergency services first.</p>
+      <p class="small mute">Tips are read only by the Scamora team and are checked against other sources before they affect any forecast. Don't take risks to collect information, and don't photograph people. In an emergency, contact local emergency services first.</p>
     </div>
     <div class="card" style="padding:20px">
       <h3 style="font-size:20px;margin-bottom:8px">How to send a tip</h3>
@@ -270,7 +270,7 @@ textarea{min-height:110px;resize:vertical}
 .tri{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;white-space:pre-wrap}
 footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 </style>
-<footer><div class="wrap">ShiftWatch · data refreshed daily from public reporting and checked tips. Sources are linked on every report. <span id="lastRef"></span></div></footer>
+<footer><div class="wrap">Scamora · data refreshed daily from public reporting and checked tips. Sources are linked on every report. <span id="lastRef"></span></div></footer>
 
 <style>
 .scrim{position:fixed;inset:0;background:rgba(5,15,14,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
@@ -570,7 +570,7 @@ $('#recPeriod').addEventListener('change',renderRecord);$('#recBasis').addEventL
 $('#recTab').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('[data-c]');if(r)openScen(r.dataset.c)});
 $('#copyRec').addEventListener('click',async()=>{
   const rows=recRows(),S=stats(rows),opt=$('#recPeriod').selectedOptions[0];
-  const t=[`ShiftWatch track record, ${opt?opt.textContent:''}`,`Scored: forecast made ${$('#recBasis').selectedOptions[0].textContent}`,
+  const t=[`Scamora track record, ${opt?opt.textContent:''}`,`Scored: forecast made ${$('#recBasis').selectedOptions[0].textContent}`,
     `Resolved: ${S.resolved} of ${S.n} · Correct: ${S.bin?S.correct+' of '+S.bin:'pending'} · Accuracy: ${pct(S.acc)} · Brier: ${S.brier==null?'–':S.brier.toFixed(3)}${S.skill==null?'':' ('+(S.skill>=0?'+':'')+Math.round(S.skill*100)+'% vs always 50%)'}`,
     `Events that happened flagged at 50%+: ${S.caught} of ${S.happened} · False alarms: ${S.falseAl}`,'',
     ...rows.map(x=>`${x.s.code} ${x.s.title}: ${x.p}% → ${x.o}${x.correct==null?'':x.correct?' (correct)':' (wrong)'}${x.r.evidence?' · '+x.r.evidence:''}`)];

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn ShiftWatch database query files into the website's data files.
+"""Turn Scamora database query files into the website's data files.
 
 Usage: python3 scripts/export.py <collection>=<query file> [...]
 Collections: scenarios, signals, places, meta, resolutions.

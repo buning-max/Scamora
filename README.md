@@ -1,4 +1,4 @@
-# ShiftWatch
+# Scamora
 
 Early warning on how scam networks relocate after crackdowns, mainly across Southeast Asia.
 
