@@ -134,6 +134,8 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 .map svg{width:100%;height:auto;display:block}
 .map .pt{cursor:pointer}
 .map .cl{cursor:pointer}
+.map .hub{cursor:pointer}
+.map .hub:hover path,.map .hub:focus-visible path{stroke:var(--acc)}
 .map .cflow{animation:flow 1.8s linear infinite}
 .off{display:flex;flex-wrap:wrap;gap:8px;margin:8px 4px}
 .rank{padding:6px 18px 12px}
@@ -150,8 +152,8 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
   <div class="cities">
     <div class="card map">
       <svg id="map" viewBox="0 0 800 720" role="img" aria-label="Map of Southeast Asia with risk markers"></svg>
-      <div class="legend" style="padding:0 6px"><span><i style="background:var(--l3)"></i>Very high 50%+</span><span><i style="background:var(--l2)"></i>High 20–50%</span><span><i style="background:var(--l1)"></i>Elevated 5–20%</span><span><i style="background:var(--l0)"></i>Low</span><span>▲ known hub (filled: confirmed)</span></div>
-      <div class="legend" style="padding:4px 6px 0"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px"><input type="checkbox" id="conn" checked style="min-height:auto"> Show connections</label><span><i style="background:var(--teal);height:4px;vertical-align:3px"></i>named together in a report</span><span><i style="background:var(--l2);height:4px;vertical-align:3px"></i>route from a raided hub (colour = outlook)</span><span><i style="background:none;border-top:2px dashed var(--mute);height:0;vertical-align:3px"></i>possible link, same scenario</span></div>
+      <div class="legend" style="padding:0 6px"><span><i style="background:var(--l3)"></i>Very high 50%+</span><span><i style="background:var(--l2)"></i>High 20–50%</span><span><i style="background:var(--l1)"></i>Elevated 5–20%</span><span><i style="background:var(--l0)"></i>Low</span><span>▲ known hub, tap for details (filled: confirmed location)</span></div>
+      <div class="legend" style="padding:4px 6px 0"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px"><input type="checkbox" id="conn" checked style="min-height:auto"> Show connections</label><span><i style="background:var(--teal);height:4px;vertical-align:3px"></i>named together in a report</span><span><i style="background:var(--l2);height:4px;vertical-align:3px"></i>route from a raided hub (colour = outlook)</span><span><i style="background:var(--mute);height:3px;vertical-align:3px;opacity:.6"></i>possible link, same scenario</span></div>
       <div class="small mute" style="margin:10px 6px 0">Outside this map</div>
       <div class="off" id="offmap"></div>
     </div>
@@ -531,9 +533,11 @@ function connSVG(ps){
   const curve=(x1,y1,x2,y2,bend)=>{const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,kk=bend*len;return `M${x1.toFixed(1)},${y1.toFixed(1)}Q${((x1+x2)/2-dy/len*kk).toFixed(1)},${((y1+y2)/2+dx/len*kk).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`};
   const ends=(A,B)=>{let [x1,y1]=proj(A.lat,A.lon),[x2,y2]=proj(B.lat,B.lon);let e1,e2;[x1,y1,e1]=clip(x2,y2,x1,y1);[x2,y2,e2]=clip(x1,y1,x2,y2);return {x1,y1,x2,y2,e1,e2}};
   let pos='',flow='',lab='';
+  const head=(d,col,w,op)=>{const m=d.match(/Q([-\d.]+),([-\d.]+) ([-\d.]+),([-\d.]+)$/);if(!m)return '';const cx=+m[1],cy=+m[2],x2=+m[3],y2=+m[4],tx=x2-cx,ty=y2-cy,tl=Math.hypot(tx,ty)||1,ux=tx/tl,uy=ty/tl,a=6+w*.9;
+    return `<path d="M${(x2+ux*2).toFixed(1)},${(y2+uy*2).toFixed(1)}L${(x2-ux*a-uy*a*.6).toFixed(1)},${(y2-uy*a+ux*a*.6).toFixed(1)}L${(x2-ux*a+uy*a*.6).toFixed(1)},${(y2-uy*a-ux*a*.6).toFixed(1)}Z" fill="${col}" fill-opacity="${op}"/>`};
+  const water=(d,col,w,title,pid,op=1)=>`<g class="cl" data-p="${esc(pid)}" opacity="${op}"><path d="${d}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${(w+7).toFixed(1)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/><path class="cflow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="${Math.max(1.4,w*.32).toFixed(1)}" stroke-dasharray="1.5 14" stroke-linecap="round"/>${head(d,col,w,1)}<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><title>${esc(title)}</title></g>`;
   for(const e of E.pos){const A=by[e.a],B=by[e.b];if(!A||!B||(A.offmap&&B.offmap))continue;const c=ends(A,B);
-    pos+=`<path d="${curve(c.x1,c.y1,c.x2,c.y2,.12)}" fill="none" stroke="var(--mute)" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="4 6"><title>${esc(A.name+' – '+B.name+': possible link, same scenario ('+e.why.join(', ')+')')}</title></path>`}
-  const water=(d,col,w,title,pid)=>`<g class="cl" data-p="${esc(pid)}"><path d="${d}" fill="none" stroke="${col}" stroke-opacity=".22" stroke-width="${(w+6).toFixed(1)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/><path class="cflow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".95" stroke-width="${Math.max(1.3,w*.4).toFixed(1)}" stroke-dasharray="2 13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><title>${esc(title)}</title></g>`;
+    pos+=water(curve(c.x1,c.y1,c.x2,c.y2,.14),'var(--mute)',1.4,A.name+' – '+B.name+': possible link, same scenario ('+e.why.join(', ')+')',B.id,.55)}
   for(const e of E.route){const B=by[e.b];if(!B)continue;const [x1,y1]=proj(e.from[1],e.from[2]);let [x2,y2]=proj(B.lat,B.lon),edge;[x2,y2,edge]=clip(x1,y1,x2,y2);
     flow+=water(curve(x1,y1,x2,y2,.2),lvl(e.p).c,1.6+e.p*.035,`${e.from[0]} → ${B.name}: route (${e.why.join('; ')})`,B.id);
     if(edge)lab+=`<text x="${(x2+(x2<W/2?10:-10)).toFixed(1)}" y="${(y2+(y2<H/2?16:-8)).toFixed(1)}" text-anchor="${x2<W/2?'start':'end'}" font-size="12.5" font-weight="600" fill="var(--ink)" stroke="var(--sea)" stroke-width="3" paint-order="stroke" pointer-events="none">→ ${esc(B.name)}</text>`}
@@ -546,11 +550,12 @@ function renderMap(){
   let h=`<rect width="${g.W}" height="${g.H}" fill="var(--sea)"/>`;
   const focus=new Set(['Myanmar','Thailand','Laos','Cambodia','Vietnam','Malaysia','Philippines','Timor-Leste','Singapore','Brunei','Indonesia']);
   for(const c of g.c)h+=`<path d="${c.d}" fill="${focus.has(c.n)?'var(--land)':'var(--land2)'}" stroke="var(--line)" stroke-width="1"><title>${esc(c.n)}</title></path>`;
-  for(const hb of (st.meta&&st.meta.hubs)||[]){const [x,y]=proj(hb.lat,hb.lon);h+=`<path d="M${x},${y-8}L${x+7},${y+5}L${x-7},${y+5}Z" fill="${hb.confirmed?'var(--ink)':'none'}" stroke="var(--ink)" stroke-width="1.6" opacity=".8"><title>${esc(hb.name+' · '+hb.status)}</title></path>`}
   h+=connSVG(ps);
   const on=ps.filter(p=>!p.offmap);
   for(const p of [...on].reverse()){const [x,y]=proj(p.lat,p.lon),b=band(p.pc),r=6+p.pc/7;
     h+=`<g class="pt" data-p="${esc(p.id)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${b.c}" fill-opacity=".85" stroke="var(--card)" stroke-width="2"/><title>${esc(p.name+' · '+p.pc+'%')}</title></g>`}
+  for(const hb of (st.meta&&st.meta.hubs)||[]){const [x,y]=proj(hb.lat,hb.lon);
+    h+=`<g class="hub" data-h="${esc(hb.id)}" tabindex="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/><path d="M${x.toFixed(1)},${(y-11).toFixed(1)}L${(x+10).toFixed(1)},${(y+7).toFixed(1)}L${(x-10).toFixed(1)},${(y+7).toFixed(1)}Z" fill="${hb.confirmed?'var(--ink)':'var(--card)'}" stroke="${hb.confirmed?'var(--card)':'var(--ink)'}" stroke-width="2.2" stroke-linejoin="round"/><title>${esc(hb.name+' · '+hb.status+(hb.confirmed?'':' (approximate)'))} · tap for details</title></g>`}
   const placed=[];
   for(const p of on.filter(p=>p.pc>=12)){const [x,y]=proj(p.lat,p.lon),r=6+p.pc/7;const left=x>620;
     const tw=(p.name.length+5)*7.4,bx=left?x-r-5-tw:x+r+5;
@@ -563,6 +568,8 @@ function renderMap(){
     return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div class="n">${p.rank}</div><div><b>${esc(p.name)}</b> <span class="mute small">${esc(p.country)}</span><div class="chips">${chips}</div>${hb?`<div class="small mute">Nearest known hub: ${esc(hb.name)} · ${hb.k.toLocaleString()} km</div>`:''}</div><div><span class="band" style="background:${b.c}">${esc(b.k)}</span><div class="pc">${p.pc}%</div></div></div>`}).join('');
 }
 $('#conn').addEventListener('change',renderMap);
+$('#map').addEventListener('click',e=>{const hb=e.target.closest('[data-h]');if(hb){e.stopPropagation();openHub(hb.dataset.h)}},true);
+$('#map').addEventListener('keydown',e=>{if(e.key==='Enter'){const hb=e.target.closest('[data-h]');if(hb)openHub(hb.dataset.h)}});
 for(const id of ['#map','#rank','#offmap']){$(id).addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)});$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)}})}
 
 /* ---------- drawer ---------- */
@@ -601,6 +608,19 @@ Return JSON: {"p": integer 0-100, "now": "2 sentences", "next": "1-2 sentences",
     if(st.admin){const b=document.createElement('button');b.className='btn pri';b.style.marginTop='10px';b.textContent='Save this assessment';b.onclick=async()=>{b.disabled=true;try{const hist=[...(s.history||[])];const m=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');const i=hist.findIndex(h=>h.m===m);const p=Math.max(0,Math.min(100,Math.round(+r.p)));if(i>=0)hist[i]={m,p};else hist.push({m,p});
       await db.doc('scenarios/'+s.code).update({p,now:String(r.now),next:String(r.next),watch:String(r.watch),history:hist,updated:today.toISOString().slice(0,10)});b.textContent='Saved'}catch(e){b.textContent='Could not save';b.disabled=false}};out.after(b)}
   }catch(e){out.textContent=e&&e.code==='rate_limited'?'Claude is busy, try again in a minute.':'Could not get an assessment right now.'}
+}
+function openHub(id){
+  const hb=((st.meta&&st.meta.hubs)||[]).find(x=>x.id===id);if(!hb)return;const ps=placeScores();
+  const key=hb.name.replace(/ SEZ$/,'').toLowerCase();
+  const routes=((st.edges&&st.edges.route)||[]).filter(e=>hav(e.from[1],e.from[2],hb.lat,hb.lon)<40);
+  const near=ps.filter(p=>hav(p.lat,p.lon,hb.lat,hb.lon)<400).sort((a,b)=>hav(a.lat,a.lon,hb.lat,hb.lon)-hav(b.lat,b.lon,hb.lat,hb.lon)).slice(0,6);
+  const sigs=st.sig.filter(s=>String(s.summary||'').toLowerCase().includes(key)).sort((a,b)=>b.date.localeCompare(a.date));
+  const nm=i=>(ps.find(q=>q.id===i)||{name:i});
+  openDrawer(`<div class="small mute">Known scam hub</div><h2>${esc(hb.name)}</h2>
+  <span class="chip" style="background:${hb.status==='Raided'?'var(--teal)':'var(--l3)'}">${esc(hb.status)}</span> <span class="small mute">${hb.confirmed?'Location confirmed':'Approximate location'}</span>
+  <h3>Where networks from here are heading</h3>${routes.length?`<ul class="small" style="padding-inline-start:18px;margin:4px 0">${routes.map(e=>{const p=nm(e.b);return `<li><b>${esc(p.name)}</b>${p.pc!=null?' · city risk '+p.pc+'%':''}: ${esc(e.why.join('; '))}</li>`}).join('')}</ul>`:'<p class="small mute">No routes from this hub in the current scenarios.</p>'}
+  <h3>Nearby places (within 400 km)</h3>${near.length?`<table>${near.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.pc}% · ${hav(p.lat,p.lon,hb.lat,hb.lon).toLocaleString()} km</td></tr>`).join('')}</table>`:'<p class="small mute">None tracked.</p>'}
+  <h3>Reports naming ${esc(hb.name)} (${sigs.length})</h3>${sigs.map(sigHTML).join('')||'<p class="mute small">None yet.</p>'}`);
 }
 function openPlace(id){
   const p=placeScores().find(x=>x.id===id);if(!p)return;const b=band(p.pc),hb=nearestHub(p);
