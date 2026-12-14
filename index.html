@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scamora</title>
-<meta name="claude:search" content="Scamora is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on a radial petal chart, a city map with flowing connection lines and an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, petal chart, flowing arcs and a ranked city list.">
+<meta name="claude:search" content="Scamora is an early warning dashboard that tracks how scam networks relocate after crackdowns across Southeast Asia and beyond. Viewers explore scenario forecasts on a radial petal chart, a live world map with flowing connection lines, split into Outlook, Live map and Track record pages and an animated movement map of arcs from raided hubs to new destinations, a risk map of cities, the news signals behind each forecast, and can send local tips. It looks like a newsroom forecasting page with a deep teal header band, petal chart, flowing arcs and a ranked city list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -12,6 +12,16 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+.page{animation:pgin .35s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.zwrap{position:relative;touch-action:none}
+.zbar{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:2;flex-wrap:wrap;justify-content:flex-end}
+.zbar button{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;padding:0 10px;font-size:14px}
+.zbar button:focus-visible{outline:3px solid var(--acc)}
+.zwrap svg{cursor:grab}.zwrap svg:active{cursor:grabbing}
+.livepill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-size:13.5px;margin-bottom:12px}
+.livepill i{width:9px;height:9px;border-radius:50%;background:#ff6b5a;box-shadow:0 0 0 0 rgba(255,107,90,.7);animation:lp 1.8s infinite}
+@keyframes lp{70%{box-shadow:0 0 0 9px rgba(255,107,90,0)}100%{box-shadow:0 0 0 0 rgba(255,107,90,0)}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;margin:0}
 a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
@@ -40,15 +50,17 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 <header class="hero">
   <div class="wrap">
     <div class="lab">Scamora · early warning for scam network movement</div>
-    <h1>Where scam networks are moving next</h1>
-    <p>When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
-    <nav class="tabs" aria-label="Sections">
-      <a href="#live" class="on">Live</a><a href="#cities">City risk</a><a href="#record">Track record</a><a href="#how">How it works</a><a href="#tip">Send a tip</a>
+    <div class="livepill"><i></i><span id="liveTxt">Live · updated every morning</span></div>
+    <h1 id="pgTitle">Where scam networks are moving next</h1>
+    <p id="pgLead">When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
+    <nav class="tabs" aria-label="Pages">
+      <a href="#outlook" class="on">Outlook</a><a href="#map">Live map</a><a href="#record">Track record</a>
     </nav>
   </div>
 </header>
 <div class="notice" id="notice"><div class="wrap" id="noticeText"></div></div>
 
+<div class="page" id="pg-outlook">
 <style>
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:22px 0 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
 .kpis div{padding:14px 16px;border-inline-start:1px solid var(--line)}.kpis div:first-child{border:0}
@@ -98,7 +110,7 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
   <section class="live" aria-label="Scenario outlook">
     <div class="card compass">
       <div class="pills" id="viewTabs" role="group" aria-label="Chart view" style="margin:0 0 8px"><button class="pill on" data-view="petal">Petals</button><button class="pill" data-view="flow">Movement map</button></div>
-      <svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario outlook chart"></svg>
+      <div class="zwrap" id="flowWrap"><div class="zbar" id="flowBar" hidden><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="sea">Southeast Asia</button><button data-z="world">World</button></div><svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario outlook chart"></svg></div>
       <div class="off" id="offroute" hidden></div>
       <div class="ctrl">
         <button class="btn pri" id="play">Play</button>
@@ -123,9 +135,14 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
   </section>
 
 </main>
+</div>
 
+<div class="page" id="pg-map" hidden>
 <style>
-.cities{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+.cities{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;margin-top:14px}
+#rank{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+@media(max-width:760px){#rank{grid-template-columns:minmax(0,1fr)}}
+#rank .row:nth-child(2){border-top:0}
 @media(max-width:900px){.cities{grid-template-columns:minmax(0,1fr)}}
 .sec{padding-top:40px}
 .sec>h2{font-size:clamp(26px,3.4vw,36px)}
@@ -147,15 +164,14 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 .band{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff;display:inline-block}
 </style>
 <section id="cities" class="wrap sec">
-  <h2>City risk, next 30 days</h2>
+  <h2>Live map: city risk, next 30 days</h2>
   <p class="mute">Each place's score is built from the reports that mention it, weighted by strength and fading as they age. A high score means more recent, stronger signs of scam operations setting up, moving in or coming back. It is a forecast aid, not proof.</p>
   <div class="cities">
     <div class="card map">
-      <svg id="map" viewBox="0 0 800 720" role="img" aria-label="Map of Southeast Asia with risk markers"></svg>
-      <div class="legend" style="padding:0 6px"><span><i style="background:var(--l3)"></i>Very high 50%+</span><span><i style="background:var(--l2)"></i>High 20–50%</span><span><i style="background:var(--l1)"></i>Elevated 5–20%</span><span><i style="background:var(--l0)"></i>Low</span><span>▲ known hub, tap for details (filled: confirmed location)</span></div>
+      <div class="zwrap"><div class="zbar"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="sea">Southeast Asia</button><button data-z="world">World</button></div><svg id="map" viewBox="0 0 1000 547" role="img" aria-label="World map with city risk, hubs and connections. Drag to move, scroll or pinch to zoom."></svg></div>
+      <div class="legend" style="padding:0 6px"><span><i style="background:var(--l3)"></i>Very high 50%+</span><span><i style="background:var(--l2)"></i>High 20–50%</span><span><i style="background:var(--l1)"></i>Elevated 5–20%</span><span><i style="background:var(--l0)"></i>Low</span><span>▲ known scam hub (raided or active), tap for details · filled: confirmed location</span></div>
       <div class="legend" style="padding:4px 6px 0"><label style="display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:13.5px"><input type="checkbox" id="conn" checked style="min-height:auto"> Show connections</label><span><i style="background:var(--teal);height:4px;vertical-align:3px"></i>named together in a report</span><span><i style="background:var(--l2);height:4px;vertical-align:3px"></i>route from a raided hub (colour = outlook)</span><span><i style="background:var(--mute);height:3px;vertical-align:3px;opacity:.6"></i>possible link, same scenario</span></div>
-      <div class="small mute" style="margin:10px 6px 0">Outside this map</div>
-      <div class="off" id="offmap"></div>
+      <p class="small mute" style="margin:8px 6px 0">Drag to move, scroll or pinch to zoom. Tap a city, a line or a triangle for details.</p><div class="off" id="offmap" hidden></div>
     </div>
     <div class="card rank">
       <h3 style="font-size:20px;margin:12px 0 4px">Highest risk now</h3>
@@ -163,7 +179,9 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </div>
 </section>
+</div>
 
+<div class="page" id="pg-record" hidden>
 <style>
 .rec-top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:14px 0}
 .rec-top label{font-size:14px}
@@ -279,6 +297,7 @@ textarea{min-height:110px;resize:vertical}
 .tri{background:var(--card2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px;white-space:pre-wrap}
 footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 </style>
+</div>
 <footer><div class="wrap">Scamora · data refreshed daily from public reporting and checked tips. Sources are linked on every report. <span id="lastRef"></span></div></footer>
 
 <style>
@@ -361,6 +380,7 @@ function renderKPI(){
     [lr?lr.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'–',lr?'last refresh, '+lr.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':''],
     [tp?tp.pc+'%':'–',tp?'highest city risk, next 30 days: '+tp.name:'']];
   $('#kpis').innerHTML=items.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('#liveTxt').textContent=lr?'Live · last update '+lr.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':'Live · updated every morning';
   $('#lastRef').textContent=lr?'Last refresh '+lr.toLocaleString('en-GB',{timeZone:'Asia/Bangkok'})+' (Bangkok).':'';
 }
 function renderPills(){
@@ -413,7 +433,7 @@ function renderPetal(soft){
 }
 
 function renderCompass(soft){
-  const f=st.view==='flow';$('#offroute').hidden=!f;$('#capPetal').hidden=f;$('#capFlow').hidden=!f;$('#legPetal').hidden=f;$('#legFlow').hidden=!f;
+  const f=st.view==='flow';$('#offroute').hidden=!f;$('#flowBar').hidden=!f;$('#capPetal').hidden=f;$('#capFlow').hidden=!f;$('#legPetal').hidden=f;$('#legFlow').hidden=!f;
   document.querySelectorAll('#viewTabs [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===st.view));
   return f?renderFlow(soft):renderPetal(soft);
 }
@@ -423,18 +443,16 @@ const PTS={kkpark:['KK Park',16.76,98.50],shwekokko:['Shwe Kokko',16.86,98.55],h
 const ROUTES={'MM-A':{from:'kkpark',to:['hpaan','yangon','mandalay']},'MM-B':{at:'shwekokko'},'MM-C':{from:'kkpark',to:['shan']},'KH-A':{from:'sihanouk',to:['pp','bavet']},'KH-B':{at:'sihanouk'},'LA-A':{from:'gt',to:['vientiane','thakhek']},'TH-A':{from:'sihanouk',to:['bkk']},'VN-A':{from:'bavet',to:['hcmc']},'MY-A':{at:'kl'},'PH-A':{at:'manila'},'TL-A':{from:'sihanouk',to:['dili']},'GL-A':{from:'sihanouk',to:['africa','png']},'GL-B':{from:'kkpark',to:['dubai']},'GL-C':{from:'sihanouk',to:['srilanka']}};
 const pt=x=>typeof x==='string'?PTS[x]:(x&&typeof x.lat==='number'?[String(x.name||''),x.lat,x.lon]:null);
 function routeOf(s){const r=s.route||ROUTES[s.code];if(!r)return null;if(r.at)return pt(r.at)?{at:pt(r.at)}:null;const f=pt(r.from),t=(r.to||[]).map(pt).filter(Boolean);return f&&t.length?{from:f,to:t}:null}
-let baseMap='';
 function renderFlow(soft){
-  const svg=$('#compass');if(!st.scen.length||!st.geo){return}svg.setAttribute('viewBox','0 0 800 720');
+  const svg=$('#compass');if(!st.scen.length||!st.geo){return}if(!st.flowInit){presetZ(flowZ,'sea');st.flowInit=1}curZ=flowZ;const ovEl=ensureBase(svg,flowZ);
   const g=st.geo,W=g.W,H=g.H,M=16,rc=regionCodes(st.region);
-  if(!baseMap){baseMap=`<rect width="${W}" height="${H}" fill="var(--sea)"/>`+g.c.map(c=>`<path d="${c.d}" fill="var(--land)" stroke="var(--line)" stroke-width="1"/>`).join('')}
   const target={};st.scen.forEach(s=>target[s.code]=pAt(s));
   const offs=st.scen.filter(s=>!routeOf(s));
   $('#offroute').innerHTML=offs.length?'<span class="small mute">Not on the map:</span> '+offs.map(s=>{const L=lvl(target[s.code]);return `<button class="pill" data-c="${esc(s.code)}"><span class="band" style="background:${L.c}">${Math.round(target[s.code])}%</span> ${esc(s.code)} ${esc(s.title.length>44?s.title.slice(0,42)+'…':s.title)}</button>`}).join(''):'';
   const clip=(x1,y1,x2,y2)=>{if(x2>=M&&x2<=W-M&&y2>=M&&y2<=H-M)return [x2,y2,false];let t=1;
     if(x2<M)t=Math.min(t,(M-x1)/(x2-x1));if(x2>W-M)t=Math.min(t,(W-M-x1)/(x2-x1));if(y2<M)t=Math.min(t,(M-y1)/(y2-y1));if(y2>H-M)t=Math.min(t,(H-M-y1)/(y2-y1));
     return [x1+(x2-x1)*t,y1+(y2-y1)*t,true]};
-  const draw=vals=>{
+  const draw=vals=>{curZ=flowZ;
     let arcs='',glow='',rings='',heads='',origins=new Map(),labels=[];
     const order=[...st.scen].sort((a,b)=>(vals[a.code]??0)-(vals[b.code]??0));
     for(const s of order){const r=routeOf(s);if(!r)continue;const p=vals[s.code]??0,L=lvl(p),on=!rc||rc.has(s.code),op=on?1:.08;
@@ -458,7 +476,7 @@ function renderFlow(soft){
       lab+=`<text class="mv" data-c="${esc(L.c)}" x="${L.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${L.end?'end':'start'}" font-size="17" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4.5" paint-order="stroke">${esc(L.t)}</text>`}
     const rl=st.region==='All'?'All regions':(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
     const ov=`<text x="20" y="40" font-size="26" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">${esc(rl)}</text><text x="20" y="66" font-size="17" fill="var(--mute)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">${esc(st.frame?mLab(st.frame):'Now')} · outlook to 31 Mar 2027</text>`;
-    svg.innerHTML=baseMap+glow+arcs+rings+heads+o+lab+ov;
+    ovEl.innerHTML=glow+arcs+rings+heads+o+lab+ov;curZ={k:1,tx:0,ty:0};
   };
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!soft||reduce||!Object.keys(disp).length){disp={...target};draw(disp);return}
@@ -502,7 +520,30 @@ function renderFeed(){
 $('#moreFeed').addEventListener('click',()=>{st.feedAll=!st.feedAll;renderFeed()});
 
 /* ---------- map ---------- */
-function proj(lat,lon){const g=st.geo;const x=g.tx+g.s*lon*Math.PI/180;const y=g.ty-g.s*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));return [x,y]}
+function projBase(lat,lon){const g=st.geo;lat=Math.max(-80,Math.min(84,lat));const x=g.tx+g.s*lon*Math.PI/180;const y=g.ty-g.s*Math.log(Math.tan(Math.PI/4+lat*Math.PI/360));return [x,y]}
+let curZ={k:1,tx:0,ty:0};const mapZ={k:1,tx:0,ty:0},flowZ={k:1,tx:0,ty:0};
+function proj(lat,lon){const [x,y]=projBase(lat,lon);return [x*curZ.k+curZ.tx,y*curZ.k+curZ.ty]}
+function clampZ(Z){const g=st.geo;if(!g)return;Z.k=Math.max(1,Math.min(16,Z.k));Z.tx=Math.min(0,Math.max(g.W-g.W*Z.k,Z.tx));Z.ty=Math.min(0,Math.max(g.H-g.H*Z.k,Z.ty))}
+function presetZ(Z,name){const g=st.geo;if(!g)return;if(name==='world'){Z.k=1;Z.tx=0;Z.ty=0;return}
+  const [x0,y0]=projBase(30,86),[x1,y1]=projBase(-12,131);const k=Math.min(g.W/(x1-x0),g.H/(y1-y0));Z.k=k;Z.tx=g.W/2-k*(x0+x1)/2;Z.ty=g.H/2-k*(y0+y1)/2;clampZ(Z)}
+function ensureBase(svg,Z){const g=st.geo;svg.setAttribute('viewBox',`0 0 ${g.W} ${g.H}`);
+  if(!svg.querySelector('.base')){svg.innerHTML=`<rect width="${g.W}" height="${g.H}" fill="var(--sea)"/><g class="base">${g.c.map(c=>`<path d="${c.d}" fill="var(--land)" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"><title>${esc(c.n)}</title></path>`).join('')}</g><g class="ov"></g>`}
+  svg.querySelector('.base').setAttribute('transform',`translate(${Z.tx.toFixed(2)},${Z.ty.toFixed(2)}) scale(${Z.k.toFixed(4)})`);return svg.querySelector('.ov')}
+function attachZoom(wrap,svg,Z,redraw,wheel){
+  let raf=0;const req=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;redraw()})};
+  const pt=e=>{const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return [(e.clientX-r.left)/r.width*vb.width,(e.clientY-r.top)/r.height*vb.height]};
+  const zoomAt=(f,[x,y])=>{const k0=Z.k;Z.k=Math.max(1,Math.min(16,Z.k*f));const ff=Z.k/k0;Z.tx=x-(x-Z.tx)*ff;Z.ty=y-(y-Z.ty)*ff;clampZ(Z);req()};
+  if(wheel)svg.addEventListener('wheel',e=>{if(!st.geo||svg.querySelector('.base')===null)return;e.preventDefault();zoomAt(Math.exp(-e.deltaY*.0016),pt(e))},{passive:false});
+  const P=new Map();let pinch=null,dragged=0;
+  svg.addEventListener('pointerdown',e=>{if(!svg.querySelector('.base'))return;P.set(e.pointerId,pt(e));dragged=0;pinch=null});
+  addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=pt(e),q=P.get(e.pointerId);P.set(e.pointerId,p);
+    if(P.size===1){const dx=p[0]-q[0],dy=p[1]-q[1];dragged+=Math.abs(dx)+Math.abs(dy);if(dragged>4){Z.tx+=dx;Z.ty+=dy;clampZ(Z);req()}}
+    else if(P.size===2){const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoomAt(d/pinch,[(a[0]+b[0])/2,(a[1]+b[1])/2]);pinch=d;dragged=99}});
+  const up=e=>{P.delete(e.pointerId);if(P.size<2)pinch=null};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  wrap.addEventListener('click',e=>{if(dragged>4&&svg.contains(e.target)){e.stopPropagation();e.preventDefault()}dragged=0},true);
+  wrap.querySelector('.zbar').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;e.stopPropagation();const g=st.geo;if(!g)return;
+    const z=b.dataset.z;if(z==='in')zoomAt(1.6,[g.W/2,g.H/2]);else if(z==='out')zoomAt(1/1.6,[g.W/2,g.H/2]);else{presetZ(Z,z);req()}});
+}
 
 /* ---------- city connections ---------- */
 function placeEdges(ps){
@@ -536,7 +577,7 @@ function connSVG(ps){
   const head=(d,col,w,op)=>{const m=d.match(/Q([-\d.]+),([-\d.]+) ([-\d.]+),([-\d.]+)$/);if(!m)return '';const cx=+m[1],cy=+m[2],x2=+m[3],y2=+m[4],tx=x2-cx,ty=y2-cy,tl=Math.hypot(tx,ty)||1,ux=tx/tl,uy=ty/tl,a=6+w*.9;
     return `<path d="M${(x2+ux*2).toFixed(1)},${(y2+uy*2).toFixed(1)}L${(x2-ux*a-uy*a*.6).toFixed(1)},${(y2-uy*a+ux*a*.6).toFixed(1)}L${(x2-ux*a+uy*a*.6).toFixed(1)},${(y2-uy*a-ux*a*.6).toFixed(1)}Z" fill="${col}" fill-opacity="${op}"/>`};
   const water=(d,col,w,title,pid,op=1)=>`<g class="cl" data-p="${esc(pid)}" opacity="${op}"><path d="${d}" fill="none" stroke="${col}" stroke-opacity=".16" stroke-width="${(w+7).toFixed(1)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/><path class="cflow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="${Math.max(1.4,w*.32).toFixed(1)}" stroke-dasharray="1.5 14" stroke-linecap="round"/>${head(d,col,w,1)}<path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><title>${esc(title)}</title></g>`;
-  for(const e of E.pos){const A=by[e.a],B=by[e.b];if(!A||!B||(A.offmap&&B.offmap))continue;const c=ends(A,B);
+  for(const e of E.pos){const A=by[e.a],B=by[e.b];if(!A||!B)continue;const c=ends(A,B);
     pos+=water(curve(c.x1,c.y1,c.x2,c.y2,.14),'var(--mute)',1.4,A.name+' – '+B.name+': possible link, same scenario ('+e.why.join(', ')+')',B.id,.55)}
   for(const e of E.route){const B=by[e.b];if(!B)continue;const [x1,y1]=proj(e.from[1],e.from[2]);let [x2,y2]=proj(B.lat,B.lon),edge;[x2,y2,edge]=clip(x1,y1,x2,y2);
     flow+=water(curve(x1,y1,x2,y2,.2),lvl(e.p).c,1.6+e.p*.035,`${e.from[0]} → ${B.name}: route (${e.why.join('; ')})`,B.id);
@@ -547,21 +588,19 @@ function connSVG(ps){
 }
 function renderMap(){
   if(!st.geo)return;const g=st.geo,ps=placeScores();
-  let h=`<rect width="${g.W}" height="${g.H}" fill="var(--sea)"/>`;
-  const focus=new Set(['Myanmar','Thailand','Laos','Cambodia','Vietnam','Malaysia','Philippines','Timor-Leste','Singapore','Brunei','Indonesia']);
-  for(const c of g.c)h+=`<path d="${c.d}" fill="${focus.has(c.n)?'var(--land)':'var(--land2)'}" stroke="var(--line)" stroke-width="1"><title>${esc(c.n)}</title></path>`;
-  h+=connSVG(ps);
-  const on=ps.filter(p=>!p.offmap);
+  if(!st.mapInit){presetZ(mapZ,'sea');st.mapInit=1}curZ=mapZ;const ovEl=ensureBase($('#map'),mapZ);
+  let h=connSVG(ps);
+  const on=ps;
   for(const p of [...on].reverse()){const [x,y]=proj(p.lat,p.lon),b=band(p.pc),r=6+p.pc/7;
     h+=`<g class="pt" data-p="${esc(p.id)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${b.c}" fill-opacity=".85" stroke="var(--card)" stroke-width="2"/><title>${esc(p.name+' · '+p.pc+'%')}</title></g>`}
   for(const hb of (st.meta&&st.meta.hubs)||[]){const [x,y]=proj(hb.lat,hb.lon);
-    h+=`<g class="hub" data-h="${esc(hb.id)}" tabindex="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/><path d="M${x.toFixed(1)},${(y-11).toFixed(1)}L${(x+10).toFixed(1)},${(y+7).toFixed(1)}L${(x-10).toFixed(1)},${(y+7).toFixed(1)}Z" fill="${hb.confirmed?'var(--ink)':'var(--card)'}" stroke="${hb.confirmed?'var(--card)':'var(--ink)'}" stroke-width="2.2" stroke-linejoin="round"/><title>${esc(hb.name+' · '+hb.status+(hb.confirmed?'':' (approximate)'))} · tap for details</title></g>`}
+    h+=`<g class="hub" data-h="${esc(hb.id)}" tabindex="0"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/><path d="M${x.toFixed(1)},${(y-11).toFixed(1)}L${(x+10).toFixed(1)},${(y+7).toFixed(1)}L${(x-10).toFixed(1)},${(y+7).toFixed(1)}Z" fill="${hb.confirmed?'var(--ink)':'var(--card)'}" stroke="${hb.confirmed?'var(--card)':'var(--ink)'}" stroke-width="2.2" stroke-linejoin="round"/><text x="${(x+13).toFixed(1)}" y="${(y+18).toFixed(1)}" font-size="11.5" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="3" paint-order="stroke">${esc(hb.name)}</text><title>${esc(hb.name+': known scam hub · '+hb.status+(hb.confirmed?'':' (approximate location)'))} · tap for details</title></g>`}
   const placed=[];
-  for(const p of on.filter(p=>p.pc>=12)){const [x,y]=proj(p.lat,p.lon),r=6+p.pc/7;const left=x>620;
+  for(const p of on.filter(p=>p.pc>=12)){const [x,y]=proj(p.lat,p.lon),r=6+p.pc/7;const left=x>g.W*.8;
     const tw=(p.name.length+5)*7.4,bx=left?x-r-5-tw:x+r+5;
     if(placed.some(q=>Math.abs(q.y-y)<17&&bx<q.x+q.w&&bx+tw>q.x))continue;placed.push({x:bx,y,w:tw});
     h+=`<text x="${(left?x-r-5:x+r+5).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${left?'end':'start'}" font-size="13" font-weight="600" fill="var(--ink)" stroke="var(--sea)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(p.name)} ${p.pc}%</text>`}
-  $('#map').innerHTML=h;
+  ovEl.innerHTML=h;curZ={k:1,tx:0,ty:0};
   $('#offmap').innerHTML=ps.filter(p=>p.offmap).map(p=>{const b=band(p.pc);return `<button class="pill" data-p="${esc(p.id)}"><span class="band" style="background:${b.c}">${p.pc}%</span> ${esc(p.name)}</button>`}).join('');
   $('#rank').innerHTML=ps.slice(0,10).map(p=>{const b=band(p.pc),hb=nearestHub(p);
     const chips=Object.entries(p.cats).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([c,n])=>`<span class="chip" style="background:${CATS[c]||'#566'}">${esc(c)}${n>1?' ×'+n:''}</span>`).join('');
@@ -743,6 +782,22 @@ function outcomeForm(code){
   return box;
 }
 
+attachZoom($('#map').closest('.zwrap'),$('#map'),mapZ,()=>renderMap(),true);
+attachZoom($('#flowWrap'),$('#compass'),flowZ,()=>{if(st.view==='flow')renderCompass(false)},false);
+/* ---------- pages ---------- */
+const PAGES={outlook:{t:'Where scam networks are moving next',l:'When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.'},
+  map:{t:'The live map of scam network movement',l:'Every tracked city, raided hub and connection on one world map. Drag, zoom and tap anything to see the reports behind it. City scores update each morning as new reports come in.'},
+  record:{t:'How good are our warnings?',l:'Every forecast has a written test and a locked number. When the period ends we publish what happened, how many calls were right, and how many we missed. This is also where to send a tip.'}};
+const ALIAS={'':'outlook',live:'outlook',outlook:'outlook',map:'map',cities:'map',record:'record',how:'record',tip:'record',inbox:'record'};
+function route(){const raw=location.hash.slice(1),pg=ALIAS[raw]||'outlook';
+  for(const k of Object.keys(PAGES))$('#pg-'+k).hidden=k!==pg;
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(raw==='inbox'?'inbox':pg)));
+  $('#pgTitle').textContent=PAGES[pg].t;$('#pgLead').textContent=PAGES[pg].l;
+  if(pg==='map')renderMap();if(pg==='outlook')renderCompass(false);
+  const sub=['how','tip','inbox'].includes(raw)?document.getElementById(raw):null;
+  if(sub)setTimeout(()=>sub.scrollIntoView(),30);else if(raw)scrollTo(0,0);
+}
+addEventListener('hashchange',route);
 /* ---------- boot ---------- */
 function renderAll(){renderKPI();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
 fetch('geo.json').then(r=>r.json()).then(g=>{st.geo=g;renderMap();renderCompass(false)}).catch(()=>{});
@@ -756,8 +811,7 @@ Promise.all(['scenarios','signals','places','meta','resolutions'].map(n=>fetch('
   notice('');renderAll();
 });
 /* tabs highlight */
-const secs=['live','cities','record','how','tip'];
-addEventListener('scroll',()=>{let cur='live';for(const id of secs){const el=document.getElementById(id);if(el&&!el.hidden&&el.getBoundingClientRect().top<140)cur=id}document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+route();
 }
 </script>
 </body>
