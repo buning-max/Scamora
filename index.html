@@ -115,10 +115,14 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
       <div class="pills" id="viewTabs" role="group" aria-label="Chart view" style="margin:0 0 8px"><button class="pill on" data-view="petal">Petals</button><button class="pill" data-view="flow">Movement map</button></div>
       <div class="zwrap" id="flowWrap"><div class="zbar" id="flowBar" hidden><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="sea">Southeast Asia</button><button data-z="world">World</button></div><svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario outlook chart"></svg></div>
       <div class="off" id="offroute" hidden></div>
-      <div class="ctrl" id="cmpRow" style="flex-wrap:wrap;gap:6px"></div>
-      <p class="small" id="cmpSum" style="margin:2px 4px 6px"></p>
-      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Dashed rings: 50%, 65%, 80% · dashed outline = earlier month</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
-      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future. Its length and colour show how likely we judge it. Pick an earlier month to see each petal's earlier size as a dashed outline. Tap a petal for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
+      <div class="ctrl" id="playRow">
+        <button class="btn pri" id="play">Play</button>
+        <button class="btn" id="fromJul">From Jul 2026</button>
+        <input type="range" id="scrub" min="0" max="6" value="6" aria-label="Timeline">
+        <span class="small mute" id="scrubLab">Now</span>
+      </div>
+      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Dashed rings: 50%, 65%, 80%</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
+      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future. Its length and colour show how likely we judge it. Press Play to watch the outlook change since July. Tap a petal for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
       <p class="small mute" id="capFlow" hidden style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
     </div>
     <div class="side">
@@ -491,7 +495,7 @@ function renderKPI(){
 }
 function renderHz(){const c=k=>st.scen.filter(s=>(s.horizon||'2027-03-31')===HZ[k]).length;
   $('#hz').innerHTML='<span class="small mute" style="margin-inline-end:4px">Window</span>'+[['mar','Main: by 31 Mar 2027'],['dec','Next 2 weeks: by 31 Dec 2026']].map(([k,l])=>`<button class="pill${st.hz===k?' on':''}" data-h="${k}">${l} <span style="opacity:.7">${c(k)}</span></button>`).join('')}
-$('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.hz=b.dataset.h;st.cmp=null;st.track='all';st.region='All';disp={};
+$('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.hz=b.dataset.h;st.cmp=null;if(playT)stop();st.frame=null;$('#scrub').value=$('#scrub').max;$('#scrubLab').textContent='Now';st.track='all';st.region='All';disp={};
   renderHz();renderKPI();renderTracks();renderPills();renderCompass(false);renderMoves();renderFeed()});
 function renderTracks(){
   const n=t=>hzScen().filter(s=>t==='all'||trackOf(s)===t).length;
@@ -544,7 +548,7 @@ function renderPetal(soft){
       if(on)h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="var(--ink)" pointer-events="none">${esc(s.code)} ${Math.round(p)}%</text>`}
     h+=ghost;
     const lab=st.region==='All'?(st.track==='all'?'All regions':trackName(st.track)):(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
-    h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${st.hz==='dec'?'to 31 Dec':'Now'}</text>`;
+    h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${st.hz==='dec'?'to 31 Dec':esc(st.frame?mLab(st.frame):'Now')}</text>`;
     svg.innerHTML=h;
   };
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -610,17 +614,15 @@ function renderFlow(soft){
 $('#offroute').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)openScen(p.dataset.c)});
 $('#compass').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)openScen(p.dataset.c)});
 
-/* then vs now */
-function renderCmp(){
-  const months=frames().filter(m=>m<new Date().toISOString().slice(0,7));
-  const show=st.view!=='flow'&&st.hz==='mar'&&months.length;
-  $('#cmpRow').hidden=!show;$('#cmpSum').hidden=!show||!st.cmp;if(!show){st.cmp=null;return}
-  $('#cmpRow').innerHTML='<span class="small mute" style="margin-inline-end:4px">Compare now with</span>'+[[null,'Off']].concat(months.map(m=>[m,mLab(m)])).map(([m,l])=>`<button class="pill${st.cmp===m?' on':''}" data-m="${m||''}">${esc(l)}</button>`).join('');
-  if(st.cmp){const L=hzScen().filter(s=>(st.track==='all'||trackOf(s)===st.track)&&(st.region==='All'||s.region===st.region)).map(s=>({s,t:pThen(s,st.cmp)})).filter(x=>x.t!=null);
-    const up=L.filter(x=>x.s.p>x.t).length,dn=L.filter(x=>x.s.p<x.t).length,lv=L.filter(x=>lvl(x.s.p).k!==lvl(x.t).k&&x.s.p>x.t).length,top=L.sort((a,b)=>Math.abs(b.s.p-b.t)-Math.abs(a.s.p-a.t))[0];
-    $('#cmpSum').innerHTML=`<b>Since ${esc(mLab(st.cmp))}:</b> ${up} forecast${up===1?'':'s'} rose, ${dn} fell, ${lv} moved up a warning level.${top?` Biggest change: ${esc(top.s.code)} ${top.t}% → ${top.s.p}%.`:''}`}
-}
-$('#cmpRow').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.cmp=b.dataset.m||null;renderCmp();renderCompass(false);renderMoves()});
+/* timeline */
+let playT=null;
+function setFrame(i){const fr=frames();const n=fr.length;$('#scrub').max=n;$('#scrub').value=i;st.frame=i>=n?null:fr[i];$('#scrubLab').textContent=st.frame?mLab(st.frame):'Now';renderCompass(true)}
+function stop(){clearInterval(playT);playT=null;$('#play').textContent='Play'}
+$('#play').addEventListener('click',()=>{if(playT){stop();return}const n=frames().length;let i=+$('#scrub').value;if(i>=n)i=0;setFrame(i);$('#play').textContent='Pause';playT=setInterval(()=>{i++;if(i>n){stop();return}setFrame(i)},1000)});
+$('#fromJul').addEventListener('click',()=>{stop();setFrame(0);$('#play').click()});
+$('#scrub').addEventListener('input',e=>{stop();setFrame(+e.target.value)});
+
+function renderCmp(){st.cmp=null;const h=st.view==='flow'?false:st.hz==='dec';$('#playRow').hidden=h}
 
 /* ---------- moves + feed ---------- */
 function renderMoves(){
