@@ -117,13 +117,14 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
       <div class="off" id="offroute" hidden></div>
       <div class="ctrl" id="playRow">
         <button class="btn pri" id="play">Play</button>
-        <button class="btn" id="fromJul">From Jul 2026</button>
+        <button class="btn" id="fromJul">From Jan 2025</button>
         <input type="range" id="scrub" min="0" max="6" value="6" aria-label="Timeline">
         <span class="small mute" id="scrubLab">Now</span>
       </div>
+      <p class="small" id="scrubEv" style="margin:0 6px 8px;min-height:1.4em"><span class="mute">Today's outlook. Press Play or drag the slider to go back to January 2025.</span></p>
       <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Dashed rings: 50%, 65%, 80%</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
-      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future. Its length and colour show how likely we judge it. Press Play to watch the outlook change since July. Tap a petal for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
-      <p class="small mute" id="capFlow" hidden style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
+      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future. Its length and colour show how likely we judge it. Press Play to watch the outlook change since January 2025, with the key events marked. Tap a petal for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports, so earlier months are rougher estimates.</p>
+      <p class="small mute" id="capFlow" hidden style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports, so earlier months are rougher estimates.</p>
     </div>
     <div class="side">
       <div class="small mute" id="moveRange">Last 30 days</div>
@@ -476,7 +477,7 @@ function nearestHub(p){
   return best;
 }
 function frames(){const ms=new Set();st.scen.forEach(s=>(s.history||[]).forEach(h=>ms.add(h.m)));return [...ms].sort()}
-function pAt(s){if(st.frame==null)return s.p;const h=(s.history||[]).find(x=>x.m===st.frame);return h?h.p:s.p}
+function pAt(s){if(st.frame==null)return s.p;const H=s.history||[],h=H.find(x=>x.m===st.frame);return h?h.p:(H.length&&st.frame<H[0].m?0:s.p)}
 
 /* ---------- KPIs ---------- */
 function renderKPI(){
@@ -495,7 +496,7 @@ function renderKPI(){
 }
 function renderHz(){const c=k=>st.scen.filter(s=>(s.horizon||'2027-03-31')===HZ[k]).length;
   $('#hz').innerHTML='<span class="small mute" style="margin-inline-end:4px">Window</span>'+[['mar','Main: by 31 Mar 2027'],['dec','Next 2 weeks: by 31 Dec 2026']].map(([k,l])=>`<button class="pill${st.hz===k?' on':''}" data-h="${k}">${l} <span style="opacity:.7">${c(k)}</span></button>`).join('')}
-$('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.hz=b.dataset.h;st.cmp=null;if(playT)stop();st.frame=null;$('#scrub').value=$('#scrub').max;$('#scrubLab').textContent='Now';st.track='all';st.region='All';disp={};
+$('#hz').addEventListener('click',e=>{$('#scrubEv').textContent='';const b=e.target.closest('[data-h]');if(!b)return;st.hz=b.dataset.h;st.cmp=null;if(playT)stop();st.frame=null;$('#scrub').value=$('#scrub').max;$('#scrubLab').textContent='Now';st.track='all';st.region='All';disp={};
   renderHz();renderKPI();renderTracks();renderPills();renderCompass(false);renderMoves();renderFeed()});
 function renderTracks(){
   const n=t=>hzScen().filter(s=>t==='all'||trackOf(s)===t).length;
@@ -616,9 +617,19 @@ $('#compass').addEventListener('click',e=>{const p=e.target.closest('[data-c]');
 
 /* timeline */
 let playT=null;
-function setFrame(i){const fr=frames();const n=fr.length;$('#scrub').max=n;$('#scrub').value=i;st.frame=i>=n?null:fr[i];$('#scrubLab').textContent=st.frame?mLab(st.frame):'Now';renderCompass(true)}
+const EV={'2025-02':'Thailand cuts power, fuel and internet to the Myawaddy-area compounds; about 7,000 workers are released.',
+'2025-05':'The US moves against Huione Group; its Telegram guarantee market shuts and rivals take over.',
+'2025-07':"Cambodia's nationwide crackdown begins: 2,767 people detained in the first week.",
+'2025-10':'The army raids KK Park and over 1,000 people flee to Mae Sot. The US and UK sanction Prince Group.',
+'2026-01':"Cambodia's large compounds empty out fast; thousands of workers leave.",
+'2026-06':'Cambodia says about 200,000 people have been released; many are stranded.',
+'2026-07':'A Golden Triangle network splits and opens a new base in Thakhek, Laos.',
+'2026-09':'The US sanctions the Xinbi guarantee market.',
+'2026-10':'Guesthouses in Hpa-An fill as people leave the Myawaddy compounds.',
+'2026-11':'The US sanctions 41 more Prince Group companies.'};
+function setFrame(i){const fr=frames();const n=fr.length;$('#scrub').max=n;$('#scrub').value=i;st.frame=i>=n?null:fr[i];$('#scrubLab').textContent=st.frame?mLab(st.frame):'Now';$('#scrubEv').innerHTML=st.frame&&EV[st.frame]?'<b>'+esc(mLab(st.frame))+':</b> '+esc(EV[st.frame]):(st.frame?'':'<span class="mute">Today\'s outlook. Press Play or drag the slider to go back to January 2025.</span>');renderCompass(true)}
 function stop(){clearInterval(playT);playT=null;$('#play').textContent='Play'}
-$('#play').addEventListener('click',()=>{if(playT){stop();return}const n=frames().length;let i=+$('#scrub').value;if(i>=n)i=0;setFrame(i);$('#play').textContent='Pause';playT=setInterval(()=>{i++;if(i>n){stop();return}setFrame(i)},1000)});
+$('#play').addEventListener('click',()=>{if(playT){stop();return}const n=frames().length;let i=+$('#scrub').value;if(i>=n)i=0;setFrame(i);$('#play').textContent='Pause';playT=setInterval(()=>{i++;if(i>n){stop();return}setFrame(i)},EV[frames()[i]]?1600:750)});
 $('#fromJul').addEventListener('click',()=>{stop();setFrame(0);$('#play').click()});
 $('#scrub').addEventListener('input',e=>{stop();setFrame(+e.target.value)});
 
