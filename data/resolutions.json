@@ -253,5 +253,117 @@
 "from": "2026-12-14",
 "to": "2027-03-31"
 }
+},
+{
+"code": "PT-A",
+"title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
+"criteria": "Yes if, between 15 Dec 2026 and 31 Mar 2027, Thai police, AOC 1441 or a major Thai outlet reports AI deepfake video or cloned-voice calls as a leading or rising scam method in a new advisory or statistic.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 72,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "PT-B",
+"title": "Recruitment keeps widening to new countries in Africa, South Asia and Latin America",
+"criteria": "Yes if, by 31 Mar 2027, the UN, IOM, a government or a major outlet reports a nationality not previously reported among scam compound workers, or a further rise in the number of countries of origin.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 78,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "MN-B",
+"title": "More companies abroad tied to sanctioned scam groups are sanctioned or have assets frozen",
+"criteria": "Yes if, by 31 Mar 2027, the US, UK or another government sanctions, freezes or seizes assets of at least one further company outside Cambodia and Myanmar that it links to a scam compound group.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 74,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "EC-A",
+"title": "Legal border trade at Mae Sot and Myawaddy stays below its level before the scam crackdown",
+"criteria": "Yes if figures released by 31 Mar 2027 show Mae Sot border trade for any period from Oct 2026 below the same period two years earlier, or a new closure or restriction at the crossing is linked to scam measures.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 66,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "EC-B",
+"title": "Towns that depended on scam compounds in Cambodia see falling rents, empty buildings and job losses",
+"criteria": "Yes if, by 31 Mar 2027, credible reporting describes falling rents, closures or job losses linked to the end of scam operations in at least one Cambodian town.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 70,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "AF-A",
+"title": "Hundreds of freed foreign workers stay stranded in Cambodia through March 2027",
+"criteria": "Yes if credible reporting dated February or March 2027 says hundreds or more former scam workers remain stranded in Cambodia.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 76,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "AF-B",
+"title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
+"criteria": "Yes if, by 31 Mar 2027, credible reporting documents people freed or deported in a 2026 crackdown being found working in another scam operation.",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+},
+"locked": {
+"p": 62,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
 }
 ]

@@ -51,7 +51,8 @@
 "region": "Myanmar",
 "title": "Myawaddy-area operations keep moving inland to Hpa-An, Mon State, Yangon and Mandalay",
 "updated": "2026-12-14",
-"watch": "Long-stay group bookings in Hpa-An and Mawlamyine; bus and van hires from Hpa-An to Yangon/Mandalay; raids in Yangon townships and towns around Mandalay such as Pyin Oo Lwin; job ads naming Yangon or Mandalay."
+"watch": "Long-stay group bookings in Hpa-An and Mawlamyine; bus and van hires from Hpa-An to Yangon/Mandalay; raids in Yangon townships and towns around Mandalay such as Pyin Oo Lwin; job ads naming Yangon or Mandalay.",
+"track": "movement"
 },
 {
 "code": "MM-B",
@@ -63,6 +64,10 @@
 {
 "d": "2026-12-14",
 "p": 77
+},
+{
+"d": "2026-12-15",
+"p": 78
 }
 ],
 "drivers": [
@@ -93,19 +98,20 @@
 },
 {
 "m": "2026-12",
-"p": 77
+"p": 78
 }
 ],
 "horizon": "2027-03-31",
 "next": "Hubs keep operating while showcase raids continue for international audiences.",
 "now": "Shwe Kokko has been running again for months after the regime said it was demolished. Workers report new sites and new job ads in the town. In November the US sanctioned DKBA commanders for guarding compounds along the border, including at Three Pagodas Pass.",
 "order": 1,
-"p": 77,
+"p": 78,
 "p30": 72,
 "region": "Myanmar",
 "title": "Shwe Kokko and Myawaddy hubs stay active despite announced demolitions",
-"updated": "2026-12-14",
-"watch": "New job ads naming Myawaddy or Three Pagodas Pass; satellite internet seen on rebuilt blocks; announced raids with few boss-level arrests; response of armed groups to sanctions."
+"updated": "2026-12-15",
+"watch": "New job ads naming Myawaddy or Three Pagodas Pass; satellite internet seen on rebuilt blocks; announced raids with few boss-level arrests; response of armed groups to sanctions; mule-account rings in Mae Sot serving Myawaddy groups.",
+"track": "movement"
 },
 {
 "code": "MM-C",
@@ -149,7 +155,8 @@
 "region": "Myanmar",
 "title": "Scam compounds grow in Shan State under militia protection",
 "updated": "2026-12-13",
-"watch": "Arrests or new compounds in southern and eastern Shan; crossings via Panghsang and Tachileik; power and internet supplied from neighbouring countries."
+"watch": "Arrests or new compounds in southern and eastern Shan; crossings via Panghsang and Tachileik; power and internet supplied from neighbouring countries.",
+"track": "movement"
 },
 {
 "code": "KH-A",
@@ -193,7 +200,8 @@
 "region": "Cambodia",
 "title": "Cambodian networks keep running from small urban cells (houses, condos, cafés)",
 "updated": "2026-12-13",
-"watch": "Villa and condo raids; landlords linked to officials; small groups of foreigners renting multiple units; deportation figures."
+"watch": "Villa and condo raids; landlords linked to officials; small groups of foreigners renting multiple units; deportation figures.",
+"track": "movement"
 },
 {
 "code": "KH-B",
@@ -235,10 +243,17 @@
 "region": "Cambodia",
 "title": "Large compounds reopen in Cambodia",
 "updated": "2026-12-13",
-"watch": "Casino licence approvals for former compounds; workers returning to known sites; construction resuming at SEZs."
+"watch": "Casino licence approvals for former compounds; workers returning to known sites; construction resuming at SEZs.",
+"track": "movement"
 },
 {
 "code": "LA-A",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 63
+}
+],
 "drivers": [
 "Relocation"
 ],
@@ -265,19 +280,20 @@
 },
 {
 "m": "2026-12",
-"p": 62
+"p": 63
 }
 ],
 "horizon": "2027-03-31",
 "next": "More operations along the Lao Mekong towns, close to Thai border crossings.",
-"now": "Thai reporting points to groups linked to the Golden Triangle SEZ building a new base at Thakhek, and to Vientiane as a growing base.",
+"now": "Thai reporting points to groups linked to the Golden Triangle SEZ building a new base at Thakhek, and to Vientiane as a growing base. China says Lao police have dismantled 14 fraud compounds and arrested 226 since October, showing many sites are still active.",
 "order": 5,
-"p": 62,
+"p": 63,
 "p30": 60,
 "region": "Mekong",
 "title": "Networks expand along the Mekong in Laos (Thakhek, Vientiane)",
-"updated": "2026-12-13",
-"watch": "Thai immigration cases at Nong Khai and Nakhon Phanom; new riverside developments; job ads naming Laos."
+"updated": "2026-12-15",
+"watch": "Thai immigration cases at Nong Khai and Nakhon Phanom; new riverside developments; job ads naming Laos.",
+"track": "movement"
 },
 {
 "code": "TH-A",
@@ -320,7 +336,8 @@
 "region": "Mekong",
 "title": "Small 'luxury house' cells keep appearing in and around Bangkok",
 "updated": "2026-12-13",
-"watch": "Luxury houses rented for cash on short leases; groups arriving from Cambodia or Vietnam; VoIP equipment and SIM boxes."
+"watch": "Luxury houses rented for cash on short leases; groups arriving from Cambodia or Vietnam; VoIP equipment and SIM boxes.",
+"track": "movement"
 },
 {
 "code": "VN-A",
@@ -363,7 +380,8 @@
 "region": "Mekong",
 "title": "Groups try to set up new bases in Ho Chi Minh City and northern Vietnam",
 "updated": "2026-12-13",
-"watch": "Large groups of foreigners in guesthouses; bank-account laundering rings using apartments; arrests at border provinces."
+"watch": "Large groups of foreigners in guesthouses; bank-account laundering rings using apartments; arrests at border provinces.",
+"track": "movement"
 },
 {
 "code": "MY-A",
@@ -405,7 +423,8 @@
 "region": "Maritime",
 "title": "Call-centre cells operate from homes and offices in Malaysian cities",
 "updated": "2026-12-13",
-"watch": "Residential raids; foreign groups on short-term rentals; online gambling call centres."
+"watch": "Residential raids; foreign groups on short-term rentals; online gambling call centres.",
+"track": "movement"
 },
 {
 "code": "PH-A",
@@ -447,7 +466,8 @@
 "region": "Maritime",
 "title": "POGO-style hubs shrink but persist in smaller sites",
 "updated": "2026-12-13",
-"watch": "Provincial rentals by foreign groups; rescued Filipino workers; impersonation scripts."
+"watch": "Provincial rentals by foreign groups; rescued Filipino workers; impersonation scripts.",
+"track": "movement"
 },
 {
 "code": "TL-A",
@@ -491,7 +511,8 @@
 "region": "Maritime",
 "title": "Timor-Leste remains a target despite mass arrests",
 "updated": "2026-12-13",
-"watch": "Repeat arrests of the same people; Starlink seizures; new foreign-owned businesses in free trade zones."
+"watch": "Repeat arrests of the same people; Starlink seizures; new foreign-owned businesses in free trade zones.",
+"track": "movement"
 },
 {
 "code": "GL-A",
@@ -535,7 +556,8 @@
 "region": "Beyond Asia",
 "title": "More relocations to Africa and the Pacific",
 "updated": "2026-12-13",
-"watch": "Job ads for English-speaking staff in Africa or the Pacific; foreign groups in hotels; extraditions to China."
+"watch": "Job ads for English-speaking staff in Africa or the Pacific; foreign groups in hotels; extraditions to China.",
+"track": "movement"
 },
 {
 "code": "GL-B",
@@ -577,10 +599,17 @@
 "region": "Beyond Asia",
 "title": "Gulf hubs rebuild after the Dubai takedown",
 "updated": "2026-12-13",
-"watch": "Job ads naming Dubai; new arrests of managers linked to Myanmar or Cambodia compounds."
+"watch": "Job ads naming Dubai; new arrests of managers linked to Myanmar or Cambodia compounds.",
+"track": "movement"
 },
 {
 "code": "ML-A",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 73
+}
+],
 "drivers": [
 "Money"
 ],
@@ -607,19 +636,20 @@
 },
 {
 "m": "2026-12",
-"p": 72
+"p": 73
 }
 ],
 "horizon": "2027-03-31",
 "next": "Another market absorbs the trade; more use of bank-account rings and casinos.",
-"now": "After Huione, Tudou and Xinbi were shut, sanctioned or frozen, merchants have repeatedly moved to other guarantee markets. Analysts track more than 30 active ones.",
+"now": "After Huione, Tudou and Xinbi were shut, sanctioned or frozen, merchants have repeatedly moved to other guarantee markets. Analysts track more than 30 active ones. Bank mule-account rings keep feeding border groups, such as one in Mae Sot supplying 235 accounts to Myawaddy operators.",
 "order": 13,
-"p": 72,
+"p": 73,
 "p30": 68,
 "region": "Money",
 "title": "Laundering shifts to new or relaunched Telegram guarantee markets",
-"updated": "2026-12-13",
-"watch": "New guarantee market names; USDT flows; bank mule rings in Vietnam and Thailand."
+"updated": "2026-12-15",
+"watch": "New guarantee market names; USDT flows; bank mule rings in Vietnam and Thailand.",
+"track": "money"
 },
 {
 "code": "GL-C",
@@ -648,6 +678,352 @@
 "region": "Beyond Asia",
 "title": "Networks relocate to South Asia (Sri Lanka)",
 "updated": "2026-12-14",
-"watch": "Raids in Colombo suburbs and coastal districts; arrivals on 30-day tourist visas renting villas or hotels; smuggled phones and laptops at customs; similar patterns in other South Asian countries."
+"watch": "Raids in Colombo suburbs and coastal districts; arrivals on 30-day tourist visas renting villas or hotels; smuggled phones and laptops at customs; similar patterns in other South Asian countries.",
+"track": "movement"
+},
+{
+"code": "PT-A",
+"track": "patterns",
+"region": "Mekong",
+"order": 20,
+"p": 72,
+"p30": 70,
+"title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
+"now": "Thai police list AI voice and face cloning among the main scam methods of 2026, and in March said deepfakes and social media are now the main way victims are reached. New scripts keep appearing: fake home-goods shops asking for refunds (July) and forced video calls that cost a retired official 4.2 million baht (September).",
+"next": "More deepfake video calls posing as police, officials or relatives, and scripts aimed at working-age adults with savings.",
+"watch": "New advisories from Thai police and AOC 1441; victim reports describing video calls with a familiar face or voice; bank warnings about new scripts.",
+"drivers": [
+"Scam pattern"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 60
+},
+{
+"m": "2026-08",
+"p": 62
+},
+{
+"m": "2026-09",
+"p": 66
+},
+{
+"m": "2026-10",
+"p": 67
+},
+{
+"m": "2026-11",
+"p": 70
+},
+{
+"m": "2026-12",
+"p": 72
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 72
+}
+]
+},
+{
+"code": "PT-B",
+"track": "patterns",
+"region": "Beyond Asia",
+"order": 21,
+"p": 78,
+"p30": 74,
+"title": "Recruitment keeps widening to new countries in Africa, South Asia and Latin America",
+"now": "Trafficked scam workers now come from five times as many countries as in 2023, with 26 added since then. People from at least 80 countries have been found in compounds in the region.",
+"next": "Job ads in new languages, and new transit cities in the Middle East and Africa used to move recruits.",
+"watch": "Embassy warnings and rescues involving a new nationality; job ads in new languages on Telegram and Facebook; IOM and UNODC updates.",
+"drivers": [
+"Recruitment",
+"Scam pattern"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 66
+},
+{
+"m": "2026-08",
+"p": 68
+},
+{
+"m": "2026-09",
+"p": 70
+},
+{
+"m": "2026-10",
+"p": 71
+},
+{
+"m": "2026-11",
+"p": 74
+},
+{
+"m": "2026-12",
+"p": 78
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 78
+}
+]
+},
+{
+"code": "MN-B",
+"track": "money",
+"region": "Money",
+"order": 31,
+"p": 74,
+"p30": 66,
+"title": "More companies abroad tied to sanctioned scam groups are sanctioned or have assets frozen",
+"now": "On 5 November the US sanctioned 4 people and 41 companies it says kept Prince Group running after earlier sanctions: money lenders, wine firms, an airline, an insurer, lotteries and a Phnom Penh hotel, held through Hong Kong, the British Virgin Islands, Singapore, Malaysia and Mauritius. Reporters then traced a London warehouse unit to one of the wine firms.",
+"next": "Further actions against front companies and property outside Cambodia and Myanmar, as investigators follow the same networks.",
+"watch": "OFAC and UK sanctions notices; asset freezes in Hong Kong, Singapore, Japan or the UK; OCCRP and court filings naming new companies.",
+"drivers": [
+"Laundering"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 55
+},
+{
+"m": "2026-08",
+"p": 58
+},
+{
+"m": "2026-09",
+"p": 60
+},
+{
+"m": "2026-10",
+"p": 62
+},
+{
+"m": "2026-11",
+"p": 72
+},
+{
+"m": "2026-12",
+"p": 74
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 74
+}
+]
+},
+{
+"code": "EC-A",
+"track": "economy",
+"region": "Myanmar",
+"order": 40,
+"p": 66,
+"p30": 66,
+"title": "Legal border trade at Mae Sot and Myawaddy stays below its level before the scam crackdown",
+"now": "Myanmar reopened the Myawaddy checkpoint on 28 May 2026, but trade through Mae Sot customs fell in January to April 2026 from a year earlier, and Mae Sot is now a controlled area for imports and exports under anti-scam rules. Traders say the measures hurt legal business more than the scam groups.",
+"next": "Formal trade stays low while informal crossings carry more goods; local shops and transport firms on both sides lose income.",
+"watch": "Mae Sot customs figures; closures of Friendship Bridge 2; statements from the Tak chamber of commerce and the Thai trade department.",
+"drivers": [
+"Local economy"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 62
+},
+{
+"m": "2026-08",
+"p": 62
+},
+{
+"m": "2026-09",
+"p": 64
+},
+{
+"m": "2026-10",
+"p": 64
+},
+{
+"m": "2026-11",
+"p": 66
+},
+{
+"m": "2026-12",
+"p": 66
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 66
+}
+]
+},
+{
+"code": "EC-B",
+"track": "economy",
+"region": "Cambodia",
+"order": 41,
+"p": 70,
+"p30": 68,
+"title": "Towns that depended on scam compounds in Cambodia see falling rents, empty buildings and job losses",
+"now": "Cambodia says its large compounds are cleared. Research on border towns finds the scam industry had become a main driver of local development and normal, if risky, work for many households. A local property specialist put stalled buildings in downtown Sihanoukville at about 400 in April.",
+"next": "Rents and land prices fall where compounds closed; landlords, shops and local staff lose income; some buildings are taken over by smaller cells.",
+"watch": "Reports of falling rents and closures in Sihanoukville, Bavet, O'Smach and Poipet; bank and microfinance stress; buildings re-let in bulk.",
+"drivers": [
+"Local economy"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 60
+},
+{
+"m": "2026-08",
+"p": 62
+},
+{
+"m": "2026-09",
+"p": 66
+},
+{
+"m": "2026-10",
+"p": 66
+},
+{
+"m": "2026-11",
+"p": 68
+},
+{
+"m": "2026-12",
+"p": 70
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 70
+}
+]
+},
+{
+"code": "AF-A",
+"track": "aftermath",
+"region": "Cambodia",
+"order": 50,
+"p": 76,
+"p30": 72,
+"title": "Hundreds of freed foreign workers stay stranded in Cambodia through March 2027",
+"now": "An AP investigation in November found many workers freed in the crackdown had no passport or money to leave; some were detained and some slept on the streets of Phnom Penh. More than ten months on, hundreds are still stranded.",
+"next": "Slow repatriation, more detention, and some stranded workers taking new scam jobs to survive.",
+"watch": "Embassy repatriation flights and statements; NGO shelter numbers; reports of detention or street sleeping in Phnom Penh.",
+"drivers": [
+"Aftermath"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 70
+},
+{
+"m": "2026-08",
+"p": 70
+},
+{
+"m": "2026-09",
+"p": 72
+},
+{
+"m": "2026-10",
+"p": 72
+},
+{
+"m": "2026-11",
+"p": 76
+},
+{
+"m": "2026-12",
+"p": 76
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 76
+}
+]
+},
+{
+"code": "AF-B",
+"track": "aftermath",
+"region": "Beyond Asia",
+"order": 51,
+"p": 62,
+"p30": 60,
+"title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
+"now": "Analysts say experienced managers and workers move on after crackdowns, much like a job market. Bosses displaced from Cambodia have moved into hotels, restaurants and flats in other countries.",
+"next": "Former workers recruited again for compounds in Myanmar, Laos, Sri Lanka, Africa or the Pacific.",
+"watch": "Rescue reports naming people who were freed before; deportees found in new raids; job ads aimed at former scam workers.",
+"drivers": [
+"Aftermath",
+"Recruitment"
+],
+"history": [
+{
+"m": "2026-07",
+"p": 52
+},
+{
+"m": "2026-08",
+"p": 54
+},
+{
+"m": "2026-09",
+"p": 56
+},
+{
+"m": "2026-10",
+"p": 58
+},
+{
+"m": "2026-11",
+"p": 60
+},
+{
+"m": "2026-12",
+"p": 62
+}
+],
+"horizon": "2027-03-31",
+"updated": "2026-12-15",
+"daily": [
+{
+"d": "2026-12-15",
+"p": 62
+}
+]
 }
 ]

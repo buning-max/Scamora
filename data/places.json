@@ -90,6 +90,15 @@
 "stage": "Operating"
 },
 {
+"country": "Thailand",
+"id": "maesot",
+"lat": 16.71,
+"lon": 98.57,
+"name": "Mae Sot",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Myanmar",
 "id": "mandalay",
 "lat": 21.97,
@@ -169,6 +178,15 @@
 "name": "Pyin Oo Lwin",
 "offmap": false,
 "stage": "Operating"
+},
+{
+"id": "snv",
+"name": "Sihanoukville",
+"country": "Cambodia",
+"lat": 10.63,
+"lon": 103.52,
+"offmap": false,
+"stage": ""
 },
 {
 "country": "Laos",

@@ -2,7 +2,7 @@
 """Turn Scamora database query files into the website's data files.
 
 Usage: python3 scripts/export.py <collection>=<query file> [...]
-Collections: scenarios, signals, places, meta, resolutions.
+Collections: scenarios, signals, places, meta, resolutions, raids.
 Each query file holds one JSON object per line (id, data, version, updatedAt),
 possibly with a short notice before the JSON on each line.
 Writes data/<collection>.json; meta is written as a single object.
@@ -10,7 +10,7 @@ Private collections (tips, tipstate) are refused so they never reach the public 
 """
 import json, os, sys
 
-PUBLIC = {"scenarios", "signals", "places", "meta", "resolutions"}
+PUBLIC = {"scenarios", "signals", "places", "meta", "resolutions", "raids"}
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def rows(path):

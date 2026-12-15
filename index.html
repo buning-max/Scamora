@@ -49,7 +49,7 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <header class="hero">
   <div class="wrap">
-    <div class="lab">Scamora · early warning for scam network movement</div>
+    <div class="lab">Scamora · early warning on scam networks: movement, patterns, money, local impact</div>
     <div class="livepill"><i></i><span id="liveTxt">Live · updated every morning</span></div>
     <h1 id="pgTitle">Where scam networks are moving next</h1>
     <p id="pgLead">When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
@@ -75,6 +75,8 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
   <div class="kpis" id="kpis">
     <div><b>…</b><span>loading live data</span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div>
   </div>
+  <div class="pills" id="tracks" role="group" aria-label="Track"></div>
+  <p class="small mute" id="trackNote" style="margin:-8px 0 14px"></p>
   <div class="pills" id="pills" role="group" aria-label="Region"></div>
 
 <style>
@@ -134,6 +136,26 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
+<style>
+.raids{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:14px}
+.raid{padding:16px 18px;cursor:pointer}
+.raid:hover{border-color:var(--teal)}
+.raid h3{font-size:18px;margin:2px 0 6px}
+.rbar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.rbar i{display:block;height:100%;background:var(--teal)}
+.chk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:13.5px;margin-top:10px}
+.chk .y{color:var(--l3);font-weight:700}.chk .n{color:var(--mute)}
+.cred{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.cred span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.cred .ok{background:var(--teal);border-color:var(--teal);color:#fff}
+.cred .bad{background:var(--l3);border-color:var(--l3);color:#fff}
+</style>
+<section id="raids" class="sec" aria-label="Raid watch">
+  <h2>Raid watch: the 90 days after a raid</h2>
+  <p class="mute">A raid starts a new cycle. For 90 days Scamora watches each raided place for five things: activity coming back, the network moving elsewhere, freed workers left stranded, workers being re-recruited, and the local economy losing out. Each raid also gets a credibility check: were bosses arrested, money or property seized, the site actually closed, and did it stay quiet for 60 days?</p>
+  <div class="raids" id="raidList"></div>
+  <button class="btn" id="moreRaids" style="margin:12px 0">Show all raids</button>
+</section>
 </main>
 </div>
 
@@ -165,6 +187,7 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 </style>
 <section id="cities" class="wrap sec">
   <h2>Live map: city risk, next 30 days</h2>
+  <div class="pills" id="layers" role="group" aria-label="Map layer" style="margin:10px 0 6px"></div>
   <p class="mute">Each place's score is built from the reports that mention it, weighted by strength and fading as they age. A high score means more recent, stronger signs of scam operations setting up, moving in or coming back. It is a forecast aid, not proof.</p>
   <div class="cities">
     <div class="card map">
@@ -217,7 +240,7 @@ table.res td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:
   <div class="rk" id="recK"></div>
   <div class="rec2">
     <div class="card"><h3>Calibration</h3><p class="small mute" style="margin:0 0 10px">When we said a band of likelihood, how often did it happen? Good calibration means the bars match.</p><div class="cal" id="recCal"></div></div>
-    <div class="card"><h3>By region</h3><div id="recReg"></div></div>
+    <div class="card"><h3>By region</h3><div id="recReg"></div><h3 style="margin-top:16px">By track</h3><div id="recTrack"></div></div>
   </div>
   <div class="card rtab"><h3>Forecast vs outcome</h3><div class="scroll"><table class="res stack" id="recTab"></table></div>
     <p class="small mute">Correct means: we gave 50% or more and it happened, or under 50% and it did not. "Partly" counts as half in the Brier score and is left out of the accuracy rate. "Unclear" is left out of both. Brier score: 0 is perfect, 0.25 is what always saying 50% would score.</p></div>
@@ -322,7 +345,12 @@ footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:null;
-const CATS={Relocation:'#1A9988',Enforcement:'#45627d',Protection:'#7a5a96',Recruitment:'#c4710a',Infrastructure:'#5c7d27',Money:'#a5741a','Human impact':'#b3404b'};
+const CATS={Relocation:'#1A9988',Enforcement:'#45627d',Protection:'#7a5a96',Recruitment:'#c4710a',Infrastructure:'#5c7d27',Money:'#a5741a','Human impact':'#b3404b','Scam pattern':'#2f6fb0',Laundering:'#8a5a12','Local economy':'#6b7f2a',Aftermath:'#c0566a'};
+const TRACKS=[['movement','Movement','where networks go after a raid'],['patterns','Scam patterns','which scams are rising, against whom, in which language'],['money','Money and fronts','where scam money is cleaned and through what kinds of business'],['economy','Local economy','how compounds feed and then damage the towns around them'],['aftermath','After the raid','what happens to freed workers and the town in the weeks after']];
+const CAT_TRACK={Relocation:'movement',Enforcement:'movement',Protection:'movement',Recruitment:'movement',Infrastructure:'movement','Scam pattern':'patterns',Money:'money',Laundering:'money','Local economy':'economy',Aftermath:'aftermath','Human impact':'aftermath'};
+const trackOf=s=>s&&s.track||'movement';
+const trackName=t=>(TRACKS.find(x=>x[0]===t)||[t,t])[1];
+function sigTracks(g){const t=new Set([CAT_TRACK[g.cat]||'movement']);(g.links||[]).forEach(l=>{const s=st.scen.find(x=>x.code===l.code);if(s)t.add(trackOf(s))});return [...t]}
 const REG=[['Myanmar','Myanmar'],['Cambodia','Cambodia'],['Mekong','Laos, Thailand, Vietnam'],['Maritime','Malaysia, Philippines, Timor-Leste'],['Beyond Asia','Beyond Asia'],['Money','Money flows']];
 const W={weak:.15,moderate:.3,strong:.5};
 const lvl=p=>p>=75?{k:'Severe',c:'var(--l3)'}:p>=60?{k:'Warning',c:'var(--l2)'}:p>=40?{k:'Watch',c:'var(--l1)'}:{k:'No outlook',c:'var(--l0)'};
@@ -334,16 +362,20 @@ const fmt=s=>toDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',y
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mLab=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+' '+y};
 
-const st={view:'petal',scen:[],sig:[],places:[],meta:null,geo:null,region:'All',frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
+const st={view:'petal',scen:[],sig:[],places:[],meta:null,geo:null,region:'All',track:'all',layer:'movement',raids:[],raidsAll:false,frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
 let db=null,sample=null,disp={},anim=null;
 
 function notice(t){$('#noticeText').textContent=t;$('#notice').style.display=t?'block':'none'}
 
 /* ---------- derived ---------- */
-function regionCodes(r){return r==='All'?null:new Set(st.scen.filter(s=>s.region===r).map(s=>s.code))}
-function placeScores(){
+function regionCodes(r){if(r==='All'&&st.track==='all')return null;return new Set(st.scen.filter(s=>(r==='All'||s.region===r)&&(st.track==='all'||trackOf(s)===st.track)).map(s=>s.code))}
+function scoreSigs(sigs){let tot=0;for(const s of sigs){const ups=(s.links||[]).filter(l=>l.eff!=='down');const strg=Math.max(0,...(s.links||[]).map(l=>W[l.str]||.15));const dec=Math.pow(.5,ago(s.date)/60)*(s.status==='unconfirmed'?.5:1);tot+=(ups.length?1:-.5)*strg*dec}return Math.round(Math.min(.97,Math.max(0,1-Math.exp(-tot)))*100)}
+function placeScores(layer){
+  layer=layer||'movement';
   const out=st.places.map(p=>{
-    const sigs=st.sig.filter(s=>(s.places||[]).includes(p.id));
+    const all=st.sig.filter(s=>(s.places||[]).includes(p.id));
+    const tr={};for(const [t] of TRACKS)tr[t]=scoreSigs(all.filter(g=>sigTracks(g).includes(t)));
+    const sigs=layer==='all'?all:all.filter(g=>sigTracks(g).includes(layer));
     let tot=0;const cats={};
     for(const s of sigs){
       const ups=(s.links||[]).filter(l=>l.eff!=='down');
@@ -353,7 +385,7 @@ function placeScores(){
       cats[s.cat]=(cats[s.cat]||0)+1;
     }
     const pc=Math.round(Math.min(.97,Math.max(0,1-Math.exp(-tot)))*100);
-    return {...p,pc,sigs:sigs.sort((a,b)=>b.date.localeCompare(a.date)),cats};
+    return {...p,pc,tr,sigs:sigs.sort((a,b)=>b.date.localeCompare(a.date)),cats};
   });
   out.sort((a,b)=>b.pc-a.pc);
   out.forEach((p,i)=>p.rank=i+1);
@@ -383,8 +415,17 @@ function renderKPI(){
   $('#liveTxt').textContent=lr?'Live · last update '+lr.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':'Live · updated every morning';
   $('#lastRef').textContent=lr?'Last refresh '+lr.toLocaleString('en-GB',{timeZone:'Asia/Bangkok'})+' (Bangkok).':'';
 }
+function renderTracks(){
+  const n=t=>st.scen.filter(s=>t==='all'||trackOf(s)===t).length;
+  $('#tracks').innerHTML='<span class="small mute" style="margin-inline-end:4px">Track</span>'+[['all','All tracks']].concat(TRACKS).map(([k,l])=>`<button class="pill${st.track===k?' on':''}" data-t="${esc(k)}">${esc(l)} <span style="opacity:.7">${n(k)}</span></button>`).join('');
+  const T=TRACKS.find(x=>x[0]===st.track);
+  $('#trackNote').textContent=T?T[1]+': '+T[2]+'.':'Five tracks: where networks move, how scams change, where the money goes, what compounds do to local economies, and what happens after a raid.';
+}
+$('#tracks').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.track=b.dataset.t;
+  if(st.region!=='All'&&!st.scen.some(s=>s.region===st.region&&(st.track==='all'||trackOf(s)===st.track)))st.region='All';
+  renderTracks();renderPills();renderCompass(true);renderMoves();renderFeed()});
 function renderPills(){
-  const regs=[['All','All']].concat(REG.filter(([k])=>st.scen.some(s=>s.region===k)));
+  const regs=[['All','All']].concat(REG.filter(([k])=>st.scen.some(s=>s.region===k&&(st.track==='all'||trackOf(s)===st.track))));
   $('#pills').innerHTML='<span class="small mute" style="margin-inline-end:4px">Region</span>'+regs.map(([k,l])=>`<button class="pill${st.region===k?' on':''}" data-r="${esc(k)}">${esc(l)}</button>`).join('');
 }
 $('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;st.region=b.dataset.r;renderPills();renderCompass(true);renderMoves();renderFeed()});
@@ -394,9 +435,9 @@ const C=300,R0=50,RM=212;
 const rOf=p=>R0+(RM-R0)*p/100;
 function layout(){
   const order=REG.map(r=>r[0]);
-  const sc=[...st.scen].sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||(a.order??0)-(b.order??0));
+  const sc=st.scen.filter(s=>st.track==='all'||trackOf(s)===st.track).sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||(a.order??0)-(b.order??0));
   const groups=order.filter(r=>sc.some(s=>s.region===r));
-  const gap=.7,slots=sc.length+groups.length*gap,step=2*Math.PI/slots;
+  const gap=.7,slots=Math.max(1,sc.length+groups.length*gap),step=2*Math.PI/slots;
   let a=-Math.PI/2+step*gap/2,prev=null;const pos=[],regs=[];
   for(const s of sc){if(prev!==null&&prev!==s.region)a+=step*gap;if(prev!==s.region)regs.push({r:s.region,a0:a});prev=s.region;pos.push({s,a:a+step/2,w:step});regs[regs.length-1].a1=a+step;a+=step}
   return {pos,regs};
@@ -421,7 +462,7 @@ function renderPetal(soft){
       h+=`<path class="petal" data-c="${esc(s.code)}" d="${petalPath(a,w,r)}" fill="${L.c}" fill-opacity="${on?.88:.12}" stroke="var(--card)" stroke-width="1.5"><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'%')}</title></path>`;
       const lx=C+(r+16)*Math.cos(a),ly=C+(r+16)*Math.sin(a),anc=Math.cos(a)>.25?'start':Math.cos(a)<-.25?'end':'middle';
       if(on)h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="var(--ink)" pointer-events="none">${esc(s.code)} ${Math.round(p)}%</text>`}
-    const lab=st.region==='All'?'All regions':(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
+    const lab=st.region==='All'?(st.track==='all'?'All regions':trackName(st.track)):(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
     h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${esc(st.frame?mLab(st.frame):'Now')}</text>`;
     svg.innerHTML=h;
   };
@@ -500,7 +541,7 @@ function renderMoves(){
   const rc=regionCodes(st.region);
   const list=st.scen.filter(s=>!rc||rc.has(s.code)).sort((a,b)=>Math.abs(b.p-(b.p30??b.p))-Math.abs(a.p-(a.p30??a.p))||b.p-a.p).slice(0,4);
   $('#moves').innerHTML=list.map(s=>{const d=s.p-(s.p30??s.p),L=lvl(s.p);
-    return `<div class="move" data-c="${esc(s.code)}" tabindex="0"><div class="cd" style="color:${L.c}">${esc(s.code)}</div><div>${esc(s.title)}</div><div><div class="pc">${s.p}%</div><div class="dl">${d>0?'+':''}${d} pts · ${esc(L.k.toLowerCase())}</div></div></div>`}).join('')||'<p class="mute small">No scenarios in this region yet.</p>';
+    return `<div class="move" data-c="${esc(s.code)}" tabindex="0"><div class="cd" style="color:${L.c}">${esc(s.code)}</div><div>${esc(s.title)}</div><div><div class="pc">${s.p}%</div><div class="dl">${d>0?'+':''}${d} pts · ${esc(L.k.toLowerCase())}</div></div></div>`}).join('')||'<p class="mute small">No scenarios for this track and region yet.</p>';
 }
 $('#moves').addEventListener('click',e=>{const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)});
 $('#moves').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)}});
@@ -587,7 +628,8 @@ function connSVG(ps){
   return pos+flow+lab;
 }
 function renderMap(){
-  if(!st.geo)return;const g=st.geo,ps=placeScores();
+  renderLayers();
+  if(!st.geo)return;const g=st.geo,ps=placeScores(st.layer);
   if(!st.mapInit){presetZ(mapZ,'sea');st.mapInit=1}curZ=mapZ;const ovEl=ensureBase($('#map'),mapZ);
   let h=connSVG(ps);
   const on=ps;
@@ -607,6 +649,8 @@ function renderMap(){
     return `<div class="row" data-p="${esc(p.id)}" tabindex="0"><div class="n">${p.rank}</div><div><b>${esc(p.name)}</b> <span class="mute small">${esc(p.country)}</span><div class="chips">${chips}</div>${hb?`<div class="small mute">Nearest known hub: ${esc(hb.name)} · ${hb.k.toLocaleString()} km</div>`:''}</div><div><span class="band" style="background:${b.c}">${esc(b.k)}</span><div class="pc">${p.pc}%</div></div></div>`}).join('');
 }
 $('#conn').addEventListener('change',renderMap);
+function renderLayers(){$('#layers').innerHTML='<span class="small mute" style="margin-inline-end:4px">Colour by</span>'+[['all','All tracks']].concat(TRACKS).map(([k,l])=>`<button class="pill${st.layer===k?' on':''}" data-l="${esc(k)}">${esc(l)}</button>`).join('')}
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;st.layer=b.dataset.l;renderMap()});
 $('#map').addEventListener('click',e=>{const hb=e.target.closest('[data-h]');if(hb){e.stopPropagation();openHub(hb.dataset.h)}},true);
 $('#map').addEventListener('keydown',e=>{if(e.key==='Enter'){const hb=e.target.closest('[data-h]');if(hb)openHub(hb.dataset.h)}});
 for(const id of ['#map','#rank','#offmap']){$(id).addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)});$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){const p=e.target.closest('[data-p]');if(p)openPlace(p.dataset.p)}})}
@@ -666,7 +710,8 @@ function openPlace(id){
   const first=p.sigs.length?p.sigs[p.sigs.length-1].date:null,last=p.sigs.length?p.sigs[0].date:null;
   const stages=['Scouting','Setting up','Operating','Re-emerging'],si=stages.indexOf(p.stage);
   openDrawer(`<div class="small mute">Next 30 days from ${esc(fmt(today.toISOString().slice(0,10)))}</div><h2>${esc(p.name)}, ${esc(p.country)}</h2>
-  <span class="band" style="background:${b.c}">${esc(b.k)}</span> <b>${p.pc}%</b> risk score · rank ${p.rank} of ${st.places.length}
+  <span class="band" style="background:${b.c}">${esc(b.k)}</span> <b>${p.pc}%</b> movement risk score · rank ${p.rank} of ${st.places.length}
+  <h3>By track</h3><table>${TRACKS.map(([t,l])=>{const v=p.tr[t]||0,bb=band(v);return `<tr><td>${esc(l)}</td><td style="width:55%"><div class="rbar" style="margin:0"><i style="width:${Math.max(v,1)}%;background:${bb.c}"></i></div></td><td style="text-align:end"><b>${v}%</b></td></tr>`}).join('')}</table>
   <h3>What drives it</h3><div style="display:flex;flex-wrap:wrap;gap:6px">${Object.entries(p.cats).map(([c,n])=>`<span class="chip" style="background:${CATS[c]||'#566'}">${esc(c)} ×${n}</span>`).join('')||'<span class="mute small">No reports yet</span>'}</div>
   <h3>Setup clock</h3><table>
    <tr><td>First report</td><td>${first?esc(fmt(first))+' · '+ago(first)+' days ago':'–'}</td></tr>
@@ -684,6 +729,45 @@ function openPlace(id){
 }
 
 $('#catLegend').innerHTML=Object.entries(CATS).map(([c,v])=>`<span class="chip" style="background:${v}">${c}</span>`).join('');
+
+/* ---------- raid watch ---------- */
+const FOLLOW=[['comeback','Activity back at this place'],['moved','Network moved elsewhere'],['stranded','Freed workers stranded'],['rerecruit','Workers re-recruited'],['bust','Local economy hit']];
+const RAIDRX=/raid|dismantl|shut down|sealed|detained|busted|arrested[^.]*\b(at|site|centre|center|building|house|premises|compound|villa)\b/i;
+const CRED=[['bosses','Bosses or managers arrested'],['assets','Money or property seized'],['closed','Site sealed or closed'],['quiet','No comeback for 60 days']];
+function raidData(){
+  const R={};(st.raids||[]).forEach(r=>{if(r&&r.sig)R[r.sig]=r});
+  return st.sig.filter(s=>s.cat==='Enforcement'&&RAIDRX.test(s.summary||'')&&(s.places||[]).length&&s.status!=='unconfirmed'&&ago(s.date)<=90).sort((a,b)=>b.date.localeCompare(a.date)).map(s=>{
+    const after=st.sig.filter(g=>g.id!==s.id&&g.date>s.date),codes=new Set((s.links||[]).map(l=>l.code));
+    const here=g=>(g.places||[]).some(p=>s.places.includes(p)),same=g=>(g.links||[]).some(l=>codes.has(l.code));
+    const country=new Set(s.places.map(id=>(st.places.find(p=>p.id===id)||{}).country));
+    const inCountry=g=>(g.places||[]).some(id=>country.has((st.places.find(p=>p.id===id)||{}).country));
+    const F={comeback:after.filter(g=>here(g)&&ago(s.date)-ago(g.date)>=7&&['Enforcement','Relocation','Infrastructure','Protection'].includes(g.cat)),
+      moved:after.filter(g=>!here(g)&&g.cat==='Relocation'&&same(g)),
+      stranded:after.filter(g=>['Aftermath','Human impact'].includes(g.cat)&&(here(g)||inCountry(g))),
+      rerecruit:after.filter(g=>g.cat==='Recruitment'&&(same(g)||inCountry(g))),
+      bust:after.filter(g=>g.cat==='Local economy'&&(here(g)||inCountry(g)))};
+    const r=R[s.id]||{},d=ago(s.date);
+    const C={bosses:r.bosses||'unknown',assets:r.assets||'unknown',closed:r.closed||'unknown',quiet:F.comeback.length?'no':d>=60?'yes':'pending'};
+    return {s,r,d,F,C,score:Object.values(C).filter(v=>v==='yes').length};
+  });
+}
+const cv={yes:['ok','✓'],no:['bad','✗'],unknown:['','?'],pending:['','…']};
+function renderRaids(){
+  const L=raidData(),show=st.raidsAll?L:L.slice(0,6);
+  $('#raidList').innerHTML=show.map(x=>{const pl=x.s.places.map(id=>(st.places.find(p=>p.id===id)||{name:id}).name).join(', ');
+    return `<div class="card raid" data-g="${esc(x.s.id)}" tabindex="0"><div class="small mute">${esc(fmt(x.s.date))} · day ${Math.min(x.d,90)} of 90</div><h3>${esc(pl)}</h3><div class="rbar"><i style="width:${Math.min(100,x.d/90*100).toFixed(0)}%"></i></div>
+    <div class="small"><b>Credibility: ${x.score} of 4 signs</b></div><div class="cred">${CRED.map(([k,l])=>`<span class="${cv[x.C[k]][0]}" title="${esc(l+': '+x.C[k])}">${cv[x.C[k]][1]} ${esc(l.split(' ')[0]==='No'?'Quiet 60d':l.split(' ')[0])}</span>`).join('')}</div>
+    <div class="chk">${FOLLOW.map(([k,l])=>`<span>${esc(l)}</span>${x.F[k].length?`<span class="y">signs seen (${x.F[k].length})</span>`:'<span class="n">none reported</span>'}`).join('')}</div></div>`}).join('')||'<p class="mute small">No raids in the last 90 days.</p>';
+  $('#moreRaids').hidden=L.length<=6;$('#moreRaids').textContent=st.raidsAll?'Show fewer':`Show all ${L.length} raids`;
+}
+$('#moreRaids').addEventListener('click',()=>{st.raidsAll=!st.raidsAll;renderRaids()});
+function openRaid(id){const x=raidData().find(r=>r.s.id===id);if(!x)return;
+  const pl=x.s.places.map(i=>(st.places.find(p=>p.id===i)||{name:i}).name).join(', ');
+  openDrawer(`<div class="small mute">Raid watch · ${esc(fmt(x.s.date))} · day ${Math.min(x.d,90)} of 90</div><h2>${esc(pl)}</h2>${sigHTML(x.s)}
+  <h3>Credibility check: ${x.score} of 4</h3><table>${CRED.map(([k,l])=>`<tr><td>${esc(l)}</td><td>${esc(x.C[k]==='unknown'?'not reported':x.C[k]==='pending'?'too early to tell':x.C[k])}</td></tr>`).join('')}</table>${x.r.note?`<p class="small">${esc(x.r.note)}</p>`:''}
+  <p class="small mute">"Not reported" means the public reports we found don't say. Many raids arrest workers but not the people running them, and sites often reopen.</p>
+  ${FOLLOW.map(([k,l])=>`<h3>${esc(l)} (${x.F[k].length})</h3>${x.F[k].map(sigHTML).join('')||'<p class="small mute">Nothing reported since the raid.</p>'}`).join('')}`)}
+for(const ev of ['click','keydown'])$('#raidList').addEventListener(ev,e=>{if(ev==='keydown'&&e.key!=='Enter')return;const c=e.target.closest('[data-g]');if(c)openRaid(c.dataset.g)});
 /* ---------- track record ---------- */
 const OUT={'happened':1,'not happened':0,'partly':.5};
 const pad=n=>String(n).padStart(2,'0');
@@ -724,6 +808,8 @@ function renderRecord(){
     `<span></span><span class="small mute"><span style="color:var(--teal)">■</span> forecast &nbsp; <span style="color:var(--acc)">■</span> happened</span><span></span>`;
   const regs=[...new Set(rows.map(x=>x.s.region))];
   $('#recReg').innerHTML=`<table class="res"><tr><th>Region</th><th>Scenarios</th><th>Correct</th><th>Brier</th></tr>${regs.map(g=>{const t=stats(rows.filter(x=>x.s.region===g));return `<tr><td>${esc((REG.find(r=>r[0]===g)||[0,g])[1])}</td><td>${t.n}</td><td>${t.bin?t.correct+' of '+t.bin:'pending'}</td><td>${t.brier==null?'–':t.brier.toFixed(3)}</td></tr>`}).join('')}</table>`;
+  const trs=TRACKS.filter(([t])=>rows.some(x=>trackOf(x.s)===t));
+  $('#recTrack').innerHTML=`<table class="res"><tr><th>Track</th><th>Scenarios</th><th>Correct</th><th>Brier</th></tr>${trs.map(([t,l])=>{const q=stats(rows.filter(x=>trackOf(x.s)===t));return `<tr><td>${esc(l)}</td><td>${q.n}</td><td>${q.bin?q.correct+' of '+q.bin:'pending'}</td><td>${q.brier==null?'–':q.brier.toFixed(3)}</td></tr>`}).join('')}</table>`;
   $('#recTab').innerHTML=`<thead><tr><th>Scenario</th><th>Forecast</th><th>Outcome</th><th>Correct</th><th>How we judge it / evidence</th></tr></thead><tbody>${rows.map(x=>{
     const srcs=(x.r.sources||[]).map(s=>{const u=safeUrl(s.url);return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(s.source||'source')}</a>`:esc(s.source||'')}).join(', ');
     return `<tr data-c="${esc(x.s.code)}"><td><b>${esc(x.s.code)}</b> ${esc(x.s.title)}</td><td><b>${x.p}%</b><div class="small mute">start ${x.r.locked?x.r.locked.p+'%':'–'} · now ${x.s.p??'–'}%</div></td><td><span class="chip" style="background:${ocol[x.o]||'var(--l0)'}${x.o==='pending'||x.o==='unclear'?';color:var(--ink)':''}">${esc(x.o)}</span></td><td>${x.correct==null?'<span class="mute">–</span>':x.correct?'<span class="ok1">✓ yes</span>':'<span class="no1">✗ no</span>'}</td><td class="small">${x.r.evidence?esc(x.r.evidence)+(srcs?' · '+srcs:''):'<span class="mute">Test: '+esc(x.r.criteria||'')+'</span>'}</td></tr>`}).join('')}</tbody>`;
@@ -785,8 +871,8 @@ function outcomeForm(code){
 attachZoom($('#map').closest('.zwrap'),$('#map'),mapZ,()=>renderMap(),true);
 attachZoom($('#flowWrap'),$('#compass'),flowZ,()=>{if(st.view==='flow')renderCompass(false)},false);
 /* ---------- pages ---------- */
-const PAGES={outlook:{t:'Where scam networks are moving next',l:'When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.'},
-  map:{t:'The live map of scam network movement',l:'Every tracked city, raided hub and connection on one world map. Drag, zoom and tap anything to see the reports behind it. City scores update each morning as new reports come in.'},
+const PAGES={outlook:{t:'What scam networks do next',l:'Scamora reads the news and local tips every morning and follows five tracks: where networks move after a raid, how scams change, where the money goes, what compounds do to local economies, and what happens after a raid. Each report is linked to possible futures, with how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.'},
+  map:{t:'The live map of scam networks',l:'Every tracked city, raided hub and connection on one world map. Drag, zoom and tap anything to see the reports behind it. City scores update each morning as new reports come in.'},
   record:{t:'How good are our warnings?',l:'Every forecast has a written test and a locked number. When the period ends we publish what happened, how many calls were right, and how many we missed. This is also where to send a tip.'}};
 const ALIAS={'':'outlook',live:'outlook',outlook:'outlook',map:'map',cities:'map',record:'record',how:'record',tip:'record',inbox:'record'};
 function route(){const raw=location.hash.slice(1),pg=ALIAS[raw]||'outlook';
@@ -799,11 +885,12 @@ function route(){const raw=location.hash.slice(1),pg=ALIAS[raw]||'outlook';
 }
 addEventListener('hashchange',route);
 /* ---------- boot ---------- */
-function renderAll(){renderKPI();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
+function renderAll(){renderKPI();renderTracks();renderRaids();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
 fetch('geo.json').then(r=>r.json()).then(g=>{st.geo=g;renderMap();renderCompass(false)}).catch(()=>{});
 const tmo=setTimeout(()=>{if(!st.scen.length)notice('Live data is taking longer than usual to load. Please check your connection and refresh.')},10000);
 const TIP_URL='';
 if(TIP_URL){$('#tipLink').href=TIP_URL;$('#tipSoon').hidden=true}else{$('#tipLinkWrap').hidden=true}
+fetch('data/raids.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(r=>{st.raids=r||[];if(st.sig.length)renderRaids()});
 Promise.all(['scenarios','signals','places','meta','resolutions'].map(n=>fetch('data/'+n+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null))).then(([sc,sg,pl,me,rs])=>{
   clearTimeout(tmo);
   if(!sc){notice('Could not load the latest data. Please refresh in a minute.');return}
