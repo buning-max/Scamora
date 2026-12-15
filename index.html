@@ -54,7 +54,7 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
     <h1 id="pgTitle">Where scam networks are moving next</h1>
     <p id="pgLead">When a compound is raided, the network behind it moves. Scamora reads the news and local tips every morning, links each report to a possible future, and shows how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.</p>
     <nav class="tabs" aria-label="Pages">
-      <a href="#outlook" class="on">Outlook</a><a href="#map">Live map</a><a href="#record">Track record</a>
+      <a href="#outlook" class="on">Outlook</a><a href="#map">Live map</a><a href="#record">Track record</a><a href="#framework">Framework</a>
     </nav>
   </div>
 </header>
@@ -75,6 +75,7 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
   <div class="kpis" id="kpis">
     <div><b>…</b><span>loading live data</span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div><div><b>–</b><span></span></div>
   </div>
+  <div class="pills" id="hz" role="group" aria-label="Forecast window"></div>
   <div class="pills" id="tracks" role="group" aria-label="Track"></div>
   <p class="small mute" id="trackNote" style="margin:-8px 0 14px"></p>
   <div class="pills" id="pills" role="group" aria-label="Region"></div>
@@ -111,17 +112,13 @@ a{color:var(--teal)}button,input,select,textarea{font:inherit;color:inherit}
 </style>
   <section class="live" aria-label="Scenario outlook">
     <div class="card compass">
-      <div class="pills" id="viewTabs" role="group" aria-label="Chart view" style="margin:0 0 8px"><button class="pill on" data-view="petal">Petals</button><button class="pill" data-view="flow">Movement map</button></div>
+      <div class="pills" id="viewTabs" role="group" aria-label="Chart view" style="margin:0 0 8px"><button class="pill on" data-view="petal">Radar</button><button class="pill" data-view="flow">Movement map</button></div>
       <div class="zwrap" id="flowWrap"><div class="zbar" id="flowBar" hidden><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="sea">Southeast Asia</button><button data-z="world">World</button></div><svg id="compass" viewBox="0 0 600 600" role="img" aria-label="Scenario outlook chart"></svg></div>
       <div class="off" id="offroute" hidden></div>
-      <div class="ctrl">
-        <button class="btn pri" id="play">Play</button>
-        <button class="btn" id="fromJul">From Jul 2026</button>
-        <input type="range" id="scrub" min="0" max="6" value="6" aria-label="Timeline">
-        <span class="small mute" id="scrubLab">Now</span>
-      </div>
-      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Dashed rings: 50%, 65%, 80%</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
-      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each petal is one possible future by 31 Mar 2027. Its length is how likely we judge it. Tap a petal for the reasoning and sources. Switch to Movement map to see where each network is heading. Months before Dec 2026 are reconstructed from dated reports.</p>
+      <div class="ctrl" id="cmpRow" style="flex-wrap:wrap;gap:6px"></div>
+      <p class="small" id="cmpSum" style="margin:2px 4px 6px"></p>
+      <div class="legend"><span><i style="background:var(--l0)"></i>No outlook</span><span><i style="background:var(--l1)"></i>Watch 40%+</span><span><i style="background:var(--l2)"></i>Warning 60%+</span><span><i style="background:var(--l3)"></i>Severe 75%+</span><span id="legPetal">Centre = most likely · hollow dot = earlier month</span><span id="legFlow" hidden>Arc width = likelihood</span></div>
+      <p class="small mute" id="capPetal" style="margin:8px 4px 2px">Each dot is one possible future. The closer it sits to the centre, the more likely we judge it: the inner circle is Severe (75%+), then Warning (60%+), then Watch (40%+). The slices are the five tracks. Pick an earlier month to see where each dot was then. Tap a dot for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
       <p class="small mute" id="capFlow" hidden style="margin:8px 4px 2px">Each arc is one possible move by 31 Mar 2027, from where networks were hit (dark dots) to where they are heading. Thicker and redder means more likely. Rings mark networks staying or coming back in place, and arrows at the edge lead off the map. Tap an arc for the reasoning and sources. Months before Dec 2026 are reconstructed from dated reports.</p>
     </div>
     <div class="side">
@@ -321,6 +318,80 @@ textarea{min-height:110px;resize:vertical}
 footer{margin-top:48px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
 </style>
 </div>
+<div class="page" id="pg-framework" hidden>
+<style>
+#pg-framework .fw{display:grid;gap:18px;margin:26px 0 40px}
+#pg-framework .card{padding:20px 22px}
+#pg-framework h2{margin:0 0 6px}
+#pg-framework table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+#pg-framework th,#pg-framework td{text-align:start;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+#pg-framework th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:600}
+#pg-framework td:first-child{white-space:nowrap;font-weight:600}
+#pg-framework .lv{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:6px}
+#pg-framework ol{margin:8px 0 0;padding-inline-start:20px}#pg-framework li{margin:5px 0}
+#fwNow table td:first-child{white-space:normal}
+</style>
+<main class="wrap fw">
+<div class="card" id="fwNow"></div>
+
+<div class="card">
+<h2>What 2019 to 2025 taught us</h2>
+<p class="mute">Every crackdown since 2019 followed a similar pattern: the buildings empty, the people and money move, and the operation comes back somewhere easier. These lessons set the indicators Scamora watches.</p>
+<table><thead><tr><th>When</th><th>What happened</th><th>What it taught us</th><th>What we now watch</th></tr></thead><tbody>
+<tr><td>Aug 2019</td><td>Cambodia banned online gambling. About 200,000 Chinese nationals left and dozens of casinos closed (<a href="https://asgam.com/2020/01/31/government-says-200000-chinese-nationals-have-left-cambodia-following-online-gambling-ban/" target="_blank" rel="noopener">AGB</a>).</td><td>A ban empties buildings. Empty casinos and half-built towers became scam compounds within two years.</td><td>Empty casino and hotel stock; gambling bans</td></tr>
+<tr><td>2020 to 2022</td><td>During COVID, syndicates took over shuttered casinos and hotels and recruited through fake job ads (<a href="https://mb.com.ph/2026/07/17/cyber-scams-evolve-as-syndicates-outmaneuver-marcos-pogo-ban" target="_blank" rel="noopener">APG via Manila Bulletin</a>).</td><td>Economic shocks feed recruitment. Fake job ads come before the compounds fill.</td><td>Job ads, visa-free routes, new nationalities</td></tr>
+<tr><td>Oct to Dec 2023</td><td>Operation 1027 broke the Kokang syndicates; China says 41,000 suspects were handed over in 2023 (<a href="https://tribune.net.ph/2024/01/05/myanmar-deported-41000-scam-suspects-to-china-in-2023" target="_blank" rel="noopener">AFP via Tribune</a>). Operations moved to the Thai border (<a href="https://www.irrawaddy.com/?p=137890" target="_blank" rel="noopener">Irrawaddy</a>).</td><td>When a protector loses ground, operations move to land held by other armed groups.</td><td>Changes in who controls territory; handover numbers</td></tr>
+<tr><td>Mar to Dec 2024</td><td>A raid in Bamban freed 800+ people; the Philippines banned POGOs on 22 July (<a href="https://manage.thediplomat.com/2024/07/philippine-president-announces-ban-on-online-gambling-operations" target="_blank" rel="noopener">The Diplomat</a>). By December gangs were downsizing to avoid the crackdown (<a href="https://philstar.com/nation/2024/12/11/2406616/scam-farms-change-tactics-avoid-philippine-crackdown" target="_blank" rel="noopener">AFP via Philstar</a>).</td><td>Bans push operations into small cells in houses, condos and hotels.</td><td>Small raids in residential areas</td></tr>
+<tr><td>Feb 2025</td><td>Thailand cut power, fuel and internet to five border areas; compounds switched to generators (<a href="https://rfa.org/english/myanmar/2025/02/05/myanmar-myawaddy-thailand-electricity/" target="_blank" rel="noopener">RFA</a>). Ordinary residents were hit hardest (<a href="https://www.rfa.org/english/myanmar/2025/03/11/myanmar-thailand-fuel-price-spike" target="_blank" rel="noopener">RFA</a>), and 7,000+ released workers waited to go home (<a href="https://frontiermyanmar.net/en/final-crackdown-thailand-moves-against-myanmar-cyber-scam-centres" target="_blank" rel="noopener">Frontier</a>).</td><td>Infrastructure cuts hurt locals more than bosses. Mass releases create stranded people.</td><td>Generators, Starlink, fuel prices, repatriation backlog</td></tr>
+<tr><td>May 2025</td><td>The US named Huione Group a primary money laundering concern, saying it laundered at least $4 billion (<a href="https://www.fincen.gov/news/news-releases/fincen-finds-cambodia-based-huione-group-be-primary-money-laundering-concern" target="_blank" rel="noopener">FinCEN</a>). Its guarantee market closed on 13 May after Telegram bans (<a href="https://www.bankinfosecurity.com/huiones-shutdown-fails-to-halt-its-laundering-network-a-28696" target="_blank" rel="noopener">BankInfoSecurity</a>).</td><td>Closing one laundering market moves the trade to the next one within weeks.</td><td>Guarantee markets, successors, stablecoin flows</td></tr>
+<tr><td>Jul 2025</td><td>Cambodia's nationwide crackdown detained 2,767 people in its first week (<a href="https://www.thestar.com.my/aseanplus/aseanplus-news/2025/07/21/cambodia-arrests-2767-online-scam-suspects" target="_blank" rel="noopener">The Star</a>), but large operators stayed untouched (<a href="https://www.thejakartapost.com/opinion/2025/08/11/crackdown-in-cambodia-but-scams-live-on.html" target="_blank" rel="noopener">Jakarta Post</a>).</td><td>Arresting workers is not the same as closing a network.</td><td>Raid credibility: bosses arrested, assets seized</td></tr>
+<tr><td>Oct 2025</td><td>The army raided KK Park, detaining 2,198 people and seizing Starlink kits (<a href="https://mb.com.ph/2025/10/21/myanmar-military-raids-major-cybercrime-center-detains-over-2000-people" target="_blank" rel="noopener">AP</a>). Over 1,000 crossed into Mae Sot within days (<a href="https://www.dawn.com/news/amp/1950956" target="_blank" rel="noopener">AFP via Dawn</a>). The US and UK sanctioned Prince Group the same month.</td><td>A raid sends people across the border within days; nearby compounds absorb the rest. Sanctions expose the front businesses.</td><td>Border crossings, nearby compounds, sanctions, bank runs</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2>The five tracks and their indicators</h2>
+<table><thead><tr><th>Track</th><th>Early signs</th><th>Later signs</th><th>Where we look</th></tr></thead><tbody>
+<tr><td>Movement</td><td>Guesthouses suddenly full, bulk rentals, generators and Starlink, job ads near a new town</td><td>Raids, arrests, workers crossing borders</td><td>Local news, border officials, tips</td></tr>
+<tr><td>Scam patterns</td><td>New scripts in victim reports, job ads in a new language</td><td>Police and bank advisories, new nationalities rescued</td><td>Police pages, AOC 1441, banks, embassies</td></tr>
+<tr><td>Money and fronts</td><td>Cash-heavy businesses opening, a guarantee market growing</td><td>Sanctions, asset freezes, bank runs</td><td>OFAC, UK lists, OCCRP, blockchain firms</td></tr>
+<tr><td>Local economy</td><td>Rents and prices rising near a compound</td><td>Rents falling, shops closing, jobs lost after a raid</td><td>Local media, chambers of commerce, tips</td></tr>
+<tr><td>After the raid</td><td>Mass release or flight across a border</td><td>Stranded workers, repatriation delays, re-recruitment, comebacks</td><td>IOM, embassies, NGOs, rescue reports</td></tr>
+</tbody></table>
+</div>
+
+<div class="card">
+<h2>Warning levels and what to do</h2>
+<table><thead><tr><th>Level</th><th>Likelihood</th><th>What it means</th><th>Suggested action for partners</th></tr></thead><tbody>
+<tr><td><span class="lv" style="background:var(--l0)"></span>No outlook</td><td>Under 40%</td><td>Possible but not expected</td><td>Keep watching; no action</td></tr>
+<tr><td><span class="lv" style="background:var(--l1)"></span>Watch</td><td>40 to 59%</td><td>A real possibility</td><td>Check sources, ask trusted partners on the ground what they see</td></tr>
+<tr><td><span class="lv" style="background:var(--l2)"></span>Warning</td><td>60 to 74%</td><td>More likely than not</td><td>Share an alert with partners in the places named; check hotlines and shelters are ready</td></tr>
+<tr><td><span class="lv" style="background:var(--l3)"></span>Severe</td><td>75% and above</td><td>Expected</td><td>Warn communities in local languages; coordinate with shelters and embassies; watch tips daily</td></tr>
+</tbody></table>
+<p class="small mute" style="margin-top:10px">City scores on the live map use their own bands: Low under 5%, Elevated 5 to 20%, High 20 to 50%, Very high 50%+. They measure recent, strong reports about a place, not a forecast.</p>
+<h3 style="margin-top:16px">Alert straight away, whatever the percentage, when:</h3>
+<ol><li>A major hub is raided, or more than 500 workers are released or flee at once.</li><li>A forecast jumps 10 points or more in a day.</li><li>A new country or town shows signs of a scam operation setting up.</li><li>New sanctions or asset freezes name scam fronts.</li></ol>
+</div>
+
+<div class="card">
+<h2>How forecasts are made and scored</h2>
+<table><thead><tr><th>Step</th><th>What happens</th></tr></thead><tbody>
+<tr><td>1. Start from the base rate</td><td>How often has this kind of event happened in recent months? For two-week forecasts we count matching reports in the last 90 days, then adjust for events our pool misses.</td></tr>
+<tr><td>2. Adjust with evidence</td><td>Each new report moves the forecast up or down, usually by 1 to 6 points.</td></tr>
+<tr><td>3. Write the test</td><td>Each forecast gets a plain yes or no test before the window starts.</td></tr>
+<tr><td>4. Lock the number</td><td>The starting forecast is locked and cannot be changed later.</td></tr>
+<tr><td>5. Score it</td><td>When the window closes we publish what happened, correct calls, false alarms and a Brier score on the Track record page.</td></tr>
+</tbody></table>
+<p style="margin-top:12px"><b>Two windows run side by side.</b> Short forecasts cover the next two weeks (now to 31 Dec 2026) and are scored on 1 January. Main forecasts run to 31 March 2027 and are scored on 1 April. Short windows show quickly whether the method works; the main window covers bigger shifts.</p>
+</div>
+
+<div class="card">
+<h2>Rules we keep</h2>
+<ol><li>Risk comes from behaviour, never nationality or ethnicity.</li><li>No private person is named. Businesses are named only if sanctioned, charged or named by a court or a credible investigation.</li><li>Tips stay private and need a second source before they change a score.</li><li>Freed workers are treated as possible trafficking victims, not scammers.</li><li>No shelter addresses or headcounts at a specific shelter.</li></ol>
+</div>
+</main>
+</div>
+
 <footer><div class="wrap">Scamora · data refreshed daily from public reporting and checked tips. Sources are linked on every report. <span id="lastRef"></span></div></footer>
 
 <style>
@@ -362,13 +433,16 @@ const fmt=s=>toDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',y
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const mLab=m=>{const [y,mm]=m.split('-');return MON[+mm-1]+' '+y};
 
-const st={view:'petal',scen:[],sig:[],places:[],meta:null,geo:null,region:'All',track:'all',layer:'movement',raids:[],raidsAll:false,frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
+const st={view:'petal',scen:[],sig:[],places:[],meta:null,geo:null,region:'All',track:'all',layer:'movement',hz:'mar',cmp:null,raids:[],raidsAll:false,frame:null,feedAll:false,admin:false,tips:[],tipDocs:[],tipState:{},res:{}};
 let db=null,sample=null,disp={},anim=null;
 
 function notice(t){$('#noticeText').textContent=t;$('#notice').style.display=t?'block':'none'}
 
 /* ---------- derived ---------- */
-function regionCodes(r){if(r==='All'&&st.track==='all')return null;return new Set(st.scen.filter(s=>(r==='All'||s.region===r)&&(st.track==='all'||trackOf(s)===st.track)).map(s=>s.code))}
+const HZ={mar:'2027-03-31',dec:'2026-12-31'},HZL={mar:'by 31 Mar 2027',dec:'by 31 Dec 2026'};
+const inHz=s=>(s.horizon||'2027-03-31')===HZ[st.hz];
+const hzScen=()=>st.scen.filter(inHz);
+function regionCodes(r){return new Set(st.scen.filter(s=>inHz(s)&&(r==='All'||s.region===r)&&(st.track==='all'||trackOf(s)===st.track)).map(s=>s.code))}
 function scoreSigs(sigs){let tot=0;for(const s of sigs){const ups=(s.links||[]).filter(l=>l.eff!=='down');const strg=Math.max(0,...(s.links||[]).map(l=>W[l.str]||.15));const dec=Math.pow(.5,ago(s.date)/60)*(s.status==='unconfirmed'?.5:1);tot+=(ups.length?1:-.5)*strg*dec}return Math.round(Math.min(.97,Math.max(0,1-Math.exp(-tot)))*100)}
 function placeScores(layer){
   layer=layer||'movement';
@@ -402,11 +476,11 @@ function pAt(s){if(st.frame==null)return s.p;const h=(s.history||[]).find(x=>x.m
 
 /* ---------- KPIs ---------- */
 function renderKPI(){
-  const ps=placeScores();const n=st.scen.length;const w=st.scen.filter(s=>s.p>=40).length;
-  const top=[...st.scen].sort((a,b)=>b.p-a.p)[0];const tp=ps[0];
+  const ps=placeScores(),HS=hzScen();const n=HS.length;const w=HS.filter(s=>s.p>=40).length;
+  const top=[...HS].sort((a,b)=>b.p-a.p)[0];const tp=ps[0];
   const lr=st.meta&&st.meta.lastRefresh?new Date(st.meta.lastRefresh):null;
   const items=[
-    [`${w} of ${n}`,'scenarios at Watch or higher'],
+    [`${w} of ${n}`,'forecasts at Watch or higher, '+HZL[st.hz]],
     [top?top.p+'%':'–',top?`highest: ${top.code}, ${top.title.length>48?top.title.slice(0,46)+'…':top.title}`:''],
     [st.sig.length,'reports in the pool'],
     [lr?lr.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'–',lr?'last refresh, '+lr.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':''],
@@ -415,17 +489,21 @@ function renderKPI(){
   $('#liveTxt').textContent=lr?'Live · last update '+lr.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'})+' Bangkok time':'Live · updated every morning';
   $('#lastRef').textContent=lr?'Last refresh '+lr.toLocaleString('en-GB',{timeZone:'Asia/Bangkok'})+' (Bangkok).':'';
 }
+function renderHz(){const c=k=>st.scen.filter(s=>(s.horizon||'2027-03-31')===HZ[k]).length;
+  $('#hz').innerHTML='<span class="small mute" style="margin-inline-end:4px">Window</span>'+[['mar','Main: by 31 Mar 2027'],['dec','Next 2 weeks: by 31 Dec 2026']].map(([k,l])=>`<button class="pill${st.hz===k?' on':''}" data-h="${k}">${l} <span style="opacity:.7">${c(k)}</span></button>`).join('')}
+$('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;st.hz=b.dataset.h;st.cmp=null;st.track='all';st.region='All';disp={};
+  renderHz();renderKPI();renderTracks();renderPills();renderCompass(false);renderMoves();renderFeed()});
 function renderTracks(){
-  const n=t=>st.scen.filter(s=>t==='all'||trackOf(s)===t).length;
-  $('#tracks').innerHTML='<span class="small mute" style="margin-inline-end:4px">Track</span>'+[['all','All tracks']].concat(TRACKS).map(([k,l])=>`<button class="pill${st.track===k?' on':''}" data-t="${esc(k)}">${esc(l)} <span style="opacity:.7">${n(k)}</span></button>`).join('');
+  const n=t=>hzScen().filter(s=>t==='all'||trackOf(s)===t).length;
+  $('#tracks').innerHTML='<span class="small mute" style="margin-inline-end:4px">Track</span>'+[['all','All tracks']].concat(TRACKS).filter(([k])=>k==='all'||n(k)).map(([k,l])=>`<button class="pill${st.track===k?' on':''}" data-t="${esc(k)}">${esc(l)} <span style="opacity:.7">${n(k)}</span></button>`).join('');
   const T=TRACKS.find(x=>x[0]===st.track);
   $('#trackNote').textContent=T?T[1]+': '+T[2]+'.':'Five tracks: where networks move, how scams change, where the money goes, what compounds do to local economies, and what happens after a raid.';
 }
 $('#tracks').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;st.track=b.dataset.t;
-  if(st.region!=='All'&&!st.scen.some(s=>s.region===st.region&&(st.track==='all'||trackOf(s)===st.track)))st.region='All';
+  if(st.region!=='All'&&!hzScen().some(s=>s.region===st.region&&(st.track==='all'||trackOf(s)===st.track)))st.region='All';
   renderTracks();renderPills();renderCompass(true);renderMoves();renderFeed()});
 function renderPills(){
-  const regs=[['All','All']].concat(REG.filter(([k])=>st.scen.some(s=>s.region===k&&(st.track==='all'||trackOf(s)===st.track))));
+  const regs=[['All','All']].concat(REG.filter(([k])=>hzScen().some(s=>s.region===k&&(st.track==='all'||trackOf(s)===st.track))));
   $('#pills').innerHTML='<span class="small mute" style="margin-inline-end:4px">Region</span>'+regs.map(([k,l])=>`<button class="pill${st.region===k?' on':''}" data-r="${esc(k)}">${esc(l)}</button>`).join('');
 }
 $('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;st.region=b.dataset.r;renderPills();renderCompass(true);renderMoves();renderFeed()});
@@ -433,49 +511,59 @@ $('#pills').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if
 /* ---------- Compass ---------- */
 const C=300,R0=50,RM=212;
 const rOf=p=>R0+(RM-R0)*p/100;
-function layout(){
-  const order=REG.map(r=>r[0]);
-  const sc=st.scen.filter(s=>st.track==='all'||trackOf(s)===st.track).sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||(a.order??0)-(b.order??0));
-  const groups=order.filter(r=>sc.some(s=>s.region===r));
-  const gap=.7,slots=Math.max(1,sc.length+groups.length*gap),step=2*Math.PI/slots;
-  let a=-Math.PI/2+step*gap/2,prev=null;const pos=[],regs=[];
-  for(const s of sc){if(prev!==null&&prev!==s.region)a+=step*gap;if(prev!==s.region)regs.push({r:s.region,a0:a});prev=s.region;pos.push({s,a:a+step/2,w:step});regs[regs.length-1].a1=a+step;a+=step}
-  return {pos,regs};
-}
-function petalPath(a,w,r){
-  const P=(rr,aa)=>[C+rr*Math.cos(aa),C+rr*Math.sin(aa)];
-  const hw=w*.46,mid=R0+(r-R0)*.52;
-  const p0=P(R0,a-hw*.25),c1=P(mid,a-hw*1.05),t=P(r,a),c2=P(mid,a+hw*1.05),p1=P(R0,a+hw*.25);
-  const f=n=>n.toFixed(1);
-  return `M${f(p0[0])},${f(p0[1])}Q${f(c1[0])},${f(c1[1])} ${f(t[0])},${f(t[1])}Q${f(c2[0])},${f(c2[1])} ${f(p1[0])},${f(p1[1])}Z`;
+const RIN=30,ROUT=246;
+const rP=p=>RIN+(ROUT-RIN)*Math.min(1,Math.max(0,(98-p)/68));
+const pThen=(s,m)=>{const h=(s.history||[]).find(x=>x.m===m);return h?h.p:null};
+function radarLayout(list){
+  const tr=TRACKS.map(t=>t[0]).filter(t=>list.some(s=>trackOf(s)===t));
+  const gap=tr.length>1?.12:0,tot=2*Math.PI-gap*tr.length,order=REG.map(r=>r[0]);
+  const wt=tr.map(t=>Math.max(2.4,list.filter(s=>trackOf(s)===t).length)),W=wt.reduce((a,b)=>a+b,0)||1;
+  let a=-Math.PI/2-(tot*wt[0]/W)/2;const secs=[],pos={};
+  tr.forEach((t,i)=>{const span=tot*wt[i]/W,items=list.filter(s=>trackOf(s)===t).sort((x,y)=>order.indexOf(x.region)-order.indexOf(y.region)||(x.order??0)-(y.order??0));
+    secs.push({t,a0:a,a1:a+span,n:items.length});items.forEach((s,j)=>pos[s.code]=a+span*(j+.5)/items.length);a+=span+gap});
+  return {secs,pos};
 }
 function renderPetal(soft){
-  const svg=$('#compass');svg.setAttribute('viewBox','0 0 600 600');if(!st.scen.length){svg.innerHTML='';return}
-  const {pos,regs}=layout();const rc=regionCodes(st.region);
-  const target={};pos.forEach(({s})=>target[s.code]=pAt(s));
-  const draw=vals=>{
-    let h='';
-    for(const q of [50,65,80])h+=`<circle cx="${C}" cy="${C}" r="${rOf(q)}" fill="none" stroke="var(--mute)" stroke-opacity=".45" stroke-dasharray="3 5"/><text x="${C+4}" y="${C-rOf(q)-3}" font-size="11" fill="var(--mute)">${q}%</text>`;
-    for(const g of regs){const am=(g.a0+g.a1)/2,x=C+272*Math.cos(am),y=C+272*Math.sin(am);const on=!rc||st.region===g.r;
-      h+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="600" fill="var(--mute)" opacity="${on?1:.35}">${esc((REG.find(r=>r[0]===g.r)||[g.r,g.r])[0])}</text>`}
-    for(const {s,a,w} of pos){const p=vals[s.code]??0,r=rOf(p),L=lvl(p),on=!rc||rc.has(s.code);
-      h+=`<path class="petal" data-c="${esc(s.code)}" d="${petalPath(a,w,r)}" fill="${L.c}" fill-opacity="${on?.88:.12}" stroke="var(--card)" stroke-width="1.5"><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'%')}</title></path>`;
-      const lx=C+(r+16)*Math.cos(a),ly=C+(r+16)*Math.sin(a),anc=Math.cos(a)>.25?'start':Math.cos(a)<-.25?'end':'middle';
-      if(on)h+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}" dominant-baseline="middle" font-size="12.5" font-weight="700" fill="var(--ink)" pointer-events="none">${esc(s.code)} ${Math.round(p)}%</text>`}
-    const lab=st.region==='All'?(st.track==='all'?'All regions':trackName(st.track)):(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
-    h+=`<circle cx="${C}" cy="${C}" r="${R0-6}" fill="var(--acc)"/><text x="${C}" y="${C-5}" text-anchor="middle" font-size="${lab.length>14?10:12.5}" font-weight="700" fill="#fff">${esc(lab.length>22?st.region:lab)}</text><text x="${C}" y="${C+12}" text-anchor="middle" font-size="11" fill="#fff">${esc(st.frame?mLab(st.frame):'Now')}</text>`;
+  const svg=$('#compass');svg.setAttribute('viewBox','-80 -16 760 632');
+  const list=hzScen().filter(s=>st.track==='all'||trackOf(s)===st.track);
+  if(!list.length){svg.innerHTML='<text x="300" y="300" text-anchor="middle" fill="var(--mute)">No forecasts here yet.</text>';return}
+  const {secs,pos}=radarLayout(list),rgOn=s=>st.region==='All'||s.region===st.region;
+  const target={};list.forEach(s=>target[s.code]=s.p);
+  const draw=vals=>{const X=(r,a)=>(C+r*Math.cos(a)).toFixed(1),Y=(r,a)=>(C+r*Math.sin(a)).toFixed(1);
+    let h=`<circle cx="${C}" cy="${C}" r="${ROUT}" fill="var(--l0)" fill-opacity=".14"/>`;
+    for(const [q,c,o] of [[40,'var(--l1)',.13],[60,'var(--l2)',.13],[75,'var(--l3)',.13]])h+=`<circle cx="${C}" cy="${C}" r="${rP(q)}" fill="${c}" fill-opacity="${o}" stroke="${c}" stroke-opacity=".7" stroke-dasharray="4 4"/>`;
+    for(const g of secs){if(secs.length>1)for(const a of [g.a0-.06])h+=`<line x1="${X(RIN,a)}" y1="${Y(RIN,a)}" x2="${X(ROUT+8,a)}" y2="${Y(ROUT+8,a)}" stroke="var(--card)" stroke-width="3"/>`;
+      const am=(g.a0+g.a1)/2,lx=+X(ROUT+26,am),ly=+Y(ROUT+26,am),anc=Math.cos(am)>.3?'start':Math.cos(am)<-.3?'end':'middle';
+      h+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" dominant-baseline="middle" font-size="13" font-weight="700" fill="var(--ink)">${esc(trackName(g.t))}</text><text x="${lx}" y="${ly+15}" text-anchor="${anc}" dominant-baseline="middle" font-size="11" fill="var(--mute)">${g.n} forecast${g.n===1?'':'s'}</text>`}
+    let ghosts='',dots='',labs='';const placed=[];
+    const items=list.map(s=>({s,a:pos[s.code],p:vals[s.code]??s.p})).sort((x,y)=>x.a-y.a);
+    for(const it of items){const {s,a,p}=it,on=rgOn(s),L=lvl(p),r=rP(p),x=+X(r,a),y=+Y(r,a);
+      if(st.cmp){const t=pThen(s,st.cmp);if(t!=null&&Math.abs(t-p)>=1){const r0=rP(t);ghosts+=`<line x1="${X(r0,a)}" y1="${Y(r0,a)}" x2="${x}" y2="${y}" stroke="var(--ink)" stroke-opacity="${on?.45:.08}" stroke-width="1.5"/><circle cx="${X(r0,a)}" cy="${Y(r0,a)}" r="6" fill="var(--card)" stroke="${lvl(t).c}" stroke-width="2" opacity="${on?1:.15}"><title>${esc(s.code+' in '+mLab(st.cmp)+': '+t+'%')}</title></circle>`}}
+      dots+=`<g class="petal" data-c="${esc(s.code)}" opacity="${on?1:.15}"><circle cx="${x}" cy="${y}" r="15" fill="transparent"/><circle cx="${x}" cy="${y}" r="9" fill="${L.c}" stroke="var(--card)" stroke-width="2"/><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'% '+HZL[st.hz])}</title></g>`;
+      if(!on)continue;
+      const txt=s.code+' '+Math.round(p),tw=txt.length*7,th=14;
+      const box=(cx,cy,an)=>{const x0=an==='start'?cx:an==='end'?cx-tw:cx-tw/2;return [x0,cy-th/2,x0+tw,cy+th/2]};
+      const hit=b=>placed.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])||items.some(o=>{const ox=+X(rP(vals[o.s.code]??o.s.p),o.a),oy=+Y(rP(vals[o.s.code]??o.s.p),o.a);return ox>b[0]-8&&ox<b[2]+8&&oy>b[1]-8&&oy<b[3]+8});
+      const ancOf=aa=>Math.cos(aa)>.35?'start':Math.cos(aa)<-.35?'end':'middle';
+      const tries=[[r+15,a],[r-16,a],[r+15,a+.09],[r+15,a-.09],[r+30,a],[r-30,a],[r+15,a+.18],[r+15,a-.18]];
+      let lx,ly,anc,b;for(const [tr,ta] of tries){if(tr<RIN+8)continue;lx=+X(tr,ta);ly=+Y(tr,ta);anc=ancOf(ta);b=box(lx,ly,anc);if(!hit(b))break}
+      placed.push(b);
+      labs+=`<text x="${lx}" y="${ly}" text-anchor="${anc}" dominant-baseline="middle" font-size="11.5" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke" pointer-events="none">${esc(s.code)} ${Math.round(p)}</text>`}
+    h+=ghosts+dots+labs;
+    h+=`<circle cx="${C}" cy="${C}" r="${RIN-3}" fill="var(--acc)"/><text x="${C}" y="${C-3}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">MOST</text><text x="${C}" y="${C+8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">LIKELY</text>`;
     svg.innerHTML=h;
   };
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!soft||reduce||!Object.keys(disp).length){disp={...target};draw(disp);return}
   const from={...disp},t0=performance.now();cancelAnimationFrame(anim);
-  const step=t=>{const k=Math.min(1,(t-t0)/550),e=1-(1-k)**3;for(const c in target)disp[c]=(from[c]??0)+(target[c]-(from[c]??0))*e;draw(disp);if(k<1)anim=requestAnimationFrame(step)};
+  const step=t=>{const k=Math.min(1,(t-t0)/550),e=1-(1-k)**3;for(const c in target)disp[c]=(from[c]??target[c])+(target[c]-(from[c]??target[c]))*e;draw(disp);if(k<1)anim=requestAnimationFrame(step)};
   anim=requestAnimationFrame(step);
 }
 
 function renderCompass(soft){
   const f=st.view==='flow';$('#offroute').hidden=!f;$('#flowBar').hidden=!f;$('#capPetal').hidden=f;$('#capFlow').hidden=!f;$('#legPetal').hidden=f;$('#legFlow').hidden=!f;
   document.querySelectorAll('#viewTabs [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===st.view));
+  renderCmp();
   return f?renderFlow(soft):renderPetal(soft);
 }
 $('#viewTabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;st.view=b.dataset.view;disp={};cancelAnimationFrame(anim);renderCompass(false)});
@@ -488,14 +576,14 @@ function renderFlow(soft){
   const svg=$('#compass');if(!st.scen.length||!st.geo){return}if(!st.flowInit){presetZ(flowZ,'sea');st.flowInit=1}curZ=flowZ;const ovEl=ensureBase(svg,flowZ);
   const g=st.geo,W=g.W,H=g.H,M=16,rc=regionCodes(st.region);
   const target={};st.scen.forEach(s=>target[s.code]=pAt(s));
-  const offs=st.scen.filter(s=>!routeOf(s));
+  const offs=hzScen().filter(s=>!routeOf(s));
   $('#offroute').innerHTML=offs.length?'<span class="small mute">Not on the map:</span> '+offs.map(s=>{const L=lvl(target[s.code]);return `<button class="pill" data-c="${esc(s.code)}"><span class="band" style="background:${L.c}">${Math.round(target[s.code])}%</span> ${esc(s.code)} ${esc(s.title.length>44?s.title.slice(0,42)+'…':s.title)}</button>`}).join(''):'';
   const clip=(x1,y1,x2,y2)=>{if(x2>=M&&x2<=W-M&&y2>=M&&y2<=H-M)return [x2,y2,false];let t=1;
     if(x2<M)t=Math.min(t,(M-x1)/(x2-x1));if(x2>W-M)t=Math.min(t,(W-M-x1)/(x2-x1));if(y2<M)t=Math.min(t,(M-y1)/(y2-y1));if(y2>H-M)t=Math.min(t,(H-M-y1)/(y2-y1));
     return [x1+(x2-x1)*t,y1+(y2-y1)*t,true]};
   const draw=vals=>{curZ=flowZ;
     let arcs='',glow='',rings='',heads='',origins=new Map(),labels=[];
-    const order=[...st.scen].sort((a,b)=>(vals[a.code]??0)-(vals[b.code]??0));
+    const order=hzScen().sort((a,b)=>(vals[a.code]??0)-(vals[b.code]??0));
     for(const s of order){const r=routeOf(s);if(!r)continue;const p=vals[s.code]??0,L=lvl(p),on=!rc||rc.has(s.code),op=on?1:.08;
       if(r.at){const [x,y]=proj(r.at[1],r.at[2]),rr=7+p*.13;
         rings+=`<g class="mv" data-c="${esc(s.code)}" opacity="${op}"><circle class="pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(1)}" fill="none" stroke="${L.c}" stroke-width="3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rr*.55).toFixed(1)}" fill="${L.c}" fill-opacity=".85" stroke="var(--card)" stroke-width="2"/><title>${esc(s.code+' '+s.title+' · '+Math.round(p)+'%')}</title></g>`;
@@ -516,7 +604,7 @@ function renderFlow(soft){
     for(const L of labels){let y=L.y;const w=L.t.length*9.6;if(!L.end&&L.x+w>W-6){L.end=true;L.x=W-8;y-=18}const x0=L.end?L.x-w:L.x;for(let i=0;i<4&&placed.some(q=>Math.abs(q.y-y)<19&&x0<q.x+q.w&&x0+w>q.x);i++)y+=19;placed.push({x:x0,y,w});
       lab+=`<text class="mv" data-c="${esc(L.c)}" x="${L.x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${L.end?'end':'start'}" font-size="17" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4.5" paint-order="stroke">${esc(L.t)}</text>`}
     const rl=st.region==='All'?'All regions':(REG.find(r=>r[0]===st.region)||[0,st.region])[1];
-    const ov=`<text x="20" y="40" font-size="26" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">${esc(rl)}</text><text x="20" y="66" font-size="17" fill="var(--mute)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">${esc(st.frame?mLab(st.frame):'Now')} · outlook to 31 Mar 2027</text>`;
+    const ov=`<text x="20" y="40" font-size="26" font-weight="700" fill="var(--ink)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">${esc(rl)}</text><text x="20" y="66" font-size="17" fill="var(--mute)" stroke="var(--sea)" stroke-width="4" paint-order="stroke">Now · outlook ${esc(HZL[st.hz])}</text>`;
     ovEl.innerHTML=glow+arcs+rings+heads+o+lab+ov;curZ={k:1,tx:0,ty:0};
   };
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -528,20 +616,28 @@ function renderFlow(soft){
 $('#offroute').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)openScen(p.dataset.c)});
 $('#compass').addEventListener('click',e=>{const p=e.target.closest('[data-c]');if(p)openScen(p.dataset.c)});
 
-/* timeline */
-let playT=null;
-function setFrame(i){const fr=frames();const n=fr.length;$('#scrub').max=n;$('#scrub').value=i;st.frame=i>=n?null:fr[i];$('#scrubLab').textContent=st.frame?mLab(st.frame):'Now';renderCompass(true)}
-function stop(){clearInterval(playT);playT=null;$('#play').textContent='Play'}
-$('#play').addEventListener('click',()=>{if(playT){stop();return}const n=frames().length;let i=+$('#scrub').value;if(i>=n)i=0;setFrame(i);$('#play').textContent='Pause';playT=setInterval(()=>{i++;if(i>n){stop();return}setFrame(i)},1000)});
-$('#fromJul').addEventListener('click',()=>{stop();setFrame(0);$('#play').click()});
-$('#scrub').addEventListener('input',e=>{stop();setFrame(+e.target.value)});
+/* then vs now */
+function renderCmp(){
+  const months=frames().filter(m=>m<new Date().toISOString().slice(0,7));
+  const show=st.view!=='flow'&&st.hz==='mar'&&months.length;
+  $('#cmpRow').hidden=!show;$('#cmpSum').hidden=!show||!st.cmp;if(!show){st.cmp=null;return}
+  $('#cmpRow').innerHTML='<span class="small mute" style="margin-inline-end:4px">Compare now with</span>'+[[null,'Off']].concat(months.map(m=>[m,mLab(m)])).map(([m,l])=>`<button class="pill${st.cmp===m?' on':''}" data-m="${m||''}">${esc(l)}</button>`).join('');
+  if(st.cmp){const L=hzScen().filter(s=>(st.track==='all'||trackOf(s)===st.track)&&(st.region==='All'||s.region===st.region)).map(s=>({s,t:pThen(s,st.cmp)})).filter(x=>x.t!=null);
+    const up=L.filter(x=>x.s.p>x.t).length,dn=L.filter(x=>x.s.p<x.t).length,lv=L.filter(x=>lvl(x.s.p).k!==lvl(x.t).k&&x.s.p>x.t).length,top=L.sort((a,b)=>Math.abs(b.s.p-b.t)-Math.abs(a.s.p-a.t))[0];
+    $('#cmpSum').innerHTML=`<b>Since ${esc(mLab(st.cmp))}:</b> ${up} forecast${up===1?'':'s'} rose, ${dn} fell, ${lv} moved up a warning level.${top?` Biggest change: ${esc(top.s.code)} ${top.t}% → ${top.s.p}%.`:''}`}
+}
+$('#cmpRow').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;st.cmp=b.dataset.m||null;renderCmp();renderCompass(false);renderMoves()});
 
 /* ---------- moves + feed ---------- */
 function renderMoves(){
   const rc=regionCodes(st.region);
-  const list=st.scen.filter(s=>!rc||rc.has(s.code)).sort((a,b)=>Math.abs(b.p-(b.p30??b.p))-Math.abs(a.p-(a.p30??a.p))||b.p-a.p).slice(0,4);
-  $('#moves').innerHTML=list.map(s=>{const d=s.p-(s.p30??s.p),L=lvl(s.p);
-    return `<div class="move" data-c="${esc(s.code)}" tabindex="0"><div class="cd" style="color:${L.c}">${esc(s.code)}</div><div>${esc(s.title)}</div><div><div class="pc">${s.p}%</div><div class="dl">${d>0?'+':''}${d} pts · ${esc(L.k.toLowerCase())}</div></div></div>`}).join('')||'<p class="mute small">No scenarios for this track and region yet.</p>';
+  const base=s=>st.cmp?(pThen(s,st.cmp)??s.p):(s.p30??s.p);
+  let list=st.scen.filter(s=>rc.has(s.code));
+  list=st.hz==='dec'?list.sort((a,b)=>b.p-a.p):list.sort((a,b)=>Math.abs(b.p-base(b))-Math.abs(a.p-base(a))||b.p-a.p).slice(0,st.cmp?6:4);
+  $('#moveRange').textContent=st.hz==='dec'?'Next 2 weeks, ends 31 Dec 2026':st.cmp?'Since '+mLab(st.cmp):'Last 30 days';
+  $('#moves').previousElementSibling.textContent=st.hz==='dec'?'Short forecasts':st.cmp?'Biggest changes':'Biggest moves';
+  $('#moves').innerHTML=list.map(s=>{const d=s.p-base(s),L=lvl(s.p);
+    return `<div class="move" data-c="${esc(s.code)}" tabindex="0"><div class="cd" style="color:${L.c}">${esc(s.code)}</div><div>${esc(s.title)}</div><div><div class="pc">${s.p}%</div><div class="dl">${st.hz==='dec'?'by 31 Dec · '+esc(L.k.toLowerCase()):(st.cmp?base(s)+'% → ':'')+(d>0?'+':'')+d+' pts · '+esc(L.k.toLowerCase())}</div></div></div>`}).join('')||'<p class="mute small">No scenarios for this track and region yet.</p>';
 }
 $('#moves').addEventListener('click',e=>{const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)});
 $('#moves').addEventListener('keydown',e=>{if(e.key==='Enter'){const m=e.target.closest('[data-c]');if(m)openScen(m.dataset.c)}});
@@ -671,7 +767,7 @@ function openScen(code){
   const sigs=st.sig.filter(x=>(x.links||[]).some(l=>l.code===code)).sort((a,b)=>b.date.localeCompare(a.date));
   openDrawer(`<div class="small mute">${esc(s.code)} · ${esc((REG.find(r=>r[0]===s.region)||[0,s.region])[1])}</div><h2>${esc(s.title)}</h2>
   <span class="chip" style="background:${L.c}">${esc(L.k)}</span> <b>${s.p}%</b> likely by ${esc(fmt(s.horizon||'2027-03-31'))} <span class="mute small">(${d>0?'+':''}${d} pts in 30 days)</span>
-  ${spark(s.history,s.p)}
+  ${(s.history||[]).length>1?spark(s.history,s.p):''}${s.base?`<p class="small mute">Starting point: ${s.base.n} matching report${s.base.n===1?'':'s'} in our pool over the last 90 days, about ${s.base.pool}% for a 16-day window. We then adjusted for events our pool misses.</p>`:''}
   <h3>What might be happening</h3><p id="dNow">${esc(s.now)}</p><h3>What could happen next</h3><p id="dNext">${esc(s.next)}</p><h3>What to watch for</h3><p id="dWatch">${esc(s.watch)}</p>
   <h3>Reports behind it (${sigs.length})</h3>${sigs.map(sigHTML).join('')||'<p class="mute small">None yet.</p>'}
   ${st.res[code]?`<h3>How we will judge it</h3><p class="small">${esc(st.res[code].criteria||'')}</p><p class="small mute">Scored forecast: ${st.res[code].locked?st.res[code].locked.p+'% on '+esc(fmt(st.res[code].locked.date)):'–'} · period ${st.res[code].window?esc(fmt(st.res[code].window.from))+' – '+esc(fmt(st.res[code].window.to)):'–'} · outcome: <b>${esc(st.res[code].outcome||'pending')}</b>${st.res[code].evidence?' · '+esc(st.res[code].evidence):''}</p>`:''}
@@ -870,22 +966,29 @@ function outcomeForm(code){
 
 attachZoom($('#map').closest('.zwrap'),$('#map'),mapZ,()=>renderMap(),true);
 attachZoom($('#flowWrap'),$('#compass'),flowZ,()=>{if(st.view==='flow')renderCompass(false)},false);
+function renderFramework(){
+  const lv=[['Severe',75,101],['Warning',60,75],['Watch',40,60],['No outlook',0,40]];
+  const row=k=>{const L=st.scen.filter(s=>(s.horizon||'2027-03-31')===HZ[k]);return lv.map(([n,a,b])=>L.filter(s=>s.p>=a&&s.p<b).length)};
+  const top=k=>st.scen.filter(s=>(s.horizon||'2027-03-31')===HZ[k]).sort((a,b)=>b.p-a.p).slice(0,3).map(s=>`${esc(s.code)} ${s.p}%`).join(', ');
+  $('#fwNow').innerHTML=`<h2>Where things stand today</h2><p class="mute">Live counts from today's forecasts. Tap Outlook to see each one.</p><table><thead><tr><th>Window</th>${lv.map(l=>`<th>${l[0]}</th>`).join('')}<th>Highest</th></tr></thead><tbody>${[['dec','Next 2 weeks (to 31 Dec 2026)'],['mar','Main (to 31 Mar 2027)']].map(([k,l])=>`<tr><td>${l}</td>${row(k).map(n=>`<td>${n}</td>`).join('')}<td>${top(k)}</td></tr>`).join('')}</tbody></table>`;
+}
 /* ---------- pages ---------- */
 const PAGES={outlook:{t:'What scam networks do next',l:'Scamora reads the news and local tips every morning and follows five tracks: where networks move after a raid, how scams change, where the money goes, what compounds do to local economies, and what happens after a raid. Each report is linked to possible futures, with how likely each one looks by 31 March 2027. Percentages are analyst estimates, not reported events.'},
   map:{t:'The live map of scam networks',l:'Every tracked city, raided hub and connection on one world map. Drag, zoom and tap anything to see the reports behind it. City scores update each morning as new reports come in.'},
   record:{t:'How good are our warnings?',l:'Every forecast has a written test and a locked number. When the period ends we publish what happened, how many calls were right, and how many we missed. This is also where to send a tip.'}};
-const ALIAS={'':'outlook',live:'outlook',outlook:'outlook',map:'map',cities:'map',record:'record',how:'record',tip:'record',inbox:'record'};
+PAGES.framework={t:'The Scamora early warning framework',l:'How Scamora decides when to warn: what we learned from crackdowns between 2019 and 2025, the five tracks and their indicators, what each warning level means and what partners should do, and how every forecast is tested.'};
+const ALIAS={framework:'framework',method:'framework','':'outlook',live:'outlook',outlook:'outlook',map:'map',cities:'map',record:'record',how:'record',tip:'record',inbox:'record'};
 function route(){const raw=location.hash.slice(1),pg=ALIAS[raw]||'outlook';
   for(const k of Object.keys(PAGES))$('#pg-'+k).hidden=k!==pg;
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+(raw==='inbox'?'inbox':pg)));
   $('#pgTitle').textContent=PAGES[pg].t;$('#pgLead').textContent=PAGES[pg].l;
-  if(pg==='map')renderMap();if(pg==='outlook')renderCompass(false);
+  if(pg==='map')renderMap();if(pg==='outlook')renderCompass(false);if(pg==='framework')renderFramework();
   const sub=['how','tip','inbox'].includes(raw)?document.getElementById(raw):null;
   if(sub)setTimeout(()=>sub.scrollIntoView(),30);else if(raw)scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 /* ---------- boot ---------- */
-function renderAll(){renderKPI();renderTracks();renderRaids();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
+function renderAll(){renderHz();renderKPI();renderTracks();renderRaids();renderPills();renderCompass(false);renderMoves();renderFeed();renderMap();renderRecord();if(!$('#pg-framework').hidden)renderFramework();if(!$('#btFrom').value)btRange(true);else renderBacktest()}
 fetch('geo.json').then(r=>r.json()).then(g=>{st.geo=g;renderMap();renderCompass(false)}).catch(()=>{});
 const tmo=setTimeout(()=>{if(!st.scen.length)notice('Live data is taking longer than usual to load. Please check your connection and refresh.')},10000);
 const TIP_URL='';

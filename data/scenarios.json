@@ -1025,5 +1025,284 @@
 "p": 62
 }
 ]
+},
+{
+"code": "D-MM",
+"track": "movement",
+"region": "Myanmar",
+"order": 90,
+"p": 75,
+"p30": 75,
+"title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
+"now": "Myanmar has reported raids every one to two weeks since November: Yangon (14 Nov), Mong Kung in Shan State (21 Nov) and Pyin Oo Lwin (6 Dec).",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Myanmar state media, Irrawaddy, Myanmar Now, BNI.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 3,
+"pool": 41
+},
+"history": [
+{
+"m": "2026-12",
+"p": 75
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 75
+}
+]
+},
+{
+"code": "D-KH",
+"track": "movement",
+"region": "Cambodia",
+"order": 91,
+"p": 90,
+"p30": 90,
+"title": "Cambodian authorities report a new raid on a scam operation",
+"now": "Cambodia reports hundreds of scam operations hit in 2026 and announces raids most weeks, including the Bavet villas in November.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Khmer Times, CamboJA, the anti-scam commission and provincial police pages.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 2,
+"pool": 30
+},
+"history": [
+{
+"m": "2026-12",
+"p": 90
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 90
+}
+]
+},
+{
+"code": "D-TH",
+"track": "movement",
+"region": "Mekong",
+"order": 92,
+"p": 85,
+"p30": 85,
+"title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
+"now": "Thai police arrested cells in Bangkok (7 Oct, 22 Oct) and Pattaya (9 Nov), mostly in rented houses and condos.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Royal Thai Police, CCIB, Bangkok Post, Thairath, The Nation.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 3,
+"pool": 41
+},
+"history": [
+{
+"m": "2026-12",
+"p": 85
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 85
+}
+]
+},
+{
+"code": "D-LA",
+"track": "movement",
+"region": "Mekong",
+"order": 93,
+"p": 55,
+"p30": 55,
+"title": "Laos reports another operation against scam compounds",
+"now": "This week Laos said it dismantled 14 compounds with Chinese help. Operations in Laos tend to come in waves.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Lao state media, Laotian Times, Chinese police statements.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 1,
+"pool": 16
+},
+"history": [
+{
+"m": "2026-12",
+"p": 55
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 55
+}
+]
+},
+{
+"code": "D-GL",
+"track": "movement",
+"region": "Beyond Asia",
+"order": 94,
+"p": 50,
+"p30": 50,
+"title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
+"now": "Sri Lanka raided a centre in Colombo on 4 Dec and says over 1,400 foreigners were arrested for computer crimes in 2026.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Sri Lanka police, African and Pacific media, UNODC.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 2,
+"pool": 30
+},
+"history": [
+{
+"m": "2026-12",
+"p": 50
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 50
+}
+]
+},
+{
+"code": "D-PT",
+"track": "patterns",
+"region": "Mekong",
+"order": 95,
+"p": 80,
+"p30": 80,
+"title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
+"now": "Thai agencies issue seasonal warnings most years, and new scripts have appeared through 2026, including fake shop refunds and forced video calls.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Royal Thai Police and AOC 1441 pages, Bank of Thailand, major Thai banks.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 0,
+"pool": 0
+},
+"history": [
+{
+"m": "2026-12",
+"p": 80
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 80
+}
+]
+},
+{
+"code": "D-MN",
+"track": "money",
+"region": "Money",
+"order": 96,
+"p": 45,
+"p30": 45,
+"title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
+"now": "The US sanctioned 41 more Prince Group companies on 5 November. Actions have come roughly monthly, but the holiday period is usually quieter.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "OFAC, UK sanctions list, US Justice Department, Singapore and Hong Kong police.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 3,
+"pool": 41
+},
+"history": [
+{
+"m": "2026-12",
+"p": 45
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 45
+}
+]
+},
+{
+"code": "D-AF",
+"track": "aftermath",
+"region": "Cambodia",
+"order": 97,
+"p": 70,
+"p30": 70,
+"title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
+"now": "Hundreds of freed workers are still stranded in Cambodia, and embassies have been running group repatriations through 2026.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Embassy statements (India, Indonesia, China, African states), IOM, Mae Sot officials.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 2,
+"pool": 30
+},
+"history": [
+{
+"m": "2026-12",
+"p": 70
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 70
+}
+]
+},
+{
+"code": "D-EC",
+"track": "economy",
+"region": "Cambodia",
+"order": 98,
+"p": 40,
+"p30": 40,
+"title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
+"now": "Local economy stories appear every few months, for example on Mae Sot trade and Sihanoukville property.",
+"next": "Short window: this is scored on 1 January 2027.",
+"watch": "Khmer Times, CamboJA, Nation Thailand, Irrawaddy, BNI.",
+"drivers": [],
+"horizon": "2026-12-31",
+"updated": "2026-12-15",
+"base": {
+"n": 0,
+"pool": 0
+},
+"history": [
+{
+"m": "2026-12",
+"p": 40
+}
+],
+"daily": [
+{
+"d": "2026-12-15",
+"p": 40
+}
+]
 }
 ]

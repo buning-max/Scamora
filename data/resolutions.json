@@ -365,5 +365,149 @@
 "outcome": "pending",
 "evidence": "",
 "sources": []
+},
+{
+"code": "D-MM",
+"title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Myanmar authorities or credible media report a new raid, demolition or detentions at a scam site in Myanmar.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 75,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-KH",
+"title": "Cambodian authorities report a new raid on a scam operation",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Cambodian authorities or credible media report a new raid on a scam operation in Cambodia.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 90,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-TH",
+"title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police report arresting a scam or call-centre cell operating from a house, condo, hotel or office in Thailand.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 85,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-LA",
+"title": "Laos reports another operation against scam compounds",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Lao authorities or credible media report a new raid or closure of scam compounds in Laos.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 55,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-GL",
+"title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a raid on a scam centre outside Southeast Asia (for example Sri Lanka, Africa, the Pacific or the Gulf) linked to Southeast Asian networks or workers.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 50,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-PT",
+"title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police, AOC 1441 or a Thai bank publishes a warning about a scam script tied to the holidays, New Year, gifts, deliveries or year-end payments.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 80,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-MN",
+"title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
+"criteria": "Yes if, between 15 and 31 Dec 2026, the US, UK, EU or an Asian government announces new sanctions, asset freezes or seizures that it links to Southeast Asian scam networks.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 45,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-AF",
+"title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a repatriation flight or handover of 50 or more freed scam workers from Myanmar or Cambodia.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 70,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
+},
+{
+"code": "D-EC",
+"title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible media report closures, falling rents or job losses in a town in Cambodia, Myanmar, Laos or Thailand linked to scam crackdowns.",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+},
+"locked": {
+"p": 40,
+"date": "2026-12-15"
+},
+"outcome": "pending",
+"evidence": "",
+"sources": []
 }
 ]

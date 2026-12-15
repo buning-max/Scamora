@@ -10,6 +10,11 @@
 "code": "GL-C",
 "eff": "up",
 "str": "moderate"
+},
+{
+"code": "D-GL",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
@@ -36,6 +41,11 @@
 "code": "ML-A",
 "eff": "up",
 "str": "weak"
+},
+{
+"code": "D-MN",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
@@ -58,6 +68,11 @@
 "code": "LA-A",
 "eff": "up",
 "str": "weak"
+},
+{
+"code": "D-LA",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [],
@@ -77,6 +92,11 @@
 "code": "MM-A",
 "eff": "up",
 "str": "moderate"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
@@ -98,6 +118,11 @@
 "code": "GL-C",
 "eff": "up",
 "str": "strong"
+},
+{
+"code": "D-GL",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
@@ -167,6 +192,11 @@
 "code": "MM-C",
 "eff": "up",
 "str": "moderate"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
@@ -188,6 +218,11 @@
 "code": "MN-B",
 "eff": "up",
 "str": "moderate"
+},
+{
+"code": "D-MN",
+"eff": "up",
+"str": "weak"
 }
 ],
 "source": "OCCRP",
@@ -228,6 +263,11 @@
 "code": "KH-A",
 "eff": "up",
 "str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
 }
 ],
 "places": [
