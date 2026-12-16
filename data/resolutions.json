@@ -1,5 +1,213 @@
 [
 {
+"code": "AF-A",
+"criteria": "Yes if credible reporting dated February or March 2027 says hundreds or more former scam workers remain stranded in Cambodia.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 76
+},
+"outcome": "pending",
+"sources": [],
+"title": "Hundreds of freed foreign workers stay stranded in Cambodia through March 2027",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"code": "AF-B",
+"criteria": "Yes if, by 31 Mar 2027, credible reporting documents people freed or deported in a 2026 crackdown being found working in another scam operation.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 62
+},
+"outcome": "pending",
+"sources": [],
+"title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"code": "D-AF",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a repatriation flight or handover of 50 or more freed scam workers from Myanmar or Cambodia.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 70
+},
+"outcome": "pending",
+"sources": [],
+"title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-EC",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible media report closures, falling rents or job losses in a town in Cambodia, Myanmar, Laos or Thailand linked to scam crackdowns.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 40
+},
+"outcome": "pending",
+"sources": [],
+"title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-GL",
+"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a raid on a scam centre outside Southeast Asia (for example Sri Lanka, Africa, the Pacific or the Gulf) linked to Southeast Asian networks or workers.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 50
+},
+"outcome": "pending",
+"sources": [],
+"title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-KH",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Cambodian authorities or credible media report a new raid on a scam operation in Cambodia.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 90
+},
+"outcome": "pending",
+"sources": [],
+"title": "Cambodian authorities report a new raid on a scam operation",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-LA",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Lao authorities or credible media report a new raid or closure of scam compounds in Laos.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 55
+},
+"outcome": "pending",
+"sources": [],
+"title": "Laos reports another operation against scam compounds",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-MM",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Myanmar authorities or credible media report a new raid, demolition or detentions at a scam site in Myanmar.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 75
+},
+"outcome": "pending",
+"sources": [],
+"title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-MN",
+"criteria": "Yes if, between 15 and 31 Dec 2026, the US, UK, EU or an Asian government announces new sanctions, asset freezes or seizures that it links to Southeast Asian scam networks.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 45
+},
+"outcome": "pending",
+"sources": [],
+"title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-PT",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police, AOC 1441 or a Thai bank publishes a warning about a scam script tied to the holidays, New Year, gifts, deliveries or year-end payments.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 80
+},
+"outcome": "pending",
+"sources": [],
+"title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "D-TH",
+"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police report arresting a scam or call-centre cell operating from a house, condo, hotel or office in Thailand.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 85
+},
+"outcome": "pending",
+"sources": [],
+"title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
+"window": {
+"from": "2026-12-15",
+"to": "2026-12-31"
+}
+},
+{
+"code": "EC-A",
+"criteria": "Yes if figures released by 31 Mar 2027 show Mae Sot border trade for any period from Oct 2026 below the same period two years earlier, or a new closure or restriction at the crossing is linked to scam measures.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 66
+},
+"outcome": "pending",
+"sources": [],
+"title": "Legal border trade at Mae Sot and Myawaddy stays below its level before the scam crackdown",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"code": "EC-B",
+"criteria": "Yes if, by 31 Mar 2027, credible reporting describes falling rents, closures or job losses linked to the end of scam operations in at least one Cambodian town.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 70
+},
+"outcome": "pending",
+"sources": [],
+"title": "Towns that depended on scam compounds in Cambodia see falling rents, empty buildings and job losses",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
 "by": "",
 "code": "GL-A",
 "criteria": "A credible report in the period of a scam compound newly found in Africa or the Pacific with links to Southeast Asian networks.",
@@ -170,6 +378,22 @@
 }
 },
 {
+"code": "MN-B",
+"criteria": "Yes if, by 31 Mar 2027, the US, UK or another government sanctions, freezes or seizes assets of at least one further company outside Cambodia and Myanmar that it links to a scam compound group.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 74
+},
+"outcome": "pending",
+"sources": [],
+"title": "More companies abroad tied to sanctioned scam groups are sanctioned or have assets frozen",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
 "by": "",
 "code": "MY-A",
 "criteria": "At least two raids in the period on scam call centres in Malaysian cities.",
@@ -198,6 +422,38 @@
 "outcome": "pending",
 "resolvedOn": "",
 "sources": [],
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"code": "PT-A",
+"criteria": "Yes if, between 15 Dec 2026 and 31 Mar 2027, Thai police, AOC 1441 or a major Thai outlet reports AI deepfake video or cloned-voice calls as a leading or rising scam method in a new advisory or statistic.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 72
+},
+"outcome": "pending",
+"sources": [],
+"title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
+"window": {
+"from": "2026-12-14",
+"to": "2027-03-31"
+}
+},
+{
+"code": "PT-B",
+"criteria": "Yes if, by 31 Mar 2027, the UN, IOM, a government or a major outlet reports a nationality not previously reported among scam compound workers, or a further rise in the number of countries of origin.",
+"evidence": "",
+"locked": {
+"date": "2026-12-15",
+"p": 78
+},
+"outcome": "pending",
+"sources": [],
+"title": "Recruitment keeps widening to new countries in Africa, South Asia and Latin America",
 "window": {
 "from": "2026-12-14",
 "to": "2027-03-31"
@@ -253,261 +509,5 @@
 "from": "2026-12-14",
 "to": "2027-03-31"
 }
-},
-{
-"code": "PT-A",
-"title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
-"criteria": "Yes if, between 15 Dec 2026 and 31 Mar 2027, Thai police, AOC 1441 or a major Thai outlet reports AI deepfake video or cloned-voice calls as a leading or rising scam method in a new advisory or statistic.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 72,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "PT-B",
-"title": "Recruitment keeps widening to new countries in Africa, South Asia and Latin America",
-"criteria": "Yes if, by 31 Mar 2027, the UN, IOM, a government or a major outlet reports a nationality not previously reported among scam compound workers, or a further rise in the number of countries of origin.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 78,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "MN-B",
-"title": "More companies abroad tied to sanctioned scam groups are sanctioned or have assets frozen",
-"criteria": "Yes if, by 31 Mar 2027, the US, UK or another government sanctions, freezes or seizes assets of at least one further company outside Cambodia and Myanmar that it links to a scam compound group.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 74,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "EC-A",
-"title": "Legal border trade at Mae Sot and Myawaddy stays below its level before the scam crackdown",
-"criteria": "Yes if figures released by 31 Mar 2027 show Mae Sot border trade for any period from Oct 2026 below the same period two years earlier, or a new closure or restriction at the crossing is linked to scam measures.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 66,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "EC-B",
-"title": "Towns that depended on scam compounds in Cambodia see falling rents, empty buildings and job losses",
-"criteria": "Yes if, by 31 Mar 2027, credible reporting describes falling rents, closures or job losses linked to the end of scam operations in at least one Cambodian town.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 70,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "AF-A",
-"title": "Hundreds of freed foreign workers stay stranded in Cambodia through March 2027",
-"criteria": "Yes if credible reporting dated February or March 2027 says hundreds or more former scam workers remain stranded in Cambodia.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 76,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "AF-B",
-"title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
-"criteria": "Yes if, by 31 Mar 2027, credible reporting documents people freed or deported in a 2026 crackdown being found working in another scam operation.",
-"window": {
-"from": "2026-12-14",
-"to": "2027-03-31"
-},
-"locked": {
-"p": 62,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-MM",
-"title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
-"criteria": "Yes if, between 15 and 31 Dec 2026, Myanmar authorities or credible media report a new raid, demolition or detentions at a scam site in Myanmar.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 75,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-KH",
-"title": "Cambodian authorities report a new raid on a scam operation",
-"criteria": "Yes if, between 15 and 31 Dec 2026, Cambodian authorities or credible media report a new raid on a scam operation in Cambodia.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 90,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-TH",
-"title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
-"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police report arresting a scam or call-centre cell operating from a house, condo, hotel or office in Thailand.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 85,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-LA",
-"title": "Laos reports another operation against scam compounds",
-"criteria": "Yes if, between 15 and 31 Dec 2026, Lao authorities or credible media report a new raid or closure of scam compounds in Laos.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 55,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-GL",
-"title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
-"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a raid on a scam centre outside Southeast Asia (for example Sri Lanka, Africa, the Pacific or the Gulf) linked to Southeast Asian networks or workers.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 50,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-PT",
-"title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
-"criteria": "Yes if, between 15 and 31 Dec 2026, Thai police, AOC 1441 or a Thai bank publishes a warning about a scam script tied to the holidays, New Year, gifts, deliveries or year-end payments.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 80,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-MN",
-"title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
-"criteria": "Yes if, between 15 and 31 Dec 2026, the US, UK, EU or an Asian government announces new sanctions, asset freezes or seizures that it links to Southeast Asian scam networks.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 45,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-AF",
-"title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
-"criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a repatriation flight or handover of 50 or more freed scam workers from Myanmar or Cambodia.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 70,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
-},
-{
-"code": "D-EC",
-"title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
-"criteria": "Yes if, between 15 and 31 Dec 2026, credible media report closures, falling rents or job losses in a town in Cambodia, Myanmar, Laos or Thailand linked to scam crackdowns.",
-"window": {
-"from": "2026-12-15",
-"to": "2026-12-31"
-},
-"locked": {
-"p": 40,
-"date": "2026-12-15"
-},
-"outcome": "pending",
-"evidence": "",
-"sources": []
 }
 ]

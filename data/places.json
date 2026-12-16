@@ -27,6 +27,15 @@
 "stage": "Re-emerging"
 },
 {
+"country": "Thailand",
+"id": "chiangmai",
+"lat": 18.79,
+"lon": 98.99,
+"name": "Chiang Mai",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Sri Lanka",
 "id": "colombo",
 "lat": 6.93,
@@ -144,6 +153,15 @@
 "stage": "Re-emerging"
 },
 {
+"country": "Myanmar",
+"id": "naypyidaw",
+"lat": 19.75,
+"lon": 96.13,
+"name": "Naypyidaw",
+"offmap": false,
+"stage": "Scouting"
+},
+{
 "country": "Thailand",
 "id": "pattaya",
 "lat": 12.93,
@@ -180,11 +198,20 @@
 "stage": "Operating"
 },
 {
-"id": "snv",
-"name": "Sihanoukville",
+"country": "Malaysia",
+"id": "selangor",
+"lat": 3.11,
+"lon": 101.61,
+"name": "Selangor (Petaling Jaya)",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Cambodia",
+"id": "snv",
 "lat": 10.63,
 "lon": 103.52,
+"name": "Sihanoukville",
 "offmap": false,
 "stage": ""
 },

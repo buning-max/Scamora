@@ -1,5 +1,79 @@
 [
 {
+"added": "2026-12-16",
+"by": "owner update",
+"cat": "Protection",
+"date": "2026-12-15",
+"id": "s43",
+"links": [
+{
+"code": "KH-B",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "KH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [],
+"source": "US State Department",
+"status": "verified",
+"summary": "The US sanctioned five Cambodian private security firms, some with ties to Cambodia's military and police, for guarding scam compounds where trafficking victims are forced to commit fraud; Treasury says one firm guarded at least 15 compounds and cites reports of beatings and electric shocks.",
+"url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/targeting-networks-that-protect-and-power-scam-centers-in-southeast-asia/"
+},
+{
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Laundering",
+"date": "2026-12-15",
+"id": "s37",
+"links": [
+{
+"code": "MN-B",
+"eff": "up",
+"str": "strong"
+},
+{
+"code": "D-MN",
+"eff": "up",
+"str": "strong"
+},
+{
+"code": "MM-B",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "CyberScoop",
+"status": "verified",
+"summary": "The US Treasury sanctioned Laos Mobile, accused of giving internet and proxy services to a scam compound near Tai Chang on the Myanmar-Thai border, plus five Cambodian private security firms and two people it says guarded scam compounds; the Justice Department charged the alleged manager of Laos Mobile.",
+"url": "https://cyberscoop.com/doj-treasury-sanctions-charges-southeast-asia-scam-compounds-laos-mobile/"
+},
+{
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Money",
+"date": "2026-12-14",
+"id": "s42",
+"links": [
+{
+"code": "MN-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [],
+"source": "Philippine Star",
+"status": "verified",
+"summary": "A US-led contact group of 13 countries met in Washington to coordinate sanctions, visa bans, rewards and asset freezes against Southeast Asian scam networks.",
+"url": "https://www.philstar.com/headlines/2026/12/14/2576671/us-led-group-targets-southeast-asia-scam-hubs"
+},
+{
 "added": "2026-12-14",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -82,6 +156,75 @@
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/10/joining-hands-to-fight-laos-fraud-dens"
 },
 {
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-09",
+"id": "s38",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"selangor"
+],
+"source": "Malay Mail",
+"status": "verified",
+"summary": "Selangor police raided six call-centre scam syndicates working from apartments, condos and terrace houses in Petaling Jaya, Shah Alam, Sepang and Gombak between 1 and 9 December, detaining 38 people and seizing phones, laptops and two cars.",
+"url": "https://www.malaymail.com/news/malaysia/2026/12/14/selangor-police-bust-six-scam-syndicates-arrest-38-suspects-and-seize-rm176000-in-items/247186"
+},
+{
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-08",
+"id": "s41",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "AF-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"myawaddy",
+"maesot"
+],
+"source": "Khaosod English",
+"status": "verified",
+"summary": "249 people detained in Myawaddy on scam suspicion were handed to Thai officials and flown from Mae Sot airport to China, part of 478 due to leave over two days; some may be trafficking victims.",
+"url": "https://khaosodenglish.com/news/2026/12/08/249-chinese-scam-suspects-handed-over-via-mae-sot-airport-for-flights-to-china"
+},
+{
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-06",
+"id": "s39",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"chiangmai"
+],
+"source": "GSM Global News",
+"status": "verified",
+"summary": "Thai police raided three rented houses in Doi Saket and San Sai, Chiang Mai, used by a suspected call-centre network; 15 foreigners were detained and 79 devices seized, while the leader was not identified.",
+"url": "https://gsmglobalnews.com/article/d20261206-chiangmairaid1.html"
+},
+{
 "added": "2026-12-14",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -106,6 +249,27 @@
 "status": "verified",
 "summary": "Two raids on houses in a village in Pyin Oo Lwin Township, Mandalay Region, detained 36 people running online scam and gambling operations, with hundreds of phones and computers seized. Shows small residential cells spreading into the Mandalay area.",
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/six-arrested-in-myanmar-crackdown-on-online-scams-and-illegal-gambling"
+},
+{
+"added": "2026-12-16",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-12-04",
+"id": "s40",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"naypyidaw"
+],
+"source": "Mizzima via BNI",
+"status": "verified",
+"summary": "Officials in Naypyidaw summoned hotel and guesthouse owners and told them not to host scam operators after some groups were found to have stayed for long periods; owners say small cells are spreading to more cities.",
+"url": "https://www.bnionline.net/en/news/junta-warns-naypyidaw-hotels-guesthouses-not-host-scam-operators"
 },
 {
 "added": "2026-12-14",
@@ -208,11 +372,11 @@
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/23/myanmar-arrests-25-chinese-nationals-in-southern-shan-state-over-online-scam-operation"
 },
 {
-"id": "t02",
-"date": "2026-11-20",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Laundering",
-"summary": "A company owned by a wine distributor sanctioned this month as part of the Prince Group network bought a refrigerated warehouse unit in London worth more than $1.6 million.",
-"places": [],
+"date": "2026-11-20",
+"id": "t02",
 "links": [
 {
 "code": "MN-B",
@@ -225,11 +389,11 @@
 "str": "weak"
 }
 ],
+"places": [],
 "source": "OCCRP",
-"url": "https://www.occrp.org/en/news/wine-distributor-prince-group-sanctions-warehouse-unit-london",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "A company owned by a wine distributor sanctioned this month as part of the Prince Group network bought a refrigerated warehouse unit in London worth more than $1.6 million.",
+"url": "https://www.occrp.org/en/news/wine-distributor-prince-group-sanctions-warehouse-unit-london"
 },
 {
 "added": "2026-12-14",
@@ -340,13 +504,11 @@
 "url": "https://www.irrawaddy.com/?p=156468"
 },
 {
-"id": "t04",
-"date": "2026-11-10",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Aftermath",
-"summary": "Cambodia's crackdown left thousands stranded and undocumented, while experienced managers and workers moved on to new operations, much like a job market.",
-"places": [
-"phnompenh"
-],
+"date": "2026-11-10",
+"id": "t04",
 "links": [
 {
 "code": "AF-B",
@@ -359,11 +521,13 @@
 "str": "weak"
 }
 ],
+"places": [
+"phnompenh"
+],
 "source": "Tech Policy Press",
-"url": "https://techpolicy.press/cambodias-scam-crackdown-has-failed-to-stop-the-industrys-global-spread",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Cambodia's crackdown left thousands stranded and undocumented, while experienced managers and workers moved on to new operations, much like a job market.",
+"url": "https://techpolicy.press/cambodias-scam-crackdown-has-failed-to-stop-the-industrys-global-spread"
 },
 {
 "added": "2026-12-13",
@@ -458,13 +622,11 @@
 "url": "https://bernama.com/en/world/news.php?id=2631425"
 },
 {
-"id": "t03",
-"date": "2026-11-05",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Aftermath",
-"summary": "AP investigation: many workers freed in Cambodia's crackdown lacked passports or money to leave; some were detained, some slept on the streets of Phnom Penh, and hundreds are still stranded more than ten months on.",
-"places": [
-"phnompenh"
-],
+"date": "2026-11-05",
+"id": "t03",
 "links": [
 {
 "code": "AF-A",
@@ -472,20 +634,20 @@
 "str": "strong"
 }
 ],
-"source": "AP via Khaosod English",
-"url": "https://www.khaosodenglish.com/news/international/2026/11/06/lured-into-an-online-scam-network-an-african-man-spent-almost-a-year-in-cambodia-trying-to-go-home/amp/",
-"status": "verified",
-"added": "2026-12-15",
-"by": "track build"
-},
-{
-"id": "t01",
-"date": "2026-11-05",
-"cat": "Laundering",
-"summary": "US Treasury sanctioned 4 people and 41 companies it says kept Prince Group running after earlier sanctions, including money lenders, wine firms, an airline, an insurer, lotteries and a Phnom Penh hotel, held through Hong Kong, BVI, Singapore, Malaysia and Mauritius.",
 "places": [
 "phnompenh"
 ],
+"source": "AP via Khaosod English",
+"status": "verified",
+"summary": "AP investigation: many workers freed in Cambodia's crackdown lacked passports or money to leave; some were detained, some slept on the streets of Phnom Penh, and hundreds are still stranded more than ten months on.",
+"url": "https://www.khaosodenglish.com/news/international/2026/11/06/lured-into-an-online-scam-network-an-african-man-spent-almost-a-year-in-cambodia-trying-to-go-home/amp/"
+},
+{
+"added": "2026-12-15",
+"by": "track build",
+"cat": "Laundering",
+"date": "2026-11-05",
+"id": "t01",
 "links": [
 {
 "code": "MN-B",
@@ -493,11 +655,13 @@
 "str": "strong"
 }
 ],
+"places": [
+"phnompenh"
+],
 "source": "Youverify sanctions monitor",
-"url": "https://youverify.co/en/sanctions/2026-11-06",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "US Treasury sanctioned 4 people and 41 companies it says kept Prince Group running after earlier sanctions, including money lenders, wine firms, an airline, an insurer, lotteries and a Phnom Penh hotel, held through Hong Kong, BVI, Singapore, Malaysia and Mauritius.",
+"url": "https://youverify.co/en/sanctions/2026-11-06"
 },
 {
 "added": "2026-12-13",
@@ -778,11 +942,11 @@
 "url": "https://www.nationthailand.com/news/general/40070794"
 },
 {
-"id": "t07",
-"date": "2026-09-03",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Scam pattern",
-"summary": "A 65-year-old retired public health official lost 4.2 million baht after a call-centre gang forced him into video calls.",
-"places": [],
+"date": "2026-09-03",
+"id": "t07",
 "links": [
 {
 "code": "PT-A",
@@ -790,18 +954,18 @@
 "str": "weak"
 }
 ],
+"places": [],
 "source": "Thairath",
-"url": "https://en.thairath.co.th/news/crime/2957196",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "A 65-year-old retired public health official lost 4.2 million baht after a call-centre gang forced him into video calls.",
+"url": "https://en.thairath.co.th/news/crime/2957196"
 },
 {
-"id": "t09",
-"date": "2026-08-31",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Local economy",
-"summary": "Study of Cambodian border areas finds the scam industry became a main driver of local development, and for many households normal if risky work, because legal jobs are scarce.",
-"places": [],
+"date": "2026-08-31",
+"id": "t09",
 "links": [
 {
 "code": "EC-B",
@@ -809,11 +973,11 @@
 "str": "moderate"
 }
 ],
+"places": [],
 "source": "GI-TOC",
-"url": "https://globalinitiative.net/?p=43760",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Study of Cambodian border areas finds the scam industry became a main driver of local development, and for many households normal if risky work, because legal jobs are scarce.",
+"url": "https://globalinitiative.net/?p=43760"
 },
 {
 "added": "2026-12-13",
@@ -839,11 +1003,11 @@
 "url": "https://irrawaddy.com/news/myanmars-crisis-the-world/myanmar-border-scams-move-inland-as-regional-crackdown-intensifies.html"
 },
 {
-"id": "t06",
-"date": "2026-07-23",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Scam pattern",
-"summary": "Thai police warn of a call-centre gang posing as home goods and building supply stores to \"reclaim\" payments from customers.",
-"places": [],
+"date": "2026-07-23",
+"id": "t06",
 "links": [
 {
 "code": "PT-A",
@@ -851,11 +1015,11 @@
 "str": "weak"
 }
 ],
+"places": [],
 "source": "Thairath",
-"url": "https://en.thairath.co.th/news/crime/2948189",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Thai police warn of a call-centre gang posing as home goods and building supply stores to \"reclaim\" payments from customers.",
+"url": "https://en.thairath.co.th/news/crime/2948189"
 },
 {
 "added": "2026-12-13",
@@ -942,14 +1106,11 @@
 "url": "https://vietnamnet.vn/en/foreign-cyber-fraud-networks-disrupted-before-launch-in-hcmc-2528415.html"
 },
 {
-"id": "t08",
-"date": "2026-05-28",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Local economy",
-"summary": "Myanmar reopened the Myawaddy checkpoint on 28 May, but trade through Mae Sot customs fell in January to April 2026 from a year earlier; Mae Sot is a controlled area for imports and exports under anti-scam measures.",
-"places": [
-"maesot",
-"myawaddy"
-],
+"date": "2026-05-28",
+"id": "t08",
 "links": [
 {
 "code": "EC-A",
@@ -957,20 +1118,21 @@
 "str": "moderate"
 }
 ],
+"places": [
+"maesot",
+"myawaddy"
+],
 "source": "Nation Thailand",
-"url": "https://www.nationthailand.com/business/trading-investment/40067502",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Myanmar reopened the Myawaddy checkpoint on 28 May, but trade through Mae Sot customs fell in January to April 2026 from a year earlier; Mae Sot is a controlled area for imports and exports under anti-scam measures.",
+"url": "https://www.nationthailand.com/business/trading-investment/40067502"
 },
 {
-"id": "t10",
-"date": "2026-04-30",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Local economy",
-"summary": "A local property specialist estimated about 400 stalled buildings in downtown Sihanoukville in April 2026 (an industry estimate, not an official count).",
-"places": [
-"snv"
-],
+"date": "2026-04-30",
+"id": "t10",
 "links": [
 {
 "code": "EC-B",
@@ -978,11 +1140,13 @@
 "str": "weak"
 }
 ],
+"places": [
+"snv"
+],
 "source": "Tranio",
-"url": "https://tranio.com/articles/sihanoukville-real-estate-market/",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "A local property specialist estimated about 400 stalled buildings in downtown Sihanoukville in April 2026 (an industry estimate, not an official count).",
+"url": "https://tranio.com/articles/sihanoukville-real-estate-market/"
 },
 {
 "added": "2026-12-13",
@@ -1006,13 +1170,11 @@
 "url": "https://www.justice.gov/opa/pr/coordinated-takedown-scam-centers-leads-least-276-arrests-alleged-managers-and-recruiters"
 },
 {
-"id": "t05",
-"date": "2026-03-19",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Scam pattern",
-"summary": "Royal Thai Police say deepfakes and social media are now the main ways scammers reach victims; Thailand records the most scam attempts of any Asian market (Whoscall).",
-"places": [
-"bangkok"
-],
+"date": "2026-03-19",
+"id": "t05",
 "links": [
 {
 "code": "PT-A",
@@ -1020,18 +1182,20 @@
 "str": "moderate"
 }
 ],
+"places": [
+"bangkok"
+],
 "source": "Bangkok Post",
-"url": "https://www.magzter.com/es/stories/newspaper/Bangkok-Post/AI-DEEPFAKES-PROPEL-THAILANDS-RISING-SCAM-EPIDEMIC",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Royal Thai Police say deepfakes and social media are now the main ways scammers reach victims; Thailand records the most scam attempts of any Asian market (Whoscall).",
+"url": "https://www.magzter.com/es/stories/newspaper/Bangkok-Post/AI-DEEPFAKES-PROPEL-THAILANDS-RISING-SCAM-EPIDEMIC"
 },
 {
-"id": "t11",
-"date": "2026-02-28",
+"added": "2026-12-15",
+"by": "track build",
 "cat": "Laundering",
-"summary": "Dabai Guarantee has emerged as a major Chinese-language Telegram marketplace after Huione and Tudou closed, offering similar laundering and scam services.",
-"places": [],
+"date": "2026-02-28",
+"id": "t11",
 "links": [
 {
 "code": "ML-A",
@@ -1039,10 +1203,10 @@
 "str": "moderate"
 }
 ],
+"places": [],
 "source": "Recorded Future",
-"url": "https://www.recordedfuture.com/research/evolution-of-the-chinese-language",
 "status": "verified",
-"added": "2026-12-15",
-"by": "track build"
+"summary": "Dabai Guarantee has emerged as a major Chinese-language Telegram marketplace after Huione and Tudou closed, offering similar laundering and scam services.",
+"url": "https://www.recordedfuture.com/research/evolution-of-the-chinese-language"
 }
 ]

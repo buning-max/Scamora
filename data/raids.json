@@ -1,16 +1,30 @@
 [
 {
-"sig": "s15",
+"assets": "unknown",
 "bosses": "unknown",
-"assets": "yes",
-"closed": "unknown",
-"note": "About 100 million baht in assets seized."
+"closed": "yes",
+"note": "Villas in Koh Kong sealed after the Bavet raids.",
+"sig": "s07"
 },
 {
-"sig": "s07",
+"assets": "yes",
 "bosses": "unknown",
-"assets": "unknown",
-"closed": "yes",
-"note": "Villas in Koh Kong sealed after the Bavet raids."
+"closed": "unknown",
+"note": "About 100 million baht in assets seized.",
+"sig": "s15"
+},
+{
+"assets": "yes",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Phones, laptops and two cars seized (about RM176,000 in total); no managers reported arrested.",
+"sig": "s38"
+},
+{
+"assets": "no",
+"bosses": "no",
+"closed": "unknown",
+"note": "Devices seized only; police still seeking the leader.",
+"sig": "s39"
 }
 ]
