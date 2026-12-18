@@ -27,6 +27,15 @@
 "stage": "Re-emerging"
 },
 {
+"country": "Philippines",
+"id": "cebu",
+"lat": 10.32,
+"lon": 123.9,
+"name": "Cebu City",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Thailand",
 "id": "chiangmai",
 "lat": 18.79,
@@ -99,6 +108,15 @@
 "stage": "Operating"
 },
 {
+"country": "Malaysia",
+"id": "kuantan",
+"lat": 3.82,
+"lon": 103.33,
+"name": "Kuantan",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Thailand",
 "id": "maesot",
 "lat": 16.71,
@@ -162,6 +180,15 @@
 "stage": "Scouting"
 },
 {
+"country": "Cambodia",
+"id": "pailin",
+"lat": 12.85,
+"lon": 102.61,
+"name": "Pailin",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Thailand",
 "id": "pattaya",
 "lat": 12.93,
@@ -207,6 +234,15 @@
 "stage": "Operating"
 },
 {
+"country": "Singapore",
+"id": "singapore",
+"lat": 1.29,
+"lon": 103.85,
+"name": "Singapore",
+"offmap": false,
+"stage": ""
+},
+{
 "country": "Cambodia",
 "id": "snv",
 "lat": 10.63,
@@ -230,6 +266,15 @@
 "lat": 15.3,
 "lon": 98.4,
 "name": "Three Pagodas Pass",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Laos",
+"id": "tonpheung",
+"lat": 20.36,
+"lon": 100.1,
+"name": "Ton Pheung (Golden Triangle SEZ)",
 "offmap": false,
 "stage": "Operating"
 },

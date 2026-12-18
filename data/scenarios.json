@@ -147,6 +147,14 @@
 {
 "d": "2026-12-16",
 "p": 80
+},
+{
+"d": "2026-12-17",
+"p": 81
+},
+{
+"d": "2026-12-18",
+"p": 80
 }
 ],
 "drivers": [
@@ -254,13 +262,13 @@
 ],
 "horizon": "2027-03-31",
 "next": "Hubs keep operating while showcase raids continue for international audiences.",
-"now": "Shwe Kokko has been running again for months after the regime said it was demolished. On 15 December the US sanctioned a Laos internet provider for running cables from the Thai side of the border to a scam compound near Kyauk Khat, showing border compounds are still connected and working. In November the US sanctioned DKBA commanders for guarding compounds along the border.",
+"now": "Myawaddy compounds are still being raided: 827 Thais were detained in late November and 61 more on 13 December. State media count 16,213 foreigners detained in Myawaddy since January 2025, which shows how much activity continues. New US sanctions hit Laos Mobile for serving a compound near Tai Chang.",
 "order": 1,
 "p": 80,
 "p30": 72,
 "region": "Myanmar",
 "title": "Shwe Kokko and Myawaddy hubs stay active despite announced demolitions",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "New job ads naming Myawaddy or Three Pagodas Pass; satellite internet seen on rebuilt blocks; announced raids with few boss-level arrests; response of armed groups to sanctions; mule-account rings in Mae Sot serving Myawaddy groups."
 },
 {
@@ -381,6 +389,16 @@
 },
 {
 "code": "KH-A",
+"daily": [
+{
+"d": "2026-12-17",
+"p": 85
+},
+{
+"d": "2026-12-18",
+"p": 86
+}
+],
 "drivers": [
 "Relocation",
 "Enforcement",
@@ -481,18 +499,18 @@
 },
 {
 "m": "2026-12",
-"p": 84
+"p": 86
 }
 ],
 "horizon": "2027-03-31",
 "next": "Continued dispersal across Phnom Penh, Bavet and Koh Kong, with more operations hidden inside ordinary neighbourhoods.",
-"now": "Officials say all large compounds are closed but admit networks have moved into rented houses, condos, cafés and vehicles. November raids in Bavet hit rented villas, including property linked to an official's family.",
+"now": "Cambodia's anti-scam commission said on 16 December that the big compounds are gone but networks now work in small groups or alone inside ordinary businesses and homes; it counts 1,018 sites raided, over $300 million frozen and 22 casino licences revoked since July 2025. Police raided two scam dens in homes in an upscale Phnom Penh complex on 15 December and detained 17 people, after villa raids in Bavet and Pailin earlier this month.",
 "order": 3,
-"p": 84,
+"p": 86,
 "p30": 80,
 "region": "Cambodia",
 "title": "Cambodian networks keep running from small urban cells (houses, condos, cafés)",
-"updated": "2026-12-13",
+"updated": "2026-12-18",
 "watch": "Villa and condo raids; landlords linked to officials; small groups of foreigners renting multiple units; deportation figures."
 },
 {
@@ -501,6 +519,10 @@
 {
 "d": "2026-12-16",
 "p": 25
+},
+{
+"d": "2026-12-18",
+"p": 24
 }
 ],
 "drivers": [
@@ -601,18 +623,18 @@
 },
 {
 "m": "2026-12",
-"p": 25
+"p": 24
 }
 ],
 "horizon": "2027-03-31",
 "next": "Unlikely in the next three months while pressure stays high; risk rises if international attention drops.",
 "now": "Large sites are closed under a heavy crackdown. But on 15 December the US said five Cambodian security firms, some tied to the military and police, guard scam compounds, one of them at least 15, which suggests some large guarded sites are still running.",
 "order": 4,
-"p": 25,
+"p": 24,
 "p30": 25,
 "region": "Cambodia",
 "title": "Large compounds reopen in Cambodia",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Which compounds the sanctioned security firms guard and whether they are still open; casino licence approvals for former compounds; workers returning to known sites."
 },
 {
@@ -621,6 +643,14 @@
 {
 "d": "2026-12-15",
 "p": 63
+},
+{
+"d": "2026-12-17",
+"p": 65
+},
+{
+"d": "2026-12-18",
+"p": 66
 }
 ],
 "drivers": [
@@ -721,18 +751,18 @@
 },
 {
 "m": "2026-12",
-"p": 63
+"p": 66
 }
 ],
 "horizon": "2027-03-31",
 "next": "More operations along the Lao Mekong towns, close to Thai border crossings.",
-"now": "Thai reporting points to groups linked to the Golden Triangle SEZ building a new base at Thakhek, and to Vientiane as a growing base. China says Lao police have dismantled 14 fraud compounds and arrested 226 since October, showing many sites are still active.",
+"now": "Lao police detained more than 2,000 people in Golden Triangle SEZ raids on 7-10 December and more since; Laos says about 13,000 suspects from 31 countries have been arrested this year. RFA reports drivers moved scam workers from Cambodia into southern Laos earlier this year by paying off checkpoints, and alleges offers to buy detainees out of custody.",
 "order": 5,
-"p": 63,
+"p": 66,
 "p30": 60,
 "region": "Mekong",
 "title": "Networks expand along the Mekong in Laos (Thakhek, Vientiane)",
-"updated": "2026-12-15",
+"updated": "2026-12-18",
 "watch": "Thai immigration cases at Nong Khai and Nakhon Phanom; new riverside developments; job ads naming Laos."
 },
 {
@@ -977,6 +1007,10 @@
 {
 "d": "2026-12-16",
 "p": 53
+},
+{
+"d": "2026-12-17",
+"p": 55
 }
 ],
 "drivers": [
@@ -1077,22 +1111,28 @@
 },
 {
 "m": "2026-12",
-"p": 53
+"p": 55
 }
 ],
 "horizon": "2027-03-31",
 "next": "Steady activity at small scale in Kuala Lumpur and secondary cities.",
-"now": "Raids in Kuala Lumpur, Melaka and, in early December, six Selangor homes and condos found call centres in residential units used for scams.",
+"now": "Pahang police raided four call centres in Kuantan, Bentong and Genting Highlands on 1 December (74 detained), after the Selangor raids on six apartment-based syndicates. Cells target victims in the US, Indonesia and Vietnam as well as Malaysia.",
 "order": 8,
-"p": 53,
+"p": 55,
 "p30": 46,
 "region": "Maritime",
 "title": "Call-centre cells operate from homes and offices in Malaysian cities",
-"updated": "2026-12-16",
+"updated": "2026-12-17",
 "watch": "Residential raids; foreign groups on short-term rentals; online gambling call centres."
 },
 {
 "code": "PH-A",
+"daily": [
+{
+"d": "2026-12-17",
+"p": 61
+}
+],
 "drivers": [
 "Enforcement"
 ],
@@ -1191,18 +1231,18 @@
 },
 {
 "m": "2026-12",
-"p": 58
+"p": 61
 }
 ],
 "horizon": "2027-03-31",
-"next": "Operations keep splitting into smaller, provincial sites.",
-"now": "The largest raid of 2026 hit a hub in Zamboanga Sibugay in October, followed by raids in Quezon City and an Ilocos Norte site posing as an FBI office.",
+"next": "More small hubs in condos and provincial towns using US-targeted impersonation scripts.",
+"now": "Two raids on 15 December, a hub in Laoag City and a condo unit in Cebu City, rescued 34 Filipino workers lured with fake job offers. Both ran fake FBI scripts against US victims, the same model as the Currimao hub in November.",
 "order": 9,
-"p": 58,
+"p": 61,
 "p30": 52,
 "region": "Maritime",
 "title": "POGO-style hubs shrink but persist in smaller sites",
-"updated": "2026-12-13",
+"updated": "2026-12-17",
 "watch": "Provincial rentals by foreign groups; rescued Filipino workers; impersonation scripts."
 },
 {
@@ -1799,6 +1839,10 @@
 {
 "d": "2026-12-15",
 "p": 72
+},
+{
+"d": "2026-12-18",
+"p": 73
 }
 ],
 "drivers": [
@@ -1899,19 +1943,19 @@
 },
 {
 "m": "2026-12",
-"p": 72
+"p": 73
 }
 ],
 "horizon": "2027-03-31",
 "next": "More deepfake video calls posing as police, officials or relatives, and scripts aimed at working-age adults with savings.",
 "now": "Thai police list AI voice and face cloning among the main scam methods of 2026, and in March said deepfakes and social media are now the main way victims are reached. New scripts keep appearing: fake home-goods shops asking for refunds (July) and forced video calls that cost a retired official 4.2 million baht (September).",
 "order": 20,
-"p": 72,
+"p": 73,
 "p30": 70,
 "region": "Mekong",
 "title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
 "track": "patterns",
-"updated": "2026-12-15",
+"updated": "2026-12-18",
 "watch": "New advisories from Thai police and AOC 1441; victim reports describing video calls with a familiar face or voice; bank warnings about new scripts."
 },
 {
@@ -2046,6 +2090,10 @@
 {
 "d": "2026-12-16",
 "p": 97
+},
+{
+"d": "2026-12-17",
+"p": 97
 }
 ],
 "drivers": [
@@ -2151,14 +2199,14 @@
 ],
 "horizon": "2027-03-31",
 "next": "More actions on telecom, security and front companies serving compounds, now coordinated through a 13-country contact group.",
-"now": "Test met: on 15 December the US sanctioned Laos Mobile, an internet provider registered in Laos that supplied a scam compound near Kyauk Khat on the Myanmar-Thai border, plus five Cambodian security firms said to guard compounds. On 5 November it sanctioned 41 companies that it says kept Prince Group running.",
+"now": "Test met: on 15 December the US sanctioned Laos Mobile and five Cambodian security firms. Singapore also seized over S$11 million from a ring that turned scam-linked crypto into casino chips.",
 "order": 31,
 "p": 97,
 "p30": 66,
 "region": "Money",
 "title": "More companies abroad tied to sanctioned scam groups are sanctioned or have assets frozen",
 "track": "money",
-"updated": "2026-12-16",
+"updated": "2026-12-17",
 "watch": "Further OFAC and UK notices; asset freezes in Hong Kong, Singapore, Japan or the UK; action by the 13-country contact group. This forecast is scored on 1 April."
 },
 {
@@ -2167,6 +2215,10 @@
 {
 "d": "2026-12-15",
 "p": 66
+},
+{
+"d": "2026-12-17",
+"p": 68
 }
 ],
 "drivers": [
@@ -2267,19 +2319,19 @@
 },
 {
 "m": "2026-12",
-"p": 66
+"p": 68
 }
 ],
 "horizon": "2027-03-31",
 "next": "Formal trade stays low while informal crossings carry more goods; local shops and transport firms on both sides lose income.",
-"now": "Myanmar reopened the Myawaddy checkpoint on 28 May 2026, but trade through Mae Sot customs fell in January to April 2026 from a year earlier, and Mae Sot is now a controlled area for imports and exports under anti-scam rules. Traders say the measures hurt legal business more than the scam groups.",
+"now": "Mae Sot plans to close 17 informal border gates and river landings as the crackdown tightens. Tak border trade is less than half its level of a few years ago, and villagers who cross daily for work stand to lose income.",
 "order": 40,
-"p": 66,
+"p": 68,
 "p30": 66,
 "region": "Myanmar",
 "title": "Legal border trade at Mae Sot and Myawaddy stays below its level before the scam crackdown",
 "track": "economy",
-"updated": "2026-12-15",
+"updated": "2026-12-17",
 "watch": "Mae Sot customs figures; closures of Friendship Bridge 2; statements from the Tak chamber of commerce and the Thai trade department."
 },
 {
@@ -2534,6 +2586,10 @@
 {
 "d": "2026-12-16",
 "p": 62
+},
+{
+"d": "2026-12-17",
+"p": 63
 }
 ],
 "drivers": [
@@ -2635,19 +2691,19 @@
 },
 {
 "m": "2026-12",
-"p": 62
+"p": 63
 }
 ],
 "horizon": "2027-03-31",
 "next": "Former workers recruited again for compounds in Myanmar, Laos, Sri Lanka, Africa or the Pacific.",
-"now": "Analysts say experienced managers and workers move on after crackdowns, much like a job market. Bosses displaced from Cambodia have moved into hotels, restaurants and flats in other countries.",
+"now": "Thousands detained in December raids in Laos and Myanmar face slow screening: Thailand is checking 27 returnees from Laos to see who was forced to work, while 827 Thais remain in Myanmar prisons. Long detention without victim screening raises the risk of people being drawn back in.",
 "order": 51,
-"p": 62,
+"p": 63,
 "p30": 60,
 "region": "Beyond Asia",
 "title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
 "track": "aftermath",
-"updated": "2026-12-16",
+"updated": "2026-12-17",
 "watch": "Rescue reports naming people who were freed before; deportees found in new raids; job ads aimed at former scam workers."
 },
 {
@@ -2664,25 +2720,33 @@
 {
 "d": "2026-12-16",
 "p": 73
+},
+{
+"d": "2026-12-17",
+"p": 72
+},
+{
+"d": "2026-12-18",
+"p": 70
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 73
+"p": 70
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Myanmar has reported raids every one to two weeks since November: Yangon (14 Nov), Mong Kung in Shan State (21 Nov) and Pyin Oo Lwin (6 Dec).",
+"now": "Myanmar reported 61 more Thais detained in Myawaddy on 13 December, just before the window. No new raid reported since 15 December yet.",
 "order": 90,
-"p": 73,
+"p": 70,
 "p30": 75,
 "region": "Myanmar",
 "title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
 "track": "movement",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Myanmar state media, Irrawaddy, Myanmar Now, BNI."
 },
 {
@@ -2699,25 +2763,33 @@
 {
 "d": "2026-12-16",
 "p": 89
+},
+{
+"d": "2026-12-17",
+"p": 88
+},
+{
+"d": "2026-12-18",
+"p": 97
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 89
+"p": 97
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Cambodia reports hundreds of scam operations hit in 2026 and announces raids most weeks, including the Bavet villas in November.",
+"now": "Test met: police raided two scam dens in homes in Chbar Ampov, Phnom Penh, on 15 December and detained 17 people (reported 16 December).",
 "order": 91,
-"p": 89,
+"p": 97,
 "p30": 90,
 "region": "Cambodia",
 "title": "Cambodian authorities report a new raid on a scam operation",
 "track": "movement",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Khmer Times, CamboJA, the anti-scam commission and provincial police pages."
 },
 {
@@ -2734,25 +2806,33 @@
 {
 "d": "2026-12-16",
 "p": 83
+},
+{
+"d": "2026-12-17",
+"p": 81
+},
+{
+"d": "2026-12-18",
+"p": 79
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 83
+"p": 79
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Thai police arrested cells in Bangkok (7 Oct, 22 Oct) and Pattaya (9 Nov), mostly in rented houses and condos.",
+"now": "No Thai arrest of a cell working from a house, condo or hotel reported since 15 December yet; the 6 December Chiang Mai raid came before the window.",
 "order": 92,
-"p": 83,
+"p": 79,
 "p30": 85,
 "region": "Mekong",
 "title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
 "track": "movement",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Royal Thai Police, CCIB, Bangkok Post, Thairath, The Nation."
 },
 {
@@ -2769,25 +2849,33 @@
 {
 "d": "2026-12-16",
 "p": 52
+},
+{
+"d": "2026-12-17",
+"p": 97
+},
+{
+"d": "2026-12-18",
+"p": 97
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 52
+"p": 97
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "This week Laos said it dismantled 14 compounds with Chinese help. Operations in Laos tend to come in waves.",
+"now": "Test likely met: Laotian Times on 16 December reported new raids on 13-14 December in Ton Pheung, Bokeo, with 53 arrests, following 2,300+ detentions on 7-10 December. Note for scoring: the raids happened just before 15 December; the report is inside the window.",
 "order": 93,
-"p": 52,
+"p": 97,
 "p30": 55,
 "region": "Mekong",
 "title": "Laos reports another operation against scam compounds",
 "track": "movement",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Lao state media, Laotian Times, Chinese police statements."
 },
 {
@@ -2804,25 +2892,33 @@
 {
 "d": "2026-12-16",
 "p": 47
+},
+{
+"d": "2026-12-17",
+"p": 44
+},
+{
+"d": "2026-12-18",
+"p": 41
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 47
+"p": 41
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Sri Lanka raided a centre in Colombo on 4 Dec and says over 1,400 foreigners were arrested for computer crimes in 2026.",
+"now": "Sri Lanka raids (4 December) came before the window. No raid outside Southeast Asia linked to Southeast Asian networks reported since 15 December yet.",
 "order": 94,
-"p": 47,
+"p": 41,
 "p30": 50,
 "region": "Beyond Asia",
 "title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
 "track": "movement",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Sri Lanka police, African and Pacific media, UNODC."
 },
 {
@@ -2839,25 +2935,33 @@
 {
 "d": "2026-12-16",
 "p": 80
+},
+{
+"d": "2026-12-17",
+"p": 78
+},
+{
+"d": "2026-12-18",
+"p": 97
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 80
+"p": 97
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Thai agencies issue seasonal warnings most years, and new scripts have appeared through 2026, including fake shop refunds and forced video calls.",
+"now": "Test met: on 17 December Thai police warned of fake hotel pages offering cheap 'cancelled' rooms for the New Year holidays, with fake reviews and pressure to pay at once.",
 "order": 95,
-"p": 80,
+"p": 97,
 "p30": 80,
 "region": "Mekong",
 "title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
 "track": "patterns",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Royal Thai Police and AOC 1441 pages, Bank of Thailand, major Thai banks."
 },
 {
@@ -2873,6 +2977,14 @@
 },
 {
 "d": "2026-12-16",
+"p": 97
+},
+{
+"d": "2026-12-17",
+"p": 97
+},
+{
+"d": "2026-12-18",
 "p": 97
 }
 ],
@@ -2892,7 +3004,7 @@
 "region": "Money",
 "title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
 "track": "money",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "OFAC, UK sanctions list, US Justice Department, Singapore and Hong Kong police."
 },
 {
@@ -2909,25 +3021,33 @@
 {
 "d": "2026-12-16",
 "p": 67
+},
+{
+"d": "2026-12-17",
+"p": 66
+},
+{
+"d": "2026-12-18",
+"p": 63
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 67
+"p": 63
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Hundreds of freed workers are still stranded in Cambodia, and embassies have been running group repatriations through 2026.",
+"now": "Handovers of Chinese detainees via Mae Sot on 8-9 December came before the window; 827 Thais held after the Myawaddy raid are still in prison. No qualifying group repatriation since 15 December yet.",
 "order": 97,
-"p": 67,
+"p": 63,
 "p30": 70,
 "region": "Cambodia",
 "title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
 "track": "aftermath",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Embassy statements (India, Indonesia, China, African states), IOM, Mae Sot officials."
 },
 {
@@ -2944,25 +3064,33 @@
 {
 "d": "2026-12-16",
 "p": 37
+},
+{
+"d": "2026-12-17",
+"p": 34
+},
+{
+"d": "2026-12-18",
+"p": 31
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 37
+"p": 31
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "Local economy stories appear every few months, for example on Mae Sot trade and Sihanoukville property.",
+"now": "No new report since 15 December on closures, rents or job losses in a crackdown town; the Mae Sot gate-closure report dates from November.",
 "order": 98,
-"p": 37,
+"p": 31,
 "p30": 40,
 "region": "Cambodia",
 "title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
 "track": "economy",
-"updated": "2026-12-16",
+"updated": "2026-12-18",
 "watch": "Khmer Times, CamboJA, Nation Thailand, Irrawaddy, BNI."
 }
 ]

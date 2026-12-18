@@ -26,5 +26,68 @@
 "closed": "unknown",
 "note": "Devices seized only; police still seeking the leader.",
 "sig": "s39"
+},
+{
+"assets": "unknown",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "2,106 detained at hotels and a pub; no organisers named, no seizures or closures reported.",
+"sig": "s44"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Phones and computers seized only; three guesthouse staff accused of facilitating.",
+"sig": "s45"
+},
+{
+"assets": "unknown",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "State media report detentions only.",
+"sig": "s47"
+},
+{
+"assets": "yes",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Court froze about US$491,000.",
+"sig": "s49"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "yes",
+"note": "Equipment and passports seized; five villas temporarily sealed.",
+"sig": "s50"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Equipment, scripts and fake FBI materials seized; roles of the four detained not stated.",
+"sig": "s51"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Phones, printers and a Starlink device seized; others still being identified.",
+"sig": "s52"
+},
+{
+"assets": "no",
+"bosses": "no",
+"closed": "unknown",
+"note": "Devices seized only; police still seeking an organiser.",
+"sig": "s53"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Phones and computers seized only; suspects' roles and money involved not disclosed.",
+"sig": "s56"
 }
 ]

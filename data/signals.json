@@ -1,5 +1,197 @@
 [
 {
+"added": "2026-12-18",
+"by": "daily scan",
+"cat": "Scam pattern",
+"date": "2026-12-17",
+"id": "s60",
+"links": [
+{
+"code": "PT-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-PT",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [],
+"source": "Thailand Hotel News",
+"status": "verified",
+"summary": "Thai police warned of fake hotel pages that copy real hotels and offer cheap 'cancelled' rooms for the New Year holidays, using fake reviews and pressure to pay at once.",
+"url": "https://thailandhotel.news/thailands-police-issues-warning-about-hotel-booking-scams-that-threaten-to-ruin-new-year-holidays/"
+},
+{
+"added": "2026-12-18",
+"by": "daily scan",
+"cat": "Laundering",
+"date": "2026-12-16",
+"id": "s57",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "KH-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Khmer Times",
+"status": "verified",
+"summary": "Cambodia's anti-scam commission says that since July 2025 it has raided 1,018 sites, arrested 32,650 suspects, frozen over $300 million in bank accounts and more than 2,000 land plots, and revoked 22 casino licences; it says networks now work in small groups inside ordinary businesses and homes.",
+"url": "https://www.khmertimeskh.com/502074921/cambodia-raids-more-than-1000-suspected-online-scam-sites-dismantles-major-syndicates"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-16",
+"id": "s48",
+"links": [
+{
+"code": "D-AF",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "MM-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"myawaddy",
+"hpaan"
+],
+"source": "DVB",
+"status": "verified",
+"summary": "827 Thai nationals detained in the 27-28 November Myawaddy raid remain in prisons in Karen and Mon states; Thailand asked the junta for leniency for those facing only illegal-entry charges and raised their repatriation.",
+"url": "https://english.dvb.no/bangkok-urges-naypyidaw-to-show-leniency-toward-827-thais-detained-during-myawaddy-raids/"
+},
+{
+"added": "2026-12-18",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-12-15",
+"id": "s59",
+"links": [
+{
+"code": "LA-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "AF-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"tonpheung"
+],
+"source": "RFA",
+"status": "verified",
+"summary": "RFA reports that drivers moved scam workers from Cambodia into southern Laos earlier this year by paying off checkpoints, and alleges offers to buy detainees from the Golden Triangle SEZ raids out of custody; Laos says about 13,000 suspects from 31 countries were arrested there in 2026.",
+"url": "https://rfa.org/english/laos/2026/12/15/laos-largest-ever-mass-scammer-arrest"
+},
+{
+"added": "2026-12-18",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-15",
+"id": "s56",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "GSM Global News",
+"status": "verified",
+"summary": "Police raided two scam dens in homes in an upscale residential complex in Chbar Ampov, Phnom Penh, and detained 17 people running investment fraud aimed at victims abroad; phones and computers were seized.",
+"url": "https://gsmglobalnews.com/article/d20261215-phnompenhscam17.html"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-15",
+"id": "s52",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"cebu"
+],
+"source": "SunStar Cebu",
+"status": "verified",
+"summary": "Cebu City police raided a condominium unit used as a fake FBI scam hub, detained two foreigners and rescued six Filipinos recruited on Telegram as call-centre agents; a Starlink device was seized.",
+"url": "https://www.sunstar.com.ph/cebu/2-foreign-nationals-arrested-in-cebu-scam-hub-raid"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-15",
+"id": "s51",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"ilocos"
+],
+"source": "Daily Tribune",
+"status": "verified",
+"summary": "CIDG raided a suspected scam hub in Laoag City, Ilocos Norte, rescuing 28 Filipino workers lured by fake virtual-assistant jobs, one found bound; four foreigners were detained and fake FBI materials and scripts aimed at US victims seized.",
+"url": "https://tribune.net.ph/2026/12/16/28-filipinos-freed-from-alleged-scam-operation-in-laoag-4-chinese-nationals-nabbed"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-15",
+"id": "s46",
+"links": [
+{
+"code": "AF-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"tonpheung"
+],
+"source": "Khaosod English",
+"status": "verified",
+"summary": "Laos handed 27 Thai nationals from the Ton Pheung raids to Thai officials at Chiang Khong, who will check whether each was part of the network or deceived and forced to work; Laos has started repatriating other foreigners from the 2,000+ detained.",
+"url": "https://www.khaosodenglish.com/news/2026/12/15/27-thais-handed-back-from-laos-after-scam-gang-crackdown/"
+},
+{
 "added": "2026-12-16",
 "by": "owner update",
 "cat": "Protection",
@@ -55,6 +247,32 @@
 "url": "https://cyberscoop.com/doj-treasury-sanctions-charges-southeast-asia-scam-compounds-laos-mobile/"
 },
 {
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-14",
+"id": "s45",
+"links": [
+{
+"code": "D-LA",
+"eff": "up",
+"str": "strong"
+},
+{
+"code": "LA-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"tonpheung"
+],
+"source": "Laotian Times",
+"status": "verified",
+"summary": "Follow-up raids in Ton Pheung detained 222 people on 9-10 December and 53 more on 13-14 December at row houses and guesthouses, where workspaces were hidden behind ceilings; 280 phones were seized and three guesthouse staff are accused of helping the syndicate.",
+"url": "https://laotiantimes.com/2026/12/16/authorities-arrest-53-in-latest-bokeo-raids-as-crackdown-on-scam-syndicates-continues/"
+},
+{
 "added": "2026-12-16",
 "by": "daily scan",
 "cat": "Money",
@@ -72,6 +290,32 @@
 "status": "verified",
 "summary": "A US-led contact group of 13 countries met in Washington to coordinate sanctions, visa bans, rewards and asset freezes against Southeast Asian scam networks.",
 "url": "https://www.philstar.com/headlines/2026/12/14/2576671/us-led-group-targets-southeast-asia-scam-hubs"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-13",
+"id": "s47",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "GSM Global News (citing Global New Light of Myanmar)",
+"status": "verified",
+"summary": "Myanmar authorities detained 61 more Thai nationals at Myawaddy compounds over illegal online gambling; state media say 16,213 foreigners have been detained in Myawaddy since January 2025, with 14,801 deported and 273 still awaiting handover.",
+"url": "https://gsmglobalnews.com/article/d20261214-myawaddythai1.html"
 },
 {
 "added": "2026-12-14",
@@ -98,6 +342,32 @@
 "status": "verified",
 "summary": "Sri Lanka police say 1,465 foreigners have been arrested for computer crimes so far in 2026, against 26 in 2025 and 573 in 2024, and that monitoring of foreign groups continues.",
 "url": "https://dailynews.lk/2026/12/12/lawnorder/1056614/police-have-arrested-1465-foreigners-for-computer-crimes-spokesperson/"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-10",
+"id": "s50",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bavet"
+],
+"source": "GSM Global News",
+"status": "verified",
+"summary": "Police raided five villas in Bavet used as small scam dens, with computers hidden in bedside cabinets; 43 people were detained and all five villas were sealed.",
+"url": "https://gsmglobalnews.com/article/d20261210-bavetraid2.html"
 },
 {
 "added": "2026-12-15",
@@ -177,6 +447,32 @@
 "url": "https://www.malaymail.com/news/malaysia/2026/12/14/selangor-police-bust-six-scam-syndicates-arrest-38-suspects-and-seize-rm176000-in-items/247186"
 },
 {
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-08",
+"id": "s44",
+"links": [
+{
+"code": "LA-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-LA",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"tonpheung"
+],
+"source": "Laotian Times",
+"status": "verified",
+"summary": "Lao police raided five hotels and a pub in Ton Pheung district inside the Golden Triangle SEZ on 7-8 December and detained 2,106 people from 20 countries; police have not said whether any are being screened as trafficking victims.",
+"url": "https://laotiantimes.com/2026/12/09/bokeo-police-detain-more-than-1350-in-two-days-of-scam-raids/"
+},
+{
 "added": "2026-12-16",
 "by": "daily scan",
 "cat": "Aftermath",
@@ -202,6 +498,27 @@
 "status": "verified",
 "summary": "249 people detained in Myawaddy on scam suspicion were handed to Thai officials and flown from Mae Sot airport to China, part of 478 due to leave over two days; some may be trafficking victims.",
 "url": "https://khaosodenglish.com/news/2026/12/08/249-chinese-scam-suspects-handed-over-via-mae-sot-airport-for-flights-to-china"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Laundering",
+"date": "2026-12-07",
+"id": "s54",
+"links": [
+{
+"code": "MN-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"singapore"
+],
+"source": "Mothership",
+"status": "verified",
+"summary": "Singapore police arrested four people, including a casino relationship manager, accused of turning crypto from overseas scam syndicates into cash and casino chips; over S$11 million in cash and crypto was seized and bank accounts frozen.",
+"url": "https://mothership.sg/2026/12/4-arrested-money-laundering/"
 },
 {
 "added": "2026-12-16",
@@ -249,6 +566,32 @@
 "status": "verified",
 "summary": "Two raids on houses in a village in Pyin Oo Lwin Township, Mandalay Region, detained 36 people running online scam and gambling operations, with hundreds of phones and computers seized. Shows small residential cells spreading into the Mandalay area.",
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/08/six-arrested-in-myanmar-crackdown-on-online-scams-and-illegal-gambling"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-05",
+"id": "s49",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"pailin"
+],
+"source": "Cambodia Expats Online (citing National Police)",
+"status": "verified",
+"summary": "Police raided three suspected scam sites in Sala Krau district, Pailin, and detained 17 foreigners; a Phnom Penh court ordered them held on fraud and laundering charges and froze about US$491,000.",
+"url": "https://cambodiaexpatsonline.com/newsworthy/phnom-penh-court-detains-seventeen-foreigners-freezes-490944-pailin-scam-raids-cambodia-news-2026-t63763.html"
 },
 {
 "added": "2026-12-16",
@@ -322,6 +665,54 @@
 "url": "https://thenationalnews.com/news/2026/12/04/how-scam-centres-snare-workers-from-around-world-to-target-victims-with-familiar-accent/"
 },
 {
+"added": "2026-12-18",
+"by": "daily scan",
+"cat": "Infrastructure",
+"date": "2026-12-03",
+"id": "s58",
+"links": [
+{
+"code": "MM-B",
+"eff": "down",
+"str": "weak"
+},
+{
+"code": "ML-A",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"bangkok",
+"myawaddy"
+],
+"source": "Thaiger",
+"status": "verified",
+"summary": "A Bangkok-led 'Disruption Week' with partners from 12 countries cut illegal internet and phone links from Thailand to 40 Myanmar scam centres, arrested 50 people and froze about 231 million baht in digital currency.",
+"url": "https://thethaiger.com/news/national/thai-police-fbi-meta-myanmar-scam-centres"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-01",
+"id": "s53",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"kuantan"
+],
+"source": "FastBull (citing Pahang police)",
+"status": "verified",
+"summary": "Pahang police raided four scam call centres in Kuantan, Bentong and Genting Highlands and detained 74 people; the cells posed as bank officials or police to target victims in the US, Malaysia, Indonesia and Vietnam.",
+"url": "https://www.fastbull.com/brokersview/news/malaysian-police-arrest-74-in-four-scam-call-center-raids-in-pahang-328886"
+},
+{
 "added": "2026-12-13",
 "by": "daily scan",
 "cat": "Relocation",
@@ -344,6 +735,32 @@
 "status": "verified",
 "summary": "Former prosecutor Erin West says syndicates are rebuilding deeper inside Myanmar and that Bangkok remains the main transit point for people lured to the compounds.",
 "url": "https://asianews.network/?p=317185"
+},
+{
+"added": "2026-12-17",
+"by": "daily scan",
+"cat": "Local economy",
+"date": "2026-11-24",
+"id": "s55",
+"links": [
+{
+"code": "EC-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-EC",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"maesot"
+],
+"source": "Asia Daily",
+"status": "verified",
+"summary": "Mae Sot announced it will close 17 informal border gates and river landings on the Myanmar frontier amid the scam crackdown; Tak border trade is less than half its level of three to four years ago and villagers who cross daily for work stand to lose income.",
+"url": "https://asiadaily.org/news/22033/"
 },
 {
 "added": "2026-12-13",

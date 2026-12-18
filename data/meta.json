@@ -17,12 +17,12 @@
 "status": "Re-emerged"
 },
 {
-"confirmed": false,
+"confirmed": true,
 "id": "gtsez",
 "lat": 20.35,
 "lon": 100.1,
 "name": "Golden Triangle SEZ",
-"status": "Active"
+"status": "Raided"
 },
 {
 "confirmed": true,
@@ -57,6 +57,6 @@
 "status": "Raided"
 }
 ],
-"lastRefresh": "2026-12-16T17:15:00+07:00",
-"note": "Owner update: 15 Dec US sanctions on Laos Mobile and five Cambodian security firms added; MN-B test met (97), MM-B 78→80, KH-B 22→25. Earlier today: Selangor and Chiang Mai house raids, Naypyidaw hotel warning, 478 Myawaddy detainees flown to China, US-led contact group; D-MN met."
+"lastRefresh": "2026-12-18T04:55:00+07:00",
+"note": "5 new signals: Phnom Penh home scam-den raid (17 detained; D-KH met, 97), Cambodia CCOS totals ($300M+ frozen, 22 casino licences revoked), Bangkok Disruption Week cutting links to 40 Myanmar centres, RFA on Cambodia-to-southern-Laos smuggling and bribe offers, Thai police New Year hotel-booking scam warning (D-PT met, 97). KH-A 85→86, LA-A 65→66, PT-A 72→73, MM-B 81→80, KH-B 25→24."
 }
