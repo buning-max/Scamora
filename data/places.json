@@ -163,6 +163,15 @@
 },
 {
 "country": "Myanmar",
+"id": "mongyai",
+"lat": 22.43,
+"lon": 98.05,
+"name": "Mongyai, Shan",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
 "id": "myawaddy",
 "lat": 16.8,
 "lon": 98.52,

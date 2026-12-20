@@ -1,5 +1,31 @@
 [
 {
+"added": "2026-12-19",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-17",
+"id": "s61",
+"links": [
+{
+"code": "MM-C",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "strong"
+}
+],
+"places": [
+"mongyai"
+],
+"source": "Global New Light of Myanmar via GSM Global News",
+"status": "verified",
+"summary": "Security forces raided an online scam and gambling site near Natawlut village, Mongyai Township, northern Shan, and detained 44 foreign nationals; computers, Starlink units, phones and generators were seized.",
+"url": "https://gsmglobalnews.com/article/d20261217-sub13470-mongyai44.html"
+},
+{
 "added": "2026-12-18",
 "by": "daily scan",
 "cat": "Scam pattern",
@@ -22,6 +48,33 @@
 "status": "verified",
 "summary": "Thai police warned of fake hotel pages that copy real hotels and offer cheap 'cancelled' rooms for the New Year holidays, using fake reviews and pressure to pay at once.",
 "url": "https://thailandhotel.news/thailands-police-issues-warning-about-hotel-booking-scams-that-threaten-to-ruin-new-year-holidays/"
+},
+{
+"added": "2026-12-20",
+"by": "daily scan",
+"cat": "Laundering",
+"date": "2026-12-16",
+"id": "s63",
+"links": [
+{
+"code": "MM-B",
+"eff": "down",
+"str": "weak"
+},
+{
+"code": "D-MN",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bangkok",
+"myawaddy"
+],
+"source": "The Star (Straits Times)",
+"status": "verified",
+"summary": "Results of the early-December Bangkok 'Disruption Week' led by Thai police with Meta and the FBI: over 245,000 Facebook and Instagram accounts tied mainly to Myanmar scam centres were removed, about 231 million baht in digital assets frozen, 422 wallets identified and 50 arrests confirmed across 36 cases.",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/meta-removes-245000-suspected-scam-accounts-in-global-operation-with-help-from-singapore-police"
 },
 {
 "added": "2026-12-18",
@@ -318,6 +371,32 @@
 "url": "https://gsmglobalnews.com/article/d20261214-myawaddythai1.html"
 },
 {
+"added": "2026-12-19",
+"by": "daily scan",
+"cat": "Relocation",
+"date": "2026-12-12",
+"id": "s62",
+"links": [
+{
+"code": "MM-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "MM-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "BNI / Network Media Group",
+"status": "verified",
+"summary": "Local sources told BNI that after the late-November raids, Myawaddy scam syndicates are splitting into smaller cells, going underground and shifting to new, unnamed locations while activity in the town has quietened.",
+"url": "https://www.bnionline.net/en/news/telecom-scam-centers-relocate-following-junta-raids-border-township-myawaddy"
+},
+{
 "added": "2026-12-14",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -342,6 +421,27 @@
 "status": "verified",
 "summary": "Sri Lanka police say 1,465 foreigners have been arrested for computer crimes so far in 2026, against 26 in 2025 and 573 in 2024, and that monitoring of foreign groups continues.",
 "url": "https://dailynews.lk/2026/12/12/lawnorder/1056614/police-have-arrested-1465-foreigners-for-computer-crimes-spokesperson/"
+},
+{
+"added": "2026-12-20",
+"by": "daily scan",
+"cat": "Infrastructure",
+"date": "2026-12-11",
+"id": "s64",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "Than Lwin Times, citing Myanmar Witness (Centre for Information Resilience)",
+"status": "verified",
+"summary": "A Myanmar Witness review of satellite imagery found Shwe Kokko now has its own farming, drinking water, electricity, building-material production and clinics that support long-term operation, and cited data showing at least five new compounds built nearby since late 2025, with no sign of sustained suppression.",
+"url": "https://burmese.thanlwintimes.com/2026/12/18/%E1%80%9B%E1%80%BD%E1%80%BE%E1%80%B1%E1%80%80%E1%80%AF%E1%80%80%E1%80%B9%E1%80%80%E1%80%AD%E1%80%AF%E1%80%9C%E1%80%BA%E1%80%99%E1%80%BE%E1%80%AC-%E1%80%80%E1%80%BB%E1%80%AC%E1%80%B8%E1%80%96%E1%80%BC/"
 },
 {
 "added": "2026-12-17",
