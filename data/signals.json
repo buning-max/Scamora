@@ -1,5 +1,109 @@
 [
 {
+"added": "2026-12-22",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-20",
+"id": "s68",
+"links": [
+{
+"code": "MM-C",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"mongkaing"
+],
+"source": "Myanmar state media via Chiang Rai Times",
+"status": "verified",
+"summary": "State media reported a raid on an armed scam camp about 3 km north of Ban Na Pon village, Mongkai Township, southern Shan; 17 people were detained and rifles, grenades, two Starlink kits, computers, phones and generators were seized. Date is the report date; the raid date was not given.",
+"url": "https://chiangraitimes.com/crime/myanmar-scam-camp"
+},
+{
+"added": "2026-12-21",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-19",
+"id": "s66",
+"links": [
+{
+"code": "AF-B",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "VN-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"sonla"
+],
+"source": "Cambodia Expats Online (citing Vietnamese police)",
+"status": "verified",
+"summary": "Son La police in Vietnam charged 28 people in a fake-courier scam ring that emptied victims' bank accounts across the country. Police say it was run by three brothers who had earlier worked for scam groups in Cambodia; about 6.7 billion dong, a car and 107 phones were seized.",
+"url": "https://cambodiaexpatsonline.com/post697731.html"
+},
+{
+"added": "2026-12-22",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-17",
+"id": "s69",
+"links": [
+{
+"code": "MM-C",
+"eff": "down",
+"str": "weak"
+},
+{
+"code": "AF-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"tachileik"
+],
+"source": "AFP via Gulf News",
+"status": "verified",
+"summary": "A Myanmar court sentenced 18 of 22 Thai nationals arrested in the 27 November Tachileik scam compound raid to long prison terms under the anti-online scam and immigration laws; they say they were recruited through LINE job offers. The other four's status is unclear, and they should be treated as possible trafficking victims.",
+"url": "https://gulfnews.com/world/asia/myanmar-jails-18-thais-for-27-years-over-cybercrimes-1.500791428"
+},
+{
+"added": "2026-12-21",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-17",
+"id": "s65",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Cambodia Expats Online (from local authority reports)",
+"status": "verified",
+"summary": "Dangkao district police raided a house in a borey in Prek Kampus commune, Phnom Penh, used for online fraud, detained three people and seized nine computers and phones. The same day Cambodia deported 24 people through the Phnom Den checkpoint, some linked to online scams.",
+"url": "https://cambodiaexpatsonline.com/post697535.html"
+},
+{
 "added": "2026-12-19",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -1000,6 +1104,27 @@
 "status": "verified",
 "summary": "106 people detained over online scams and illegal gambling in Thaketa Township, Yangon, including a person wanted in China.",
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/14/myanmar-arrests-106-in-online-scam-and-gambling-crackdown-including-chinese-national-wanted-by-china"
+},
+{
+"added": "2026-12-21",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-11-13",
+"id": "s67",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"chamyeam"
+],
+"source": "Cambodia Expats Online (from Koh Kong provincial police)",
+"status": "verified",
+"summary": "Koh Kong police raided a villa in Cham Yeam village, Mondul Seima district, near the Thai border, detained two men, seized devices and sealed the villa; announced on 16 December with charges of organised online fraud and money laundering, and other suspects still at large.",
+"url": "https://cambodiaexpatsonline.com/post697294.html"
 },
 {
 "added": "2026-12-13",

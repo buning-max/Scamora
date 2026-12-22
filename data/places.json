@@ -36,6 +36,15 @@
 "stage": "Operating"
 },
 {
+"country": "Cambodia",
+"id": "chamyeam",
+"lat": 11.45,
+"lon": 102.93,
+"name": "Cham Yeam (Koh Kong)",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Thailand",
 "id": "chiangmai",
 "lat": 18.79,
@@ -154,6 +163,15 @@
 },
 {
 "country": "Myanmar",
+"id": "mongkaing",
+"lat": 21.6,
+"lon": 97.6,
+"name": "Mongkai, Shan",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
 "id": "mongkung",
 "lat": 21.62,
 "lon": 97.52,
@@ -259,6 +277,24 @@
 "name": "Sihanoukville",
 "offmap": false,
 "stage": ""
+},
+{
+"country": "Vietnam",
+"id": "sonla",
+"lat": 21.33,
+"lon": 103.91,
+"name": "Son La",
+"offmap": false,
+"stage": ""
+},
+{
+"country": "Myanmar",
+"id": "tachileik",
+"lat": 20.45,
+"lon": 99.88,
+"name": "Tachileik, Shan",
+"offmap": false,
+"stage": "Operating"
 },
 {
 "country": "Laos",

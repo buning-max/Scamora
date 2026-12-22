@@ -285,6 +285,10 @@
 {
 "d": "2026-12-19",
 "p": 72
+},
+{
+"d": "2026-12-22",
+"p": 74
 }
 ],
 "drivers": [
@@ -387,19 +391,19 @@
 },
 {
 "m": "2026-12",
-"p": 72
+"p": 74
 }
 ],
 "horizon": "2027-03-31",
 "next": "Shan State becomes a growing alternative to the Karen border, with operators moving between Shan, Wa areas and the Lao side of the Mekong.",
-"now": "New compounds reported in Shan State under regime-aligned militias. After the Mong Kung arrests in November, a 17 December raid in Mongyai Township, northern Shan, detained 44 people at a scam and gambling site that used Starlink and generators.",
+"now": "New compounds reported in Shan State under regime-aligned militias. After the Mong Kung arrests in November, a 17 December raid in Mongyai Township detained 44 people, and state media reported on 20 December a raid on an armed scam camp in Mongkai Township, southern Shan, where 17 were arrested and rifles, grenades, Starlink kits and generators were seized.",
 "order": 2,
-"p": 72,
+"p": 74,
 "p30": 58,
 "region": "Myanmar",
 "title": "Scam compounds grow in Shan State under militia protection",
-"updated": "2026-12-19",
-"watch": "Arrests or new compounds in northern, southern and eastern Shan (Mongyai, Mong Kung, Tachileik); crossings via Panghsang and Tachileik; Starlink, generators and power or internet supplied from neighbouring countries."
+"updated": "2026-12-22",
+"watch": "Arrests or new compounds in northern, southern and eastern Shan (Mongyai, Mong Kung, Mongkai, Tachileik); armed guards at sites; crossings via Panghsang and Tachileik; Starlink, generators and power or internet supplied from neighbouring countries."
 },
 {
 "code": "KH-A",
@@ -411,6 +415,10 @@
 {
 "d": "2026-12-18",
 "p": 86
+},
+{
+"d": "2026-12-21",
+"p": 87
 }
 ],
 "drivers": [
@@ -513,18 +521,18 @@
 },
 {
 "m": "2026-12",
-"p": 86
+"p": 87
 }
 ],
 "horizon": "2027-03-31",
 "next": "Continued dispersal across Phnom Penh, Bavet and Koh Kong, with more operations hidden inside ordinary neighbourhoods.",
-"now": "Cambodia's anti-scam commission said on 16 December that the big compounds are gone but networks now work in small groups or alone inside ordinary businesses and homes; it counts 1,018 sites raided, over $300 million frozen and 22 casino licences revoked since July 2025. Police raided two scam dens in homes in an upscale Phnom Penh complex on 15 December and detained 17 people, after villa raids in Bavet and Pailin earlier this month.",
+"now": "Cambodia's anti-scam commission said on 16 December that big compounds are gone but networks now work in small groups inside homes and businesses. Raids keep finding them: two home-based dens in Chbar Ampov on 15 December (17 detained), a house in Dangkao on 17 December (3 detained), and a villa near the Thai border at Cham Yeam, Koh Kong, sealed in November and announced on 16 December.",
 "order": 3,
-"p": 86,
+"p": 87,
 "p30": 80,
 "region": "Cambodia",
 "title": "Cambodian networks keep running from small urban cells (houses, condos, cafés)",
-"updated": "2026-12-18",
+"updated": "2026-12-21",
 "watch": "Villa and condo raids; landlords linked to officials; small groups of foreigners renting multiple units; deportation figures."
 },
 {
@@ -902,6 +910,12 @@
 },
 {
 "code": "VN-A",
+"daily": [
+{
+"d": "2026-12-21",
+"p": 58
+}
+],
 "drivers": [
 "Relocation",
 "Money"
@@ -1001,19 +1015,19 @@
 },
 {
 "m": "2026-12",
-"p": 55
+"p": 58
 }
 ],
 "horizon": "2027-03-31",
 "next": "Further attempts, mostly small, with Vietnamese police acting early.",
-"now": "Police in Ho Chi Minh City broke up several groups that had entered to rent premises and install networks for scam centres, some led by people who ran operations in Cambodia.",
+"now": "Vietnamese police keep finding scam groups set up at home by people who worked in Cambodian operations: Ho Chi Minh City broke up several groups renting premises for scam centres, and on 19 December Son La police charged 28 people in a nationwide fake-courier ring run by three brothers back from Cambodia.",
 "order": 7,
-"p": 55,
+"p": 58,
 "p30": 55,
 "region": "Mekong",
 "title": "Groups try to set up new bases in Ho Chi Minh City and northern Vietnam",
-"updated": "2026-12-13",
-"watch": "Large groups of foreigners in guesthouses; bank-account laundering rings using apartments; arrests at border provinces."
+"updated": "2026-12-21",
+"watch": "Returnees from Cambodia running domestic call-centre or courier scams; raids in Hanoi, HCMC and northern provinces; bank-account draining scripts."
 },
 {
 "code": "MY-A",
@@ -2604,6 +2618,10 @@
 {
 "d": "2026-12-17",
 "p": 63
+},
+{
+"d": "2026-12-21",
+"p": 65
 }
 ],
 "drivers": [
@@ -2705,19 +2723,19 @@
 },
 {
 "m": "2026-12",
-"p": 63
+"p": 65
 }
 ],
 "horizon": "2027-03-31",
 "next": "Former workers recruited again for compounds in Myanmar, Laos, Sri Lanka, Africa or the Pacific.",
-"now": "Thousands detained in December raids in Laos and Myanmar face slow screening: Thailand is checking 27 returnees from Laos to see who was forced to work, while 827 Thais remain in Myanmar prisons. Long detention without victim screening raises the risk of people being drawn back in.",
+"now": "Thousands detained in December raids in Laos and Myanmar face slow screening: Thailand is checking returnees from Laos, while 827 Thais remain in Myanmar prisons. On 19 December Vietnamese police charged 28 people in a fake-courier scam ring run by three brothers who had worked for scam groups in Cambodia, a clear case of skills taken home and reused.",
 "order": 51,
-"p": 63,
+"p": 65,
 "p30": 60,
 "region": "Beyond Asia",
 "title": "People freed or deported in 2026 crackdowns turn up again in new scam operations",
 "track": "aftermath",
-"updated": "2026-12-17",
+"updated": "2026-12-21",
 "watch": "Rescue reports naming people who were freed before; deportees found in new raids; job ads aimed at former scam workers."
 },
 {
@@ -2750,6 +2768,14 @@
 {
 "d": "2026-12-20",
 "p": 97
+},
+{
+"d": "2026-12-21",
+"p": 97
+},
+{
+"d": "2026-12-22",
+"p": 97
 }
 ],
 "drivers": [],
@@ -2768,7 +2794,7 @@
 "region": "Myanmar",
 "title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
 "track": "movement",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Myanmar state media, Irrawaddy, Myanmar Now, BNI."
 },
 {
@@ -2801,6 +2827,14 @@
 {
 "d": "2026-12-20",
 "p": 97
+},
+{
+"d": "2026-12-21",
+"p": 97
+},
+{
+"d": "2026-12-22",
+"p": 97
 }
 ],
 "drivers": [],
@@ -2819,7 +2853,7 @@
 "region": "Cambodia",
 "title": "Cambodian authorities report a new raid on a scam operation",
 "track": "movement",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Khmer Times, CamboJA, the anti-scam commission and provincial police pages."
 },
 {
@@ -2852,25 +2886,33 @@
 {
 "d": "2026-12-20",
 "p": 73
+},
+{
+"d": "2026-12-21",
+"p": 69
+},
+{
+"d": "2026-12-22",
+"p": 63
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 73
+"p": 63
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No Thai arrest of a cell working from a house, condo or hotel reported since 15 December yet; the 6 December Chiang Mai raid came before the window. Eleven days left.",
+"now": "No Thai arrest of a cell working from a house, condo or hotel reported since 15 December yet; the 6 December Chiang Mai raid came before the window. Nine days left.",
 "order": 92,
-"p": 73,
+"p": 63,
 "p30": 85,
 "region": "Mekong",
 "title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
 "track": "movement",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Royal Thai Police, CCIB, Bangkok Post, Thairath, The Nation."
 },
 {
@@ -2903,6 +2945,14 @@
 {
 "d": "2026-12-20",
 "p": 97
+},
+{
+"d": "2026-12-21",
+"p": 97
+},
+{
+"d": "2026-12-22",
+"p": 97
 }
 ],
 "drivers": [],
@@ -2921,7 +2971,7 @@
 "region": "Mekong",
 "title": "Laos reports another operation against scam compounds",
 "track": "movement",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Lao state media, Laotian Times, Chinese police statements."
 },
 {
@@ -2954,25 +3004,33 @@
 {
 "d": "2026-12-20",
 "p": 34
+},
+{
+"d": "2026-12-21",
+"p": 30
+},
+{
+"d": "2026-12-22",
+"p": 25
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 34
+"p": 25
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No raid on a scam centre outside Southeast Asia linked to the region's networks reported since 15 December yet; the 4 December Colombo raid came before the window. Eleven days left.",
+"now": "No raid on a scam centre outside Southeast Asia linked to the region's networks reported since 15 December yet; the 4 December Colombo raid came before the window. Nine days left.",
 "order": 94,
-"p": 34,
+"p": 25,
 "p30": 50,
 "region": "Beyond Asia",
 "title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
 "track": "movement",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Sri Lanka police, African and Pacific media, UNODC."
 },
 {
@@ -3005,6 +3063,14 @@
 {
 "d": "2026-12-20",
 "p": 97
+},
+{
+"d": "2026-12-21",
+"p": 97
+},
+{
+"d": "2026-12-22",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3023,7 +3089,7 @@
 "region": "Mekong",
 "title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
 "track": "patterns",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Royal Thai Police and AOC 1441 pages, Bank of Thailand, major Thai banks."
 },
 {
@@ -3056,6 +3122,14 @@
 {
 "d": "2026-12-20",
 "p": 97
+},
+{
+"d": "2026-12-21",
+"p": 97
+},
+{
+"d": "2026-12-22",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3074,7 +3148,7 @@
 "region": "Money",
 "title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
 "track": "money",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "OFAC, UK sanctions list, US Justice Department, Singapore and Hong Kong police."
 },
 {
@@ -3107,25 +3181,33 @@
 {
 "d": "2026-12-20",
 "p": 56
+},
+{
+"d": "2026-12-21",
+"p": 52
+},
+{
+"d": "2026-12-22",
+"p": 47
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 56
+"p": 47
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No repatriation or handover of 50+ freed scam workers from Myanmar or Cambodia reported since 15 December yet; the 8 December Mae Sot handover of 249 came before the window. Eleven days left.",
+"now": "No repatriation or handover of 50+ freed scam workers from Myanmar or Cambodia reported since 15 December yet; Cambodia deported 24 people via Phnom Den on 17 December, below the threshold. Nine days left.",
 "order": 97,
-"p": 56,
+"p": 47,
 "p30": 70,
 "region": "Cambodia",
 "title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
 "track": "aftermath",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Embassy statements (India, Indonesia, China, African states), IOM, Mae Sot officials."
 },
 {
@@ -3158,25 +3240,33 @@
 {
 "d": "2026-12-20",
 "p": 25
+},
+{
+"d": "2026-12-21",
+"p": 22
+},
+{
+"d": "2026-12-22",
+"p": 18
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 25
+"p": 18
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No report since 15 December yet of closures, falling rents or job losses in a town hit by the scam crackdown. Eleven days left.",
+"now": "No report since 15 December yet of closures, falling rents or job losses in a town hit by the scam crackdown. Nine days left.",
 "order": 98,
-"p": 25,
+"p": 18,
 "p30": 40,
 "region": "Cambodia",
 "title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
 "track": "economy",
-"updated": "2026-12-20",
+"updated": "2026-12-22",
 "watch": "Khmer Times, CamboJA, Nation Thailand, Irrawaddy, BNI."
 }
 ]
