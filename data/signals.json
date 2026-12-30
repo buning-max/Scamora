@@ -1,5 +1,415 @@
 [
 {
+"added": "2026-12-30",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-28",
+"id": "s89",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Cambodia Expats Online",
+"status": "verified",
+"summary": "District authorities in Phnom Penh raided a building on Street 38 in Stung Meanchey presented as a goods warehouse and found a walled-off scam office with computers and dozens of phones; 15 foreign nationals were detained and handed to municipal police.",
+"url": "https://cambodiaexpatsonline.com/post705891.html"
+},
+{
+"added": "2026-12-30",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-28",
+"id": "s88",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-TH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"pattaya"
+],
+"source": "The Thaiger",
+"status": "verified",
+"summary": "Police raided a rented luxury house in Huai Yai, Bang Lamung (Chon Buri) after a tip from residents and detained five foreign nationals running a romance and fake-dating-site scam aimed at victims in South Korea. The group had rented the house less than two weeks earlier; laptops, iPads and SIM cards were seized.",
+"url": "https://thethaiger.com/hot-news/crime/5-south-koreans-held-in-call-centre-scam-raid-in-chon-buri"
+},
+{
+"added": "2026-12-28",
+"by": "daily scan",
+"cat": "Scam pattern",
+"date": "2026-12-26",
+"id": "s83",
+"links": [
+{
+"code": "PT-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"samutsakhon"
+],
+"source": "The Thaiger",
+"status": "verified",
+"summary": "Thai immigration police caught a man coming to collect 2 million baht in cash from a 67-year-old woman in Samut Sakhon at a handover set up with her help; callers posing as phone-network staff and police had already taken nearly 5 million baht and gold from her.",
+"url": "https://thethaiger.com/news/central-thailand/chinese-man-held-samut-sakhon-call-centre-scam-sting"
+},
+{
+"added": "2026-12-28",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-25",
+"id": "s81",
+"links": [
+{
+"code": "AF-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "PT-B",
+"eff": "down",
+"str": "weak"
+},
+{
+"code": "D-AF",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "The Daily Star (Bangladesh)",
+"status": "verified",
+"summary": "Bangladesh's Daily Star reports that about 1,800 Bangladeshis are still waiting to be repatriated from Cambodia, and that since tighter rules in November the overseas jobs bureau has stopped clearing workers for Cambodia, previously its top destination for clearances this year.",
+"url": "https://www.thedailystar.net/news/bangladesh/news/over-4500-cleared-jobs-risky-destinations-4369581"
+},
+{
+"added": "2026-12-26",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-25",
+"id": "s77",
+"links": [
+{
+"code": "MM-B",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-MM",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"myawaddy"
+],
+"source": "Xinhua",
+"status": "verified",
+"summary": "China's Ministry of Public Security said police from China, Myanmar and Thailand have detained 478 suspects linked to telecom fraud in the Myawaddy area, under a joint anti-fraud alliance. No sites, dates or seizures were given.",
+"url": "https://english.news.cn/20261225/9e2940ef15f244e7b54a2dd85348f15b/c.html"
+},
+{
+"added": "2026-12-29",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-24",
+"id": "s85",
+"links": [
+{
+"code": "GL-C",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-GL",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"kathmandu"
+],
+"source": "Kathmandu Post",
+"status": "verified",
+"summary": "Kathmandu Valley police raided a rented resort in Tarakeshwar used for an online scam run by a foreign group and detained 41 people, including Malaysian citizens. The group had rented the site about six weeks earlier; police are investigating further.",
+"url": "https://kathmandupost.com/national/2026/12/25/police-arrest-41-in-raid-on-chinese-run-scam-centre-in-kathmandu"
+},
+{
+"added": "2026-12-28",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-24",
+"id": "s80",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-KH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "The Voice (Cambodia); The Daily Star (Bangladesh)",
+"status": "verified",
+"summary": "A joint task force raided a suspected scam operation in a condominium tower on Preah Norodom Boulevard, central Phnom Penh, and detained 76 foreigners; police say the group used Cambodia as a base for fake investment and loan offers aimed at people in Bangladesh, and seized computers, phones and police uniforms.",
+"url": "https://thevoice.news/330417/67-bangladeshis-among-76-foreign-nationals-arrested-in/"
+},
+{
+"added": "2026-12-26",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-24",
+"id": "s78",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "PT-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"kl"
+],
+"source": "GSM Global News / Thai Immigration Bureau",
+"status": "verified",
+"summary": "Thailand's Immigration Bureau said six Thai suspects, among 20 people caught by Malaysian immigration on 27 October at a call-centre office in a high-end Kuala Lumpur building that phoned Thai victims, were sent home to face trial. Investigators are still tracing the organisers and the money trail.",
+"url": "https://gsmglobalnews.com/article/d20261224-sub14690-klscam1.html"
+},
+{
+"added": "2026-12-28",
+"by": "daily scan",
+"cat": "Scam pattern",
+"date": "2026-12-23",
+"id": "s82",
+"links": [
+{
+"code": "PT-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [],
+"source": "Manila Bulletin",
+"status": "verified",
+"summary": "Philippine National Police widened its anti-deepfake campaign after a viral case in which scammers cloned an elderly woman's face and voice on a video call to ask her friend for money, then posed as a welfare-aid enrolment drive to collect neighbours' personal details.",
+"url": "https://mb.com.ph/2026/12/23/pnp-pushes-stronger-anti-deepfake-drive-after-viral-ai-generated-video-call-scam"
+},
+{
+"added": "2026-12-30",
+"by": "daily scan",
+"cat": "Protection",
+"date": "2026-12-22",
+"id": "s90",
+"links": [
+{
+"code": "KH-A",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bavet"
+],
+"source": "Cambodianess",
+"status": "verified",
+"summary": "Cambodia's Anti-Corruption Unit said a Bavet deputy governor and her husband were arrested after a 10 December police operation found that a villa owned by the husband was rented to a group running online scams; seven foreign suspects were held there and a lawsuit is being filed.",
+"url": "https://cambodianess.com/article/bavet-deputy-governor-held-over-scammers-base"
+},
+{
+"added": "2026-12-29",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-22",
+"id": "s87",
+"links": [
+{
+"code": "PH-A",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "PT-B",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"angeles"
+],
+"source": "Gulf News / NBI",
+"status": "verified",
+"summary": "The NBI raided a house in Angeles City, Pampanga, run as a scam hub that used AI face-swaps and fake US police offices to extort Americans. Six foreign alleged operators were detained and 22 workers rescued, Filipinos and people from four African countries, who had been lured with virtual-assistant job ads and held with passports taken.",
+"url": "https://gulfnews.com/world/asia/philippines/philippines-busts-scam-hub-allegedly-using-ai-to-impersonate-fbi-agents-1.500795903"
+},
+{
+"added": "2026-12-25",
+"by": "daily scan",
+"cat": "Laundering",
+"date": "2026-12-22",
+"id": "s74",
+"links": [
+{
+"code": "MM-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [],
+"source": "Thai Examiner",
+"status": "unconfirmed",
+"summary": "US prosecutors said a man they charge over Burma scam compounds was extradited from Japan on 21 December; a new indictment adds wire fraud and money laundering conspiracy, and two alleged lieutenants are held in Thailand. Seen in one report only.",
+"url": "https://www.thaiexaminer.com/thai-news-foreigners/2026/12/24/thailand-at-the-centre-of-major-us-anti-scammer-law-enforcement-campaign-led-by-attorney-jeanine-pirro/"
+},
+{
+"added": "2026-12-24",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-22",
+"id": "s73",
+"links": [
+{
+"code": "MM-C",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "AF-B",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"namsang",
+"tachileik"
+],
+"source": "Thai PBS World",
+"status": "verified",
+"summary": "Thai police said the 18 Thais jailed in Myanmar were detained on 30 October at a site in Namsang Township, southern Shan, not in the Tachileik hotel case; 48 Thais held after the 27 November Tachileik operation await a court date on 30 December. All should be treated as possible trafficking victims.",
+"url": "https://thaipbsworld.com/asean/574602"
+},
+{
+"added": "2026-12-24",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-22",
+"id": "s72",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"melaka"
+],
+"source": "Malay Mail",
+"status": "verified",
+"summary": "Melaka police raided two houses in Bemban, Jasin, used as call centres for love and job scams aimed at victims in China, and detained six local men; laptops, phones and routers were seized.",
+"url": "https://www.malaymail.com/news/malaysia/2026/12/23/six-arrested-in-melaka-over-suspected-involvement-in-online-scams/248225"
+},
+{
+"added": "2026-12-25",
+"by": "daily scan",
+"cat": "Infrastructure",
+"date": "2026-12-21",
+"id": "s75",
+"links": [
+{
+"code": "MN-B",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-MN",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [],
+"source": "GSM Global News (US DOJ)",
+"status": "verified",
+"summary": "The US Scam Center Strike Force seized 48 web domains used by a crypto Ponzi scheme that recruited Americans through an encrypted chat app; operators are outside the US and may keep going by other means.",
+"url": "https://gsmglobalnews.com/article/d20261221-gap0942-scamdomains1.html"
+},
+{
+"added": "2026-12-23",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-21",
+"id": "s71",
+"links": [
+{
+"code": "AF-A",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [],
+"source": "Laotian Times",
+"status": "verified",
+"summary": "South Korea flew home 146 crime suspects from seven Asian countries, including 46 from Cambodia and 10 from Laos, at the end of a month-long operation. They include online scam and fake-official suspects as well as drug cases; reports do not say whether they came from scam compounds.",
+"url": "https://laotiantimes.com/2026/12/22/south-korea-repatriates-146-crime-suspects-including-10-from-laos"
+},
+{
+"added": "2026-12-23",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-21",
+"id": "s70",
+"links": [
+{
+"code": "TH-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-TH",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"prachinburi"
+],
+"source": "The Thaiger",
+"status": "verified",
+"summary": "Police in Prachin Buri searched four rented properties and raided a house in Dong Khi Lek subdistrict, where eight foreign workers were detained for illegal work. Officers seized seven desktops, a laptop, 21 phones, live-streaming gear and routers, and suspect an online scam aimed at victims in India; fraud is not yet confirmed.",
+"url": "https://thethaiger.com/hot-news/crime/8-indian-nationals-held-over-illegal-work-in-prachin-buri"
+},
+{
 "added": "2026-12-22",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -52,6 +462,32 @@
 "url": "https://cambodiaexpatsonline.com/post697731.html"
 },
 {
+"added": "2026-12-29",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-18",
+"id": "s86",
+"links": [
+{
+"code": "GL-C",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-GL",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"kavre"
+],
+"source": "The Annapurna Express",
+"status": "verified",
+"summary": "Police raided a secluded resort in Kavrepalanchok, east of Kathmandu, and detained 40 foreign nationals running a cyber-fraud operation with a mock police-station set used to threaten victims abroad by phone and video call. Phones, computers, fake IDs and financial records were seized; the group was handed to immigration for likely deportation. Police said crackdowns elsewhere in Asia may be pushing networks to Nepal.",
+"url": "https://theannapurnaexpress.com/story/69167/"
+},
+{
 "added": "2026-12-22",
 "by": "daily scan",
 "cat": "Aftermath",
@@ -70,11 +506,11 @@
 }
 ],
 "places": [
-"tachileik"
+"namsang"
 ],
 "source": "AFP via Gulf News",
 "status": "verified",
-"summary": "A Myanmar court sentenced 18 of 22 Thai nationals arrested in the 27 November Tachileik scam compound raid to long prison terms under the anti-online scam and immigration laws; they say they were recruited through LINE job offers. The other four's status is unclear, and they should be treated as possible trafficking victims.",
+"summary": "A Myanmar court sentenced 18 Thai nationals to long prison terms under the anti-online scam and immigration laws; they say they were recruited through LINE job offers. Thai police later said the 18 were detained on 30 October in Namsang Township, southern Shan, not in the 27 November Tachileik raid (see s73). They should be treated as possible trafficking victims.",
 "url": "https://gulfnews.com/world/asia/myanmar-jails-18-thais-for-27-years-over-cybercrimes-1.500791428"
 },
 {
@@ -232,6 +668,32 @@
 "status": "verified",
 "summary": "827 Thai nationals detained in the 27-28 November Myawaddy raid remain in prisons in Karen and Mon states; Thailand asked the junta for leniency for those facing only illegal-entry charges and raised their repatriation.",
 "url": "https://english.dvb.no/bangkok-urges-naypyidaw-to-show-leniency-toward-827-thais-detained-during-myawaddy-raids/"
+},
+{
+"added": "2026-12-25",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-12-15",
+"id": "s76",
+"links": [
+{
+"code": "AF-A",
+"eff": "down",
+"str": "weak"
+},
+{
+"code": "D-AF",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Cambodia Expats Online (GDI)",
+"status": "verified",
+"summary": "Cambodia's immigration department deported 468 foreigners of 24 nationalities between 1 and 15 December, 226 of them over online scams.",
+"url": "https://cambodiaexpatsonline.com/newsworthy/cambodia-deports-468-foreigners-first-half-december-2026-online-scams-cambodia-news-2026-t63786.html"
 },
 {
 "added": "2026-12-18",
@@ -630,6 +1092,27 @@
 "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/10/joining-hands-to-fight-laos-fraud-dens"
 },
 {
+"added": "2026-12-30",
+"by": "daily scan",
+"cat": "Enforcement",
+"date": "2026-12-09",
+"id": "s91",
+"links": [
+{
+"code": "MY-A",
+"eff": "up",
+"str": "moderate"
+}
+],
+"places": [
+"selangor"
+],
+"source": "Bernama",
+"status": "verified",
+"summary": "Selangor police raided six call-centre cells in apartments, condos and terrace houses in Petaling Jaya, Shah Alam, Sepang and Gombak between 1 and 9 December and detained 38 people, 27 of them foreign nationals. Some posed as police on video calls using fake uniforms and backdrops.",
+"url": "https://bernama.com/en/crime_courts/news.php?id=2647935"
+},
+{
 "added": "2026-12-16",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -896,6 +1379,32 @@
 "url": "https://thethaiger.com/news/national/thai-police-fbi-meta-myanmar-scam-centres"
 },
 {
+"added": "2026-12-26",
+"by": "daily scan",
+"cat": "Local economy",
+"date": "2026-12-01",
+"id": "s79",
+"links": [
+{
+"code": "EC-B",
+"eff": "up",
+"str": "moderate"
+},
+{
+"code": "D-EC",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"snv"
+],
+"source": "GI-TOC Mekong Risk Monitor, Issue 4",
+"status": "verified",
+"summary": "GI-TOC's December 2026 Mekong Risk Monitor reports that a Sihanoukville casino had closed by October and a nearby shop's daily takings fell from about $250 to under $10 after its workers left. It also finds Cambodia's October online gambling ban has not stopped betting deposits, a common laundering channel.",
+"url": "https://globalinitiative.net/wp-content/uploads/2026/12/Mekong-Risk-Monitor-Issue-4-December-2026.pdf"
+},
+{
 "added": "2026-12-17",
 "by": "daily scan",
 "cat": "Enforcement",
@@ -915,6 +1424,27 @@
 "status": "verified",
 "summary": "Pahang police raided four scam call centres in Kuantan, Bentong and Genting Highlands and detained 74 people; the cells posed as bank officials or police to target victims in the US, Malaysia, Indonesia and Vietnam.",
 "url": "https://www.fastbull.com/brokersview/news/malaysian-police-arrest-74-in-four-scam-call-center-raids-in-pahang-328886"
+},
+{
+"added": "2026-12-28",
+"by": "daily scan",
+"cat": "Aftermath",
+"date": "2026-11-30",
+"id": "s84",
+"links": [
+{
+"code": "AF-A",
+"eff": "down",
+"str": "weak"
+}
+],
+"places": [
+"phnompenh"
+],
+"source": "Cambodia Expats Online (from the General Department of Immigration)",
+"status": "verified",
+"summary": "Cambodia's immigration department says it deported nearly 60,000 foreigners of 93 nationalities between January and November 2026, about 20,000 of them linked to online scams; repeat deportees and some others face permanent re-entry bans.",
+"url": "https://cambodiaexpatsonline.com/newsworthy/cambodia-deported-nearly-sixty-thousand-foreigners-eleven-months-reentry-bans-cambodia-news-2026-t63746.html"
 },
 {
 "added": "2026-12-13",

@@ -1,5 +1,14 @@
 [
 {
+"country": "Philippines",
+"id": "angeles",
+"lat": 15.15,
+"lon": 120.59,
+"name": "Angeles City, Pampanga",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Madagascar",
 "id": "antananarivo",
 "lat": -18.88,
@@ -108,6 +117,24 @@
 "stage": "Operating"
 },
 {
+"country": "Nepal",
+"id": "kathmandu",
+"lat": 27.77,
+"lon": 85.3,
+"name": "Kathmandu Valley (Tarakeshwar)",
+"offmap": true,
+"stage": "Operating"
+},
+{
+"country": "Nepal",
+"id": "kavre",
+"lat": 27.6,
+"lon": 85.55,
+"name": "Kavrepalanchok",
+"offmap": true,
+"stage": "Operating"
+},
+{
 "country": "Malaysia",
 "id": "kl",
 "lat": 3.14,
@@ -199,6 +226,15 @@
 },
 {
 "country": "Myanmar",
+"id": "namsang",
+"lat": 20.89,
+"lon": 97.73,
+"name": "Namsang, Shan",
+"offmap": false,
+"stage": "Operating"
+},
+{
+"country": "Myanmar",
 "id": "naypyidaw",
 "lat": 19.75,
 "lon": 96.13,
@@ -243,6 +279,15 @@
 "stage": "Re-emerging"
 },
 {
+"country": "Thailand",
+"id": "prachinburi",
+"lat": 14.05,
+"lon": 101.37,
+"name": "Prachin Buri",
+"offmap": false,
+"stage": "Operating"
+},
+{
 "country": "Myanmar",
 "id": "pyinoolwin",
 "lat": 22.03,
@@ -250,6 +295,15 @@
 "name": "Pyin Oo Lwin",
 "offmap": false,
 "stage": "Operating"
+},
+{
+"country": "Thailand",
+"id": "samutsakhon",
+"lat": 13.55,
+"lon": 100.27,
+"name": "Samut Sakhon",
+"offmap": false,
+"stage": ""
 },
 {
 "country": "Malaysia",

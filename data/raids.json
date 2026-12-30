@@ -117,5 +117,75 @@
 "closed": "unknown",
 "note": "17 detained (staff and guards); weapons, Starlink and equipment seized; authorities say they will pursue the organizers, so no bosses held yet; no money or property seizure reported.",
 "sig": "s68"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Eight workers detained in a rented house for illegal work; computers, phones and streaming gear seized. Police suspect fraud but have not confirmed it; no organisers or money seizures reported.",
+"sig": "s70"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Six local men remanded; laptops, phones and routers seized only. No organiser or money seizure reported.",
+"sig": "s72"
+},
+{
+"assets": "unknown",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Announcement of combined arrests by China's police ministry; no sites, dates, ranks of those detained or seizures given.",
+"sig": "s77"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Computers, phones, police uniforms and suspected counterfeit US dollars seized; no money, crypto or property seizures and no organisers named.",
+"sig": "s80"
+},
+{
+"assets": "unknown",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "41 detained at a rented resort; reports name no organisers and no seizures yet.",
+"sig": "s85"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "40 detained; phones, computers, fake IDs and records seized, no money or property. Handed to immigration for deportation rather than prosecution.",
+"sig": "s86"
+},
+{
+"assets": "unknown",
+"bosses": "yes",
+"closed": "unknown",
+"note": "Six alleged operators detained under a search warrant; 22 workers rescued. No money or property seizure reported.",
+"sig": "s87"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "Five operators detained in a rented house; laptops, iPads and SIM cards seized, no money or property. One suspect was wanted on an Interpol notice; deportation planned.",
+"sig": "s88"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "15 detained in a fake warehouse; computers and phones seized. Owner of the building not identified.",
+"sig": "s89"
+},
+{
+"assets": "no",
+"bosses": "unknown",
+"closed": "unknown",
+"note": "38 detained across six raids, described as operators; phones, laptops, passports and two cars seized (about RM176,000). Cars are equipment-level; no money or property frozen reported.",
+"sig": "s91"
 }
 ]
