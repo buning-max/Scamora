@@ -32,15 +32,26 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-AF",
 "criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a repatriation flight or handover of 50 or more freed scam workers from Myanmar or Cambodia.",
-"evidence": "",
+"evidence": "No single repatriation flight or handover of 50 or more freed scam workers from Myanmar or Cambodia dated 15-31 Dec 2026 was found. Reports in the window describe people still waiting: 827 Thais held in Myanmar prisons (16 Dec) and about 1,800 Bangladeshis awaiting return from Cambodia (25 Dec). The 249-person Mae Sot handover was on 8 Dec, before the window.",
 "locked": {
 "date": "2026-12-15",
 "p": 70
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "not happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "DVB",
+"url": "https://english.dvb.no/bangkok-urges-naypyidaw-to-show-leniency-toward-827-thais-detained-during-myawaddy-raids/"
+},
+{
+"source": "The Daily Star (Bangladesh)",
+"url": "https://www.thedailystar.net/news/bangladesh/news/over-4500-cleared-jobs-risky-destinations-4369581"
+}
+],
 "title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
 "window": {
 "from": "2026-12-15",
@@ -48,15 +59,22 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-EC",
 "criteria": "Yes if, between 15 and 31 Dec 2026, credible media report closures, falling rents or job losses in a town in Cambodia, Myanmar, Laos or Thailand linked to scam crackdowns.",
-"evidence": "",
+"evidence": "No report dated 15-31 Dec 2026 described closures, falling rents or job losses in a specific town linked to scam crackdowns. The nearest was a 19 Dec Cambodianess piece in which Hun Manet warned that anti-scam efforts could hurt Sihanoukville's grey economy, but it names no closures, rents or job losses. The Star's 3 Dec closures piece falls before the window.",
 "locked": {
 "date": "2026-12-15",
 "p": 40
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "not happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "Cambodianess",
+"url": "https://cambodianess.com/article/hun-manet-urges-concerted-efforts-to-keep-sihanoukvilles-dark-shadows-at-bay"
+}
+],
 "title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
 "window": {
 "from": "2026-12-15",
@@ -64,15 +82,26 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-GL",
 "criteria": "Yes if, between 15 and 31 Dec 2026, credible reporting describes a raid on a scam centre outside Southeast Asia (for example Sri Lanka, Africa, the Pacific or the Gulf) linked to Southeast Asian networks or workers.",
-"evidence": "",
+"evidence": "Nepal police raided a resort in Kavrepalanchok on about 18 Dec 2026, detaining 40 foreigners in a cyber-fraud operation with a mock police set, and a resort in Tarakeshwar, Kathmandu, on 24 Dec, detaining 41 Chinese and Malaysian nationals. The link to Southeast Asia rests on the Malaysian workers and police comments about networks displaced from elsewhere in Asia.",
 "locked": {
 "date": "2026-12-15",
 "p": 50
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "Kathmandu Post",
+"url": "https://kathmandupost.com/national/2026/12/25/police-arrest-41-in-raid-on-chinese-run-scam-centre-in-kathmandu"
+},
+{
+"source": "The Annapurna Express",
+"url": "https://theannapurnaexpress.com/story/69167/"
+}
+],
 "title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
 "window": {
 "from": "2026-12-15",
@@ -80,15 +109,30 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-KH",
 "criteria": "Yes if, between 15 and 31 Dec 2026, Cambodian authorities or credible media report a new raid on a scam operation in Cambodia.",
-"evidence": "",
+"evidence": "Several new raids in Phnom Penh: 17 detained in homes in Chbar Ampov on 15 Dec, a borey house raid in Dangkao on 17 Dec, 76 foreigners detained in a condo tower on Preah Norodom Boulevard on 24 Dec, and 15 detained at a fake warehouse in Stung Meanchey on 28 Dec 2026.",
 "locked": {
 "date": "2026-12-15",
 "p": 90
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "The Voice (Cambodia)",
+"url": "https://thevoice.news/330417/67-bangladeshis-among-76-foreign-nationals-arrested-in/"
+},
+{
+"source": "GSM Global News",
+"url": "https://gsmglobalnews.com/article/d20261215-phnompenhscam17.html"
+},
+{
+"source": "The Star",
+"url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/18/three-detained-in-phnom-penh-as-24-vietnamese-deported-over-online-scams-other-offences"
+}
+],
 "title": "Cambodian authorities report a new raid on a scam operation",
 "window": {
 "from": "2026-12-15",
@@ -96,15 +140,26 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-LA",
 "criteria": "Yes if, between 15 and 31 Dec 2026, Lao authorities or credible media report a new raid or closure of scam compounds in Laos.",
-"evidence": "",
+"evidence": "No new Lao raid or compound closure dated 15-31 Dec 2026 was found. Reports in the window (handover of 27 Thais on 15 Dec, RFA on 15 Dec) concern the earlier Ton Pheung and Golden Triangle raids, and the latest Lao state-media raid reports found date from earlier in 2026.",
 "locked": {
 "date": "2026-12-15",
 "p": 55
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "not happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "Khaosod English",
+"url": "https://www.khaosodenglish.com/news/2026/12/15/27-thais-handed-back-from-laos-after-scam-gang-crackdown/"
+},
+{
+"source": "RFA",
+"url": "https://rfa.org/english/laos/2026/12/15/laos-largest-ever-mass-scammer-arrest/"
+}
+],
 "title": "Laos reports another operation against scam compounds",
 "window": {
 "from": "2026-12-15",
@@ -112,15 +167,26 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-MM",
 "criteria": "Yes if, between 15 and 31 Dec 2026, Myanmar authorities or credible media report a new raid, demolition or detentions at a scam site in Myanmar.",
-"evidence": "",
+"evidence": "Myanmar state media reported that security forces raided a scam and gambling site near Natawlut village, Mongyai Township, northern Shan, detaining 44 foreigners (reported 17 Dec 2026). A further raid on an armed scam camp in Mongkai Township, with 17 detained, was reported on 20 Dec.",
 "locked": {
 "date": "2026-12-15",
 "p": 75
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "GSM Global News (Global New Light of Myanmar)",
+"url": "https://gsmglobalnews.com/article/d20261217-sub13470-mongyai44.html"
+},
+{
+"source": "Chiang Rai Times",
+"url": "https://chiangraitimes.com/crime/myanmar-scam-camp"
+}
+],
 "title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
 "window": {
 "from": "2026-12-15",
@@ -128,15 +194,30 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-MN",
 "criteria": "Yes if, between 15 and 31 Dec 2026, the US, UK, EU or an Asian government announces new sanctions, asset freezes or seizures that it links to Southeast Asian scam networks.",
-"evidence": "",
+"evidence": "On 15 Dec 2026 the US Treasury sanctioned Laos Mobile and five Cambodian private security firms, plus two people, for supporting and guarding scam compounds. On 21 Dec, the US Scam Center Strike Force also seized 48 web domains used by a crypto scheme.",
 "locked": {
 "date": "2026-12-15",
 "p": 45
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "Nation Thailand",
+"url": "https://www.nationthailand.com/news/general/40074778"
+},
+{
+"source": "CyberScoop",
+"url": "https://cyberscoop.com/doj-treasury-sanctions-charges-southeast-asia-scam-compounds-laos-mobile/"
+},
+{
+"source": "US State Department",
+"url": "https://www.state.gov/releases/office-of-the-spokesman/2026/12/targeting-networks-that-protect-and-power-scam-centers-in-southeast-asia/"
+}
+],
 "title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
 "window": {
 "from": "2026-12-15",
@@ -144,15 +225,26 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-PT",
 "criteria": "Yes if, between 15 and 31 Dec 2026, Thai police, AOC 1441 or a Thai bank publishes a warning about a scam script tied to the holidays, New Year, gifts, deliveries or year-end payments.",
-"evidence": "",
+"evidence": "On 17 Dec 2026 Thai police warned of fake hotel pages offering cheap 'cancelled' rooms for the New Year holidays. On 28 Dec, Thai PBS Verify published a round-up of police New Year scam warnings covering fake shopping pages, villa listings, parcel SMS links and prize links.",
 "locked": {
 "date": "2026-12-15",
 "p": 80
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "Thailand Hotel News",
+"url": "https://thailandhotel.news/thailands-police-issues-warning-about-hotel-booking-scams-that-threaten-to-ruin-new-year-holidays/"
+},
+{
+"source": "Thai PBS Verify",
+"url": "https://www.thaipbs.or.th/verify/en/article/content/19932"
+}
+],
 "title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
 "window": {
 "from": "2026-12-15",
@@ -160,15 +252,22 @@
 }
 },
 {
+"by": "short window review",
 "code": "D-TH",
 "criteria": "Yes if, between 15 and 31 Dec 2026, Thai police report arresting a scam or call-centre cell operating from a house, condo, hotel or office in Thailand.",
-"evidence": "",
+"evidence": "On 28 Dec 2026 police raided a rented luxury house in Huai Yai, Bang Lamung (Chon Buri) and detained five foreigners running a romance and fake-dating scam aimed at South Korea. An earlier house raid in Prachin Buri on 21 Dec was not yet confirmed as fraud.",
 "locked": {
 "date": "2026-12-15",
 "p": 85
 },
-"outcome": "pending",
-"sources": [],
+"outcome": "happened",
+"resolvedOn": "2027-01-01",
+"sources": [
+{
+"source": "The Thaiger",
+"url": "https://thethaiger.com/hot-news/crime/5-south-koreans-held-in-call-centre-scam-raid-in-chon-buri"
+}
+],
 "title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
 "window": {
 "from": "2026-12-15",

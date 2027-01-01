@@ -1927,6 +1927,10 @@
 {
 "d": "2026-12-28",
 "p": 74
+},
+{
+"d": "2026-12-31",
+"p": 74
 }
 ],
 "drivers": [
@@ -2039,7 +2043,7 @@
 "region": "Mekong",
 "title": "Call-centre gangs targeting Thailand lean harder on AI video calls and fake-official scripts",
 "track": "patterns",
-"updated": "2026-12-28",
+"updated": "2026-12-31",
 "watch": "New advisories from Thai police and AOC 1441; victim reports describing video calls with a familiar face or voice; bank warnings about new scripts."
 },
 {
@@ -2888,6 +2892,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -2906,7 +2914,7 @@
 "region": "Myanmar",
 "title": "Myanmar authorities report a new raid, demolition or detentions at a scam site",
 "track": "movement",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Myanmar state media, Irrawaddy, Myanmar Now, BNI."
 },
 {
@@ -2979,6 +2987,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -2997,7 +3009,7 @@
 "region": "Cambodia",
 "title": "Cambodian authorities report a new raid on a scam operation",
 "track": "movement",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Khmer Times, CamboJA, the anti-scam commission and provincial police pages."
 },
 {
@@ -3070,6 +3082,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3088,7 +3104,7 @@
 "region": "Mekong",
 "title": "Thai police arrest a scam cell working from a house, condo or hotel in Thailand",
 "track": "movement",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Royal Thai Police, CCIB, Bangkok Post, Thairath, The Nation."
 },
 {
@@ -3161,6 +3177,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3179,7 +3199,7 @@
 "region": "Mekong",
 "title": "Laos reports another operation against scam compounds",
 "track": "movement",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Lao state media, Laotian Times, Chinese police statements."
 },
 {
@@ -3252,6 +3272,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3270,7 +3294,7 @@
 "region": "Beyond Asia",
 "title": "A scam centre linked to Southeast Asian networks is raided outside Southeast Asia",
 "track": "movement",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Sri Lanka police, African and Pacific media, UNODC."
 },
 {
@@ -3343,6 +3367,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3361,7 +3389,7 @@
 "region": "Mekong",
 "title": "Thai police, AOC 1441 or a Thai bank warns about a holiday or New Year scam script",
 "track": "patterns",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Royal Thai Police and AOC 1441 pages, Bank of Thailand, major Thai banks."
 },
 {
@@ -3434,6 +3462,10 @@
 {
 "d": "2026-12-30",
 "p": 97
+},
+{
+"d": "2026-12-31",
+"p": 97
 }
 ],
 "drivers": [],
@@ -3452,7 +3484,7 @@
 "region": "Money",
 "title": "A government announces new sanctions, asset freezes or seizures tied to Southeast Asian scam networks",
 "track": "money",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "OFAC, UK sanctions list, US Justice Department, Singapore and Hong Kong police."
 },
 {
@@ -3525,25 +3557,29 @@
 {
 "d": "2026-12-30",
 "p": 5
+},
+{
+"d": "2026-12-31",
+"p": 2
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 5
+"p": 2
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No repatriation of 50+ freed scam workers from Myanmar or Cambodia reported since 15 December. About 1,800 Bangladeshis are reported waiting for repatriation from Cambodia, but no flight or handover has been reported. One day left.",
+"now": "No repatriation of 50+ freed scam workers from Myanmar or Cambodia reported since 15 December. About 1,800 Bangladeshis are still reported waiting to leave Cambodia, but no flight or handover has been reported. Window closes today.",
 "order": 97,
-"p": 5,
+"p": 2,
 "p30": 70,
 "region": "Cambodia",
 "title": "A group of 50 or more freed scam workers is repatriated from Myanmar or Cambodia",
 "track": "aftermath",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Embassy statements (India, Indonesia, China, African states), IOM, Mae Sot officials."
 },
 {
@@ -3616,25 +3652,29 @@
 {
 "d": "2026-12-30",
 "p": 2
+},
+{
+"d": "2026-12-31",
+"p": 1
 }
 ],
 "drivers": [],
 "history": [
 {
 "m": "2026-12",
-"p": 2
+"p": 1
 }
 ],
 "horizon": "2026-12-31",
 "next": "Short window: this is scored on 1 January 2027.",
-"now": "No clearly dated media report since 15 December of closures, falling rents or job losses in a crackdown-hit town. GI-TOC's December Mekong Risk Monitor describes a Sihanoukville casino closure from October, which is not counted. One day left.",
+"now": "No clearly dated media report since 15 December of closures, falling rents or job losses in a crackdown-hit town. GI-TOC's December Mekong Risk Monitor describes a Sihanoukville casino closure from October, which is not counted. Window closes today.",
 "order": 98,
-"p": 2,
+"p": 1,
 "p30": 40,
 "region": "Cambodia",
 "title": "A news report describes closures, falling rents or job losses in a town hit by scam crackdowns",
 "track": "economy",
-"updated": "2026-12-30",
+"updated": "2026-12-31",
 "watch": "Khmer Times, CamboJA, Nation Thailand, Irrawaddy, BNI."
 }
 ]

@@ -1,5 +1,31 @@
 [
 {
+"added": "2026-12-31",
+"by": "daily scan",
+"cat": "Scam pattern",
+"date": "2026-12-28",
+"id": "s92",
+"links": [
+{
+"code": "PT-A",
+"eff": "up",
+"str": "weak"
+},
+{
+"code": "D-PT",
+"eff": "up",
+"str": "weak"
+}
+],
+"places": [
+"bangkok"
+],
+"source": "Thai PBS Verify",
+"status": "verified",
+"summary": "Thai PBS Verify's New Year round-up of police warnings lists fake shopping pages, cloned hotel and pool-villa listings, parcel and bank SMS links, hijacked LINE or Facebook accounts asking friends for urgent loans, and fake prize links. The Anti-Online Scam Center logged over 5,700 cases and about 222 million baht in losses in the first week of December alone.",
+"url": "https://www.thaipbs.or.th/verify/en/article/content/19932"
+},
+{
 "added": "2026-12-30",
 "by": "daily scan",
 "cat": "Enforcement",
